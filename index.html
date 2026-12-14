@@ -1254,7 +1254,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var file;
       try{ file=new File([blob],"istighfar.png",{type:"image/png"}); }catch(e){}
       if(file && navigator.canShare && navigator.canShare({files:[file]})){
-        navigator.share({files:[file], text:"استغفرت "+(chGet().n||0)+" مرة النهاردة، الاستغفار نجاة"}).catch(function(){});
+        navigator.share({files:[file], text:"الاستغفار نجاة"}).catch(function(){});
       } else {
         var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="istighfar.png"; a.click();
         toast("اتنزلت الصورة، ابعتها على واتساب");
@@ -1421,15 +1421,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------- مشاركة الصفحة + QR ---------- */
   var SHARE_URL="https://ahmedgasser2024-boop.github.io/istighfar-najah/";
-  var SHARE_MSG="تطبيق الاستغفار نجاة، أذكار وقرآن يعمل بدون إنترنت. ادعي لأحمد إبراهيم عمار وأحمد محمد عثمان: ";
+  var SHARE_MSG="الاستغفار نجاة\n";
   function shareNote(t){ var n=el("share-note"); if(n){ n.textContent=t; n.hidden=false; setTimeout(function(){ n.hidden=true; }, 4000); } }
   (function(){
     var visit=el("share-visit"), install=el("share-install"), more=el("share-more"), copy=el("share-copy"), box=el("qr-box");
-    var INSTALL_MSG="تطبيق «الاستغفار نجاة»، أذكار وقرآن ومواقيت صلاة تعمل بدون إنترنت.\nطريقة التثبيت: افتح الرابط في كروم ← قائمة النقاط الثلاثة ← «إضافة إلى الشاشة الرئيسية» ← تثبيت. وبعدها يشتغل من غير نت.\n";
+    var INSTALL_MSG="الاستغفار نجاة\n";
     if(visit) visit.onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent(SHARE_MSG+SHARE_URL), "_blank"); };
     if(install) install.onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent(INSTALL_MSG+SHARE_URL), "_blank"); };
     if(more) more.onclick=function(){
-      if(navigator.share){ navigator.share({title:"الاستغفار نجاة", text:SHARE_MSG, url:SHARE_URL}).catch(function(){}); }
+      if(navigator.share){ navigator.share({title:"الاستغفار نجاة", text:"الاستغفار نجاة", url:SHARE_URL}).catch(function(){}); }
       else { shareNote("المشاركة مش متاحة على المتصفح ده، استخدم واتساب أو انسخ الرابط"); }
     };
     if(copy) copy.onclick=function(){
