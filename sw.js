@@ -1,5 +1,5 @@
 /* خدمة العمل بدون إنترنت — نسخة التطبيق تتغير مع كل نشر */
-const VERSION = "v37";
+const VERSION = "v38";
 const APP_CACHE = "najah-app-" + VERSION;
 const DATA_CACHE = "najah-data";     /* quran.json — ما يتنزّلش تاني مع كل تحديث */
 const AUDIO_CACHE = "najah-audio";   /* صوت السور اللي المستخدم نزّله — ما يتمسحش أبدًا */
@@ -17,7 +17,8 @@ const SHELL = [
   "./reem-kufi-700.woff2",
   "./plex-ar-400.woff2",
   "./plex-ar-600.woff2",
-  "./audio/istiaadha-minshawi.mp3"
+  "./audio/istiaadha-minshawi.mp3",
+  "./og-1200x630.png"
 ];
 const DATA = ["./quran.json", "./tafsir.json"];
 

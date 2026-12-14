@@ -416,6 +416,10 @@ body:has(.tb-pp:not([hidden])){padding-bottom:calc(74px + 58px)}
 body:not(.is-memorial) .tb-share{display:none}
 .tb-share-title{margin:0;font-family:"Amiri",Georgia,serif;font-size:16px;font-weight:700;color:var(--gold)}
 .tb-share-sub{margin:5px 0 12px;font-size:11px;color:var(--ink-2)}
+.tb-sharecard{margin:12px 0 4px;padding:10px;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
+.tb-shareimg{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);cursor:pointer}
+.tb-sharename{margin:10px 0 2px;font-family:"Amiri",Georgia,serif;font-size:15px;font-weight:700;color:var(--ink);text-align:center}
+.tb-sharelink{margin:0;font-size:10.5px;color:var(--ink-2);text-align:center;direction:ltr;word-break:break-all}
 .tb-share-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .tb-share-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:9px 16px;cursor:pointer}
 .tb-share-btn.is-visit{border-color:var(--gold);color:var(--gold);font-weight:700;padding:11px 22px}
@@ -564,7 +568,7 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <div class="tb-welcome" id="welcome" hidden><div class="tb-welcome-card"><p class="tb-welcome-title">أهلًا بيك</p><p class="tb-welcome-lead">التطبيق ده صدقة جارية. تلات حاجات بسرعة:</p><ul class="tb-welcome-list"><li><b>التابات تحت:</b> الرئيسية للمواقيت والورد، التسبيح للعدّاد، الأذكار لكل ذكر بعدّاده، القرآن للمصحف والتفسير، والمزيد للختمة والصيام والدعاء.</li><li><b>كل حاجة بتتحفظ على جهازك</b>، والتطبيق بيفضل شغال بدون إنترنت بعد أول زيارة.</li><li><b>صفحة الصدقة الجارية</b> فيها الدعاء لأحمد إبراهيم عمار وأحمد محمد عثمان، وتوصلها من «المزيد».</li></ul><button type="button" class="tb-welcome-go" id="welcome-go">يلا نبدأ</button><button type="button" class="tb-welcome-x" id="welcome-x" aria-label="إغلاق">×</button></div></div>
 <div class="tb-celebrate" id="celebrate" hidden><div class="tb-celebrate-card"><p class="tb-celebrate-title">تم وردك النهاردة ✓</p><p class="tb-celebrate-sub">ربنا يتقبّل</p><div class="tb-stars" aria-hidden="true"></div></div></div>
 <div class="tb-khatma" id="khatma-box"><p class="tb-khatma-title">الختمة</p><p class="tb-khatma-line" id="kh-line">…</p><div class="tb-khatma-bar"><i id="kh-bar"></i></div><div class="tb-khatma-btns"><button type="button" class="tb-share-btn" id="kh-add">+ صفحة قرأتها</button><button type="button" class="tb-share-btn" id="kh-reset">ختمة جديدة</button><select id="kh-perday" class="tb-khatma-sel"><option value="10">١٠ صفحات/يوم</option><option value="20" selected>٢٠ صفحة/يوم</option><option value="40">٤٠ صفحة/يوم</option><option value="60">٦٠ صفحة/يوم</option></select></div></div>
-<div class="tb-share" id="share-box"><p class="tb-share-title">شارك الصفحة، كل دعاء من غيرك صدقة جارية</p><p class="tb-share-sub">ابعت الرابط على واتساب أو خلّي حد يصوّر الكود</p><div class="tb-share-btns"><button type="button" class="tb-share-btn is-visit" id="share-visit">زيارة الموقع</button><button type="button" class="tb-share-btn is-install" id="share-install">تحميل التطبيق</button></div><div class="tb-share-btns tb-share-btns2"><button type="button" class="tb-share-btn" id="share-more">مشاركة…</button><button type="button" class="tb-share-btn" id="share-copy">نسخ الرابط</button></div><div class="tb-qr" id="qr-box" aria-label="كود QR لرابط التطبيق"></div><p class="tb-share-note" id="share-note" hidden></p></div>
+<div class="tb-share" id="share-box"><p class="tb-share-title">شارك الصفحة، كل دعاء من غيرك صدقة جارية</p><div class="tb-sharecard"><img class="tb-shareimg" id="share-img" src="og-1200x630.png" alt="الاستغفار نجاة" loading="lazy"><p class="tb-sharename">الاستغفار نجاة</p><p class="tb-sharelink" id="share-link"></p></div><p class="tb-share-sub">ابعت الرابط على واتساب أو خلّي حد يصوّر الكود</p><div class="tb-share-btns"><button type="button" class="tb-share-btn is-visit" id="share-visit">زيارة الموقع</button><button type="button" class="tb-share-btn is-install" id="share-install">تحميل التطبيق</button></div><div class="tb-share-btns tb-share-btns2"><button type="button" class="tb-share-btn" id="share-more">مشاركة…</button><button type="button" class="tb-share-btn" id="share-copy">نسخ الرابط</button></div><div class="tb-qr" id="qr-box" aria-label="كود QR لرابط التطبيق"></div><p class="tb-share-note" id="share-note" hidden></p></div>
 
 <section class="tb-sec" id="sec-quran" role="tabpanel" aria-labelledby="tab-quran">
 <div class="tb-qbar tb-qbar-search"><input class="tb-name-input" id="q-search" type="search" placeholder="ابحث في القرآن…"></div>
@@ -1434,6 +1438,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function shareNote(t){ var n=el("share-note"); if(n){ n.textContent=t; n.hidden=false; setTimeout(function(){ n.hidden=true; }, 4000); } }
   (function(){
     var visit=el("share-visit"), install=el("share-install"), more=el("share-more"), copy=el("share-copy"), box=el("qr-box");
+    var sl=el("share-link"); if(sl) sl.textContent=SHARE_URL;
+    var si=el("share-img");
+    if(si) si.onclick=function(){
+      fetch("og-1200x630.png").then(function(r){ return r.blob(); }).then(function(b){
+        var f; try{ f=new File([b], "istighfar-najah.png", {type:"image/png"}); }catch(e){}
+        if(f && navigator.canShare && navigator.canShare({files:[f]})){
+          navigator.share({files:[f], text:"الاستغفار نجاة", url:SHARE_URL}).catch(function(){});
+        } else {
+          var a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="istighfar-najah.png"; a.click();
+          shareNote("اتنزلت الصورة، ابعتها مع اللينك");
+        }
+      }).catch(function(){ shareNote("مش قادرين نحمّل الصورة دلوقتي"); });
+    };
     var INSTALL_MSG="الاستغفار نجاة\n";
     if(visit) visit.onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent(SHARE_MSG+SHARE_URL), "_blank"); };
     if(install) install.onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent(INSTALL_MSG+SHARE_URL), "_blank"); };
