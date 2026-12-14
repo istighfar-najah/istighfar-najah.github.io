@@ -1,5 +1,6 @@
 /**
  * عدّاد الذكر المشترك - صدقة جارية
+ * الإصدار 7.1: تصحيح مقارنة اليوم (خلايا التاريخ) ودمج الصفوف المكررة لنفس اليوم.
  * الإصدار 7: عدّاد فتحات مجهول (مرة لكل جهاز في اليوم) في شيت منفصل + إرجاع أرقام الفتحات،
  * مع كل تحصينات الإصدار 6.
  * الإصدار 6: تحصين الكتابة — حد منفصل لكل جهاز + سقف عام أعلى + فحص أصل الطلب + سقوف أصغر لكل ذكر،
@@ -164,6 +165,11 @@ function doGet(e) {
 }
 
 /* ---------- عدّاد الفتحات (مجهول: معرّف عشوائي من الجهاز فقط) ---------- */
+function dayKey_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, TZ, 'yyyy-MM-dd');
+  return String(v == null ? '' : v).trim();
+}
+
 function opensSheet_() {
   var ss = getSheet_();
   var sh = ss.getSheetByName(OPENS_SHEET);
@@ -171,6 +177,7 @@ function opensSheet_() {
     sh = ss.insertSheet(OPENS_SHEET);
     sh.getRange(1, 1, 1, 2).setValues([['اليوم', 'عدد الفتحات']]);
     sh.getRange(1, 1, 1, 2).setFontWeight('bold');
+    sh.getRange(2, 1, Math.max(1, sh.getMaxRows() - 1), 1).setNumberFormat('@');
   }
   return sh;
 }
@@ -183,16 +190,19 @@ function bumpOpen_(installId) {
   cache.put(dk, '1', 93600);
   var sh = opensSheet_();
   var last = sh.getLastRow();
-  if (last < 2) { sh.appendRow([day, 1]); return true; }
-  var rows = sh.getRange(2, 1, last - 1, 2).getValues();
-  for (var i = rows.length - 1; i >= 0; i--) {
-    if (String(rows[i][0]) === day) {
-      var cell = sh.getRange(i + 2, 2);
-      cell.setValue((Number(cell.getValue()) || 0) + 1);
-      return true;
-    }
+  if (last < 2) {
+    sh.getRange(2, 1, 1, 2).setValues([[day, 1]]);
+    return true;
   }
-  sh.appendRow([day, 1]);
+  var rows = sh.getRange(2, 1, last - 1, 2).getValues();
+  var hits = [], sum = 0;
+  for (var i = 0; i < rows.length; i++) {
+    if (dayKey_(rows[i][0]) === day) { hits.push(i + 2); sum += (Number(rows[i][1]) || 0); }
+  }
+  if (!hits.length) { sh.appendRow([day, 1]); return true; }
+  /* صف واحد لكل يوم: نجمع المكرر في أول صف ونمسح الباقي */
+  sh.getRange(hits[0], 1, 1, 2).setValues([[day, sum + 1]]);
+  for (var j = hits.length - 1; j >= 1; j--) { sh.deleteRow(hits[j]); }
   return true;
 }
 
@@ -206,7 +216,7 @@ function opensTotals_() {
   for (var i = 0; i < rows.length; i++) {
     var n = Number(rows[i][1]) || 0;
     total += n;
-    if (String(rows[i][0]) === day) today += n;
+    if (dayKey_(rows[i][0]) === day) today += n;
   }
   return { today: today, total: total };
 }

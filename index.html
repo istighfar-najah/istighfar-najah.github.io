@@ -940,8 +940,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     el("total").textContent = num(n);
   }
   function renderShared(d){
+    if(!d) return;
+    /* سطر الفتحات مستقل عن باقي الإجماليات */
+    var ol0=el("opens-line");
+    if(ol0 && typeof d.opens_total !== "undefined"){
+      ol0.textContent = "فتحات التطبيق: "+num(d.opens_today||0)+" النهاردة · "+num(d.opens_total||0)+" إجمالي";
+      ol0.hidden=false;
+    }
     if(!el("shared-total")) return;
-    if(!d || typeof d.total==="undefined") return;
+    if(typeof d.total==="undefined") return;
     el("badge-num").textContent = num(d.total);
     el("shared-total").textContent = num(d.total);
     el("shared-break").textContent = "أستغفر الله " + num(d.istighfar||0) + " · سبحان الله " + num(d.subhan||0) + " · الباقي " + num((d.total||0)-((d.istighfar||0)+(d.subhan||0)+(d.hawla||0)));
@@ -950,11 +957,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(d[p[0]]) parts.push(p[1]+" "+num(d[p[0]]));
     });
     if(parts.length){ b2.textContent = parts.join(" · "); b2.hidden=false; }
-    var ol=el("opens-line");
-    if(ol && typeof d.opens_total !== "undefined"){
-      ol.textContent = "فتحات التطبيق: "+num(d.opens_today||0)+" النهاردة · "+num(d.opens_total||0)+" إجمالي";
-      ol.hidden=false;
-    }
   }
 
   /* ---------- عدّاد الفتحات: مرة واحدة في اليوم لكل جهاز ---------- */
