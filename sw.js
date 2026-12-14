@@ -1,5 +1,10 @@
-const CACHE = "najah-v7";
-const ASSETS = [
+/* خدمة العمل بدون إنترنت — نسخة التطبيق تتغير مع كل نشر */
+const VERSION = "v8";
+const APP_CACHE = "najah-app-" + VERSION;
+const DATA_CACHE = "najah-data";     /* quran.json — ما يتنزّلش تاني مع كل تحديث */
+const AUDIO_CACHE = "najah-audio";   /* صوت السور اللي المستخدم نزّله — ما يتمسحش أبدًا */
+
+const SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
@@ -9,9 +14,9 @@ const ASSETS = [
   "./apple-touch-icon.png",
   "./amiri-400.woff2",
   "./amiri-700.woff2",
-  "./reem-kufi-700.woff2",
-  "./quran.json"
+  "./reem-kufi-700.woff2"
 ];
+const DATA = ["./quran.json"];
 
 function postAll(msg){
   self.clients.matchAll({includeUncontrolled:true}).then(function(cs){
@@ -21,12 +26,21 @@ function postAll(msg){
 
 self.addEventListener("install", function(e){
   e.waitUntil((async function(){
-    const cache = await caches.open(CACHE);
-    const total = ASSETS.length;
+    const cache = await caches.open(APP_CACHE);
+    const total = SHELL.length + DATA.length;
     let done = 0;
     postAll({type:"najah-progress", done:0, total:total});
-    for (const url of ASSETS) {
+    for (const url of SHELL) {
       try { await cache.add(new Request(url, {cache:"reload"})); } catch(err) {}
+      done++;
+      postAll({type:"najah-progress", done:done, total:total});
+    }
+    const data = await caches.open(DATA_CACHE);
+    for (const url of DATA) {
+      try {
+        const hit = await data.match(url);
+        if (!hit) await data.add(new Request(url, {cache:"reload"}));
+      } catch(err) {}
       done++;
       postAll({type:"najah-progress", done:done, total:total});
     }
@@ -36,11 +50,21 @@ self.addEventListener("install", function(e){
 });
 
 self.addEventListener("activate", function(e){
-  e.waitUntil(
-    caches.keys().then(function(keys){
-      return Promise.all(keys.filter(function(k){ return k !== CACHE; }).map(function(k){ return caches.delete(k); }));
-    }).then(function(){ return self.clients.claim(); })
-  );
+  e.waitUntil((async function(){
+    const keep = [APP_CACHE, DATA_CACHE, AUDIO_CACHE];
+    const keys = await caches.keys();
+    await Promise.all(keys.map(function(k){
+      if (keep.indexOf(k) >= 0) return null;
+      return caches.delete(k);   /* كاشات النسخ القديمة (najah-v1..v7 وغيرها) */
+    }));
+    await self.clients.claim();
+    postAll({type:"najah-activated", version: VERSION});
+  })());
+});
+
+self.addEventListener("message", function(e){
+  const d = e.data || {};
+  if (d.type === "skip-waiting") { self.skipWaiting(); }
 });
 
 self.addEventListener("fetch", function(e){
@@ -49,11 +73,22 @@ self.addEventListener("fetch", function(e){
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
+  /* بيانات القرآن: كاش منفصل، ما بيتنزّلش مع كل تحديث */
+  if (url.pathname.endsWith("/quran.json")) {
+    e.respondWith(caches.open(DATA_CACHE).then(function(c){
+      return c.match(req).then(function(hit){
+        if (hit) return hit;
+        return fetch(req).then(function(res){ c.put(req, res.clone()); return res; });
+      });
+    }));
+    return;
+  }
+
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req).then(function(res){
         const copy = res.clone();
-        caches.open(CACHE).then(function(c){ c.put(req, copy); }).catch(function(){});
+        caches.open(APP_CACHE).then(function(c){ c.put(req, copy); }).catch(function(){});
         return res;
       }).catch(function(){
         return caches.match("./index.html").then(function(r){ return r || caches.match("./"); });
@@ -67,7 +102,7 @@ self.addEventListener("fetch", function(e){
       if (hit) return hit;
       return fetch(req).then(function(res){
         const copy = res.clone();
-        caches.open(CACHE).then(function(c){ c.put(req, copy); }).catch(function(){});
+        caches.open(APP_CACHE).then(function(c){ c.put(req, copy); }).catch(function(){});
         return res;
       }).catch(function(){ return hit; });
     })

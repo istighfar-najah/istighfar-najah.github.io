@@ -6,8 +6,8 @@
 <title>الاستغفار نجاة — صدقة جارية على روح أحمد إبراهيم عمار وأحمد محمد عثمان</title>
 <meta name="description" content="الاستغفار نجاة: تسبيح واستغفار وأذكار الصباح والمساء والنوم وأدعية. كل ذكر بيتجمع في عدّاد واحد للجميع، ويعمل بدون إنترنت.">
 <meta name="theme-color" content="#14342a">
-<link rel="preload" href="fonts/amiri-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="amiri-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="amiri-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -252,6 +252,9 @@ body.is-quran .tb-top-actions .tb-icon-btn{border-color:rgba(169,128,60,.35)}
 .tb-resume-value{margin:3px 0 0;font-size:13px;color:var(--ink)}
 .tb-resume>div{flex:1 1 auto;min-width:0}
 .tb-resume-go{margin-inline-start:auto;border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.tb-update{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));z-index:60;border:1px solid var(--gold);
+  background:var(--card);color:var(--gold);font-family:inherit;font-size:12.5px;font-weight:700;border-radius:999px;padding:10px 18px;
+  box-shadow:0 10px 26px rgba(0,0,0,.35);cursor:pointer}
 .tb-sheet-wrap{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,16,13,.45);backdrop-filter:blur(2px)}
 .tb-sheet-wrap[hidden]{display:none}
 .tb-sheet{width:100%;max-width:480px;background:var(--page);color:var(--ink);border-radius:22px 22px 0 0;padding:18px 18px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
@@ -970,9 +973,43 @@ body.is-quran .tb-top-actions .tb-icon-btn{border-color:rgba(169,128,60,.35)}
     el("install-bar").style.width = "100%";
     setTimeout(function(){ box.hidden=true; }, 3500);
   }
+  var UPDATE_BAR_ID="tb-update";
+  function showUpdateBar(w){
+    if(document.getElementById(UPDATE_BAR_ID)) return;
+    var b=document.createElement("button");
+    b.id=UPDATE_BAR_ID; b.type="button"; b.className="tb-update";
+    b.textContent="في تحديث جديد — اضغط للتحديث";
+    b.addEventListener("click", function(){
+      try{ sessionStorage.setItem("najah-updating","1"); }catch(e){}
+      try{ if(w && w.postMessage) w.postMessage({type:"skip-waiting"}); }catch(e){}
+      setTimeout(function(){ location.reload(); }, 400);
+    });
+    document.body.appendChild(b);
+  }
   if("serviceWorker" in navigator){
     try{
-      navigator.serviceWorker.register("sw.js").catch(function(){});
+      navigator.serviceWorker.addEventListener("controllerchange", function(){
+        try{
+          if(sessionStorage.getItem("najah-updating")==="1"){
+            sessionStorage.removeItem("najah-updating");
+            location.reload();
+          }
+        }catch(e){}
+      });
+      navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(function(reg){
+        function checkUpdate(){ try{ reg.update(); }catch(e){} }
+        document.addEventListener("visibilitychange", function(){
+          if(document.visibilityState==="visible") checkUpdate();
+        });
+        setInterval(checkUpdate, 30*60*1000);
+        if(reg.waiting && navigator.serviceWorker.controller) showUpdateBar(reg.waiting);
+        reg.addEventListener("updatefound", function(){
+          var w=reg.installing; if(!w) return;
+          w.addEventListener("statechange", function(){
+            if(w.state==="installed" && navigator.serviceWorker.controller) showUpdateBar(w);
+          });
+        });
+      }).catch(function(){});
       navigator.serviceWorker.addEventListener("message", function(ev){
         var d = ev.data || {};
         if(d.type === "najah-progress") installProgress(d.done || 0, d.total || 1);
