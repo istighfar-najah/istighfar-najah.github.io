@@ -1,5 +1,5 @@
 /* خدمة العمل بدون إنترنت — نسخة التطبيق تتغير مع كل نشر */
-const VERSION = "v10";
+const VERSION = "v11";
 const APP_CACHE = "najah-app-" + VERSION;
 const DATA_CACHE = "najah-data";     /* quran.json — ما يتنزّلش تاني مع كل تحديث */
 const AUDIO_CACHE = "najah-audio";   /* صوت السور اللي المستخدم نزّله — ما يتمسحش أبدًا */
@@ -16,7 +16,7 @@ const SHELL = [
   "./amiri-700.woff2",
   "./reem-kufi-700.woff2"
 ];
-const DATA = ["./quran.json"];
+const DATA = ["./quran.json", "./tafsir.json"];
 
 function postAll(msg){
   self.clients.matchAll({includeUncontrolled:true}).then(function(cs){

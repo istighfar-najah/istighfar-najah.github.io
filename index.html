@@ -456,6 +456,8 @@ body:not(.is-memorial) .tb-share{display:none}
 <button type="button" class="tb-swatch" data-val="sage" style="--sw:#e3ebe1" aria-label="أخضر باهت"></button>
 <button type="button" class="tb-swatch" data-val="charcoal" style="--sw:#1b1f1d" aria-label="فحمي ليلي"></button>
 </div>
+<p class="tb-sheet-label">النسخة الأوفلاين</p>
+<p class="tb-sheet-note2" id="off-state">بيتحضّر للعمل بدون إنترنت…</p>
 <p class="tb-sheet-label">التنبيهات</p>
 <div class="tb-notif" id="notif-box">
 <div class="tb-notif-row"><label><input type="checkbox" id="nt-sabah"> أذكار الصباح</label><input type="time" id="nt-sabah-t" value="06:30"></div>
@@ -974,6 +976,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       n.onclick=function(){ try{ window.focus(); }catch(e){} n.close(); };
     }catch(e){}
   }
+  function offState(){
+    var e=el("off-state"); if(!e) return;
+    var ready = getSt(INSTALL_KEY,"")==="1";
+    e.textContent = ready
+      ? "جاهز للعمل بدون إنترنت ✓ — القرآن والتفسير والخطوط والأيقونات محفوظة على جهازك."
+      : "بيتحضّر للعمل بدون إنترنت… سيب الصفحة مفتوحة شوية والنت شغال.";
+  }
+  (function(){ if(el("off-state")){ offState(); setInterval(offState, 3000); } })();
+
   function ntCheck(){
     var c=ntGet(), now=new Date(), today=ntToday();
     var hm=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
