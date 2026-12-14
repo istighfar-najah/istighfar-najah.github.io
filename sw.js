@@ -1,4 +1,4 @@
-const CACHE = "najah-v6";
+const CACHE = "najah-v7";
 const ASSETS = [
   "./",
   "./index.html",
@@ -7,8 +7,9 @@ const ASSETS = [
   "./icon-512.png",
   "./icon-512-maskable.png",
   "./apple-touch-icon.png",
-  "./fonts/amiri-400.woff2",
-  "./fonts/amiri-700.woff2",
+  "./amiri-400.woff2",
+  "./amiri-700.woff2",
+  "./reem-kufi-700.woff2",
   "./quran.json"
 ];
 
