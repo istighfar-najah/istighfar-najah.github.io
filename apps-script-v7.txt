@@ -1,0 +1,420 @@
+/**
+ * عدّاد الذكر المشترك - صدقة جارية
+ * الإصدار 7: عدّاد فتحات مجهول (مرة لكل جهاز في اليوم) في شيت منفصل + إرجاع أرقام الفتحات،
+ * مع كل تحصينات الإصدار 6.
+ * الإصدار 6: تحصين الكتابة — حد منفصل لكل جهاز + سقف عام أعلى + فحص أصل الطلب + سقوف أصغر لكل ذكر،
+ * مع الحفاظ على نفس رابط النشر ونفس شكل الشيت. (الإصدار 5: توكن + حد عام + الأعمدة الجديدة.)
+ *
+ * doPost: يستقبل دفعة ذكر ويضيف صفًا (أو صفًا لكل ذكر) في الشيت
+ * doGet : يرجّع الإجمالي المشترك (JSON أو JSONP)
+ */
+
+var PROP_SHEET_ID = 'SHEET_ID';
+var LOG_SHEET = 'سجل التسبيح';
+var OPENS_SHEET = 'الفتحات';
+var TOTALS_SHEET = 'الإجمالي';
+var TZ = 'Africa/Cairo';
+var APP_TOKEN = 'nj7f3c9a2b5e8d1a4c6f0b3e7d9a2c5f';   // توكن التطبيق (تمويه ضد السبام، مش مصادقة حقيقية)
+var RATE_MAX = 600;          // سقف عام لكل الدفعات في الدقيقة (شبكة أمان)
+var RATE_PER_INSTALL = 30;   // أقصى دفعات في الدقيقة من جهاز واحد
+var MAX_EVENT_COUNT = 500;   // أقصى عدد في الذكر الواحد داخل الدفعة
+var MAX_EVENTS = 40;         // أقصى عدد أحداث في الدفعة
+var ALLOWED_ORIGINS = ['https://ahmedgasser2024-boop.github.io'];
+
+var HEADERS = ['التاريخ والوقت', 'الاسم (اختياري)', 'أستغفر الله', 'سبحان الله', 'لا حول ولا قوة إلا بالله', 'الإجمالي', 'القسم', 'الذكر'];
+var TOT_HEADERS = ['إجمالي التسبيح', 'أستغفر الله', 'سبحان الله', 'لا حول ولا قوة إلا بالله', 'عدد الدفعات', 'أذكار الصباح', 'أذكار المساء', 'أذكار النوم', 'أدعية', 'أذكار اليوم', 'الحمد لله', 'لا إله إلا الله', 'الله أكبر', 'أذكار الاستيقاظ', 'أذكار بعد الصلاة', 'الصلاة على النبي'];
+
+var SECTIONS = {
+  sabah:     { title: 'أذكار الصباح', col: 6 },
+  masa:      { title: 'أذكار المساء', col: 7 },
+  nawm:      { title: 'أذكار النوم',  col: 8 },
+  dua:       { title: 'أدعية',        col: 9 },
+  yawm:      { title: 'أذكار اليوم',  col: 10 },
+  istiqazah: { title: 'أذكار الاستيقاظ', col: 14 },
+  salah:     { title: 'أذكار بعد الصلاة', col: 15 }
+};
+
+// أعمدة كلمات التسبيح داخل صف الإجمالي (خلايا 1-based)
+var TASBIH_COLS = { istighfar: 2, subhan: 3, hawla: 4, hamd: 11, tahlil: 12, takbir: 13, salahn: 16 };
+
+function buildSheet_() {
+  var ss = SpreadsheetApp.create('تسبيح - صدقة جارية (السجل)');
+
+  var log = ss.getSheets()[0];
+  log.setName(LOG_SHEET);
+  log.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  log.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#14342a').setFontColor('#f7f2e6');
+  log.setFrozenRows(1);
+  log.setRightToLeft(true);
+  log.setColumnWidth(1, 165);
+  log.setColumnWidth(2, 150);
+  log.setColumnWidth(3, 110);
+  log.setColumnWidth(4, 110);
+  log.setColumnWidth(5, 210);
+  log.setColumnWidth(6, 90);
+  log.setColumnWidth(7, 130);
+  log.setColumnWidth(8, 190);
+
+  var tot = ss.insertSheet(TOTALS_SHEET);
+  tot.getRange(1, 1, 1, TOT_HEADERS.length).setValues([TOT_HEADERS]);
+  tot.getRange(1, 1, 1, TOT_HEADERS.length).setFontWeight('bold');
+  tot.getRange(2, 1, 1, TOT_HEADERS.length).setValues([new Array(TOT_HEADERS.length).fill(0)]);
+  tot.setRightToLeft(true);
+
+  PropertiesService.getScriptProperties().setProperty(PROP_SHEET_ID, ss.getId());
+  return ss;
+}
+
+function getSheet_() {
+  var id = PropertiesService.getScriptProperties().getProperty(PROP_SHEET_ID);
+  if (id) {
+    try {
+      return SpreadsheetApp.openById(id);
+    } catch (err) {
+      // الشيت اتمسح أو الإذن اشتال - نعمل واحد جديد
+    }
+  }
+  return buildSheet_();
+}
+
+/** يضيف الأعمدة الجديدة للشيت القديم من غير ما يلمس أي صف موجود */
+function ensureSchema_(ss) {
+  var log = ss.getSheetByName(LOG_SHEET);
+  if (log) {
+    var width = Math.max(log.getLastColumn(), 1);
+    if (width < HEADERS.length) {
+      log.getRange(1, width + 1, 1, HEADERS.length - width)
+         .setValues([HEADERS.slice(width)])
+         .setFontWeight('bold').setBackground('#14342a').setFontColor('#f7f2e6');
+    }
+  }
+  var tot = ss.getSheetByName(TOTALS_SHEET);
+  if (tot) {
+    var tw = Math.max(tot.getLastColumn(), 1);
+    if (tw < TOT_HEADERS.length) {
+      tot.getRange(1, tw + 1, 1, TOT_HEADERS.length - tw).setValues([TOT_HEADERS.slice(tw)]);
+      tot.getRange(2, tw + 1, 1, TOT_HEADERS.length - tw).setValues([new Array(TOT_HEADERS.length - tw).fill(0)]);
+    }
+  }
+  return log;
+}
+
+function totals_() {
+  var ss = getSheet_();
+  var tot = ss.getSheetByName(TOTALS_SHEET);
+  if (!tot) {
+    tot = ss.insertSheet(TOTALS_SHEET);
+    tot.getRange(1, 1, 1, TOT_HEADERS.length).setValues([TOT_HEADERS]);
+    tot.getRange(2, 1, 1, TOT_HEADERS.length).setValues([new Array(TOT_HEADERS.length).fill(0)]);
+  }
+  ensureSchema_(ss);
+  var row = tot.getRange(2, 1, 1, TOT_HEADERS.length).getValues()[0];
+  var n = function (i) { return Number(row[i]) || 0; };
+  var sum = 0;
+  for (var k = 1; k < TOT_HEADERS.length; k++) sum += n(k);
+  if (n(0) !== sum) {
+    // صف الإجمالي مش متساوي مع أعمدته - نعيد حسابه من السجل مرة واحدة
+    repairFromLog_(ss, tot);
+    row = tot.getRange(2, 1, 1, TOT_HEADERS.length).getValues()[0];
+    n = function (i) { return Number(row[i]) || 0; };
+  }
+  return {
+    total: n(0),
+    istighfar: n(1),
+    subhan: n(2),
+    hawla: n(3),
+    sabah: n(5),
+    masa: n(6),
+    nawm: n(7),
+    dua: n(8),
+    yawm: n(9),
+    hamd: n(10),
+    tahlil: n(11),
+    takbir: n(12),
+    istiqazah: n(13),
+    salah: n(14),
+    salahn: n(15),
+    batches: n(4),
+    sheetUrl: ss.getUrl(),
+    sheetId: ss.getId()
+  };
+}
+
+function out_(obj, callback) {
+  var body = JSON.stringify(obj);
+  if (callback) {
+    return ContentService.createTextOutput(callback + '(' + body + ');')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(body)
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var cb = e && e.parameter && e.parameter.callback;
+  try {
+    var t = totals_();
+    var o = opensTotals_();
+    t.opens_today = o.today;
+    t.opens_total = o.total;
+    return out_(t, cb);
+  } catch (err) {
+    return out_({ ok: false, error: String(err) }, cb);
+  }
+}
+
+/* ---------- عدّاد الفتحات (مجهول: معرّف عشوائي من الجهاز فقط) ---------- */
+function opensSheet_() {
+  var ss = getSheet_();
+  var sh = ss.getSheetByName(OPENS_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(OPENS_SHEET);
+    sh.getRange(1, 1, 1, 2).setValues([['اليوم', 'عدد الفتحات']]);
+    sh.getRange(1, 1, 1, 2).setFontWeight('bold');
+  }
+  return sh;
+}
+
+function bumpOpen_(installId) {
+  var day = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+  var cache = CacheService.getScriptCache();
+  var dk = 'op_' + installId + '_' + day;
+  if (cache.get(dk)) return false;          /* نفس الجهاز في نفس اليوم */
+  cache.put(dk, '1', 93600);
+  var sh = opensSheet_();
+  var last = sh.getLastRow();
+  if (last < 2) { sh.appendRow([day, 1]); return true; }
+  var rows = sh.getRange(2, 1, last - 1, 2).getValues();
+  for (var i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i][0]) === day) {
+      var cell = sh.getRange(i + 2, 2);
+      cell.setValue((Number(cell.getValue()) || 0) + 1);
+      return true;
+    }
+  }
+  sh.appendRow([day, 1]);
+  return true;
+}
+
+function opensTotals_() {
+  var sh = getSheet_().getSheetByName(OPENS_SHEET);
+  if (!sh) return { today: 0, total: 0 };
+  var last = sh.getLastRow();
+  if (last < 2) return { today: 0, total: 0 };
+  var rows = sh.getRange(2, 1, last - 1, 2).getValues();
+  var day = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), today = 0, total = 0;
+  for (var i = 0; i < rows.length; i++) {
+    var n = Number(rows[i][1]) || 0;
+    total += n;
+    if (String(rows[i][0]) === day) today += n;
+  }
+  return { today: today, total: total };
+}
+
+function clamp_(v) {
+  return Math.max(0, Math.min(5000, parseInt(v, 10) || 0));
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    var body = {};
+    try {
+      body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    } catch (err) {
+      body = {};
+    }
+
+    if (String(body.t || '') !== APP_TOKEN) {
+      return out_({ ok: false, error: 'forbidden' }, null);
+    }
+    /* فحص أصل الطلب: التطبيق بيبعت الـ origin بتاعه */
+    var origin = String(body.o || '');
+    if (origin && ALLOWED_ORIGINS.indexOf(origin) < 0) {
+      return out_({ ok: false, error: 'bad_origin' }, null);
+    }
+
+    var cache = CacheService.getScriptCache();
+    var minute = Utilities.formatDate(new Date(), TZ, 'yyyyMMddHHmm');
+    var installId = String(body.k || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 40) || 'anon';
+
+    /* حد لكل جهاز: جهاز واحد مايقدرش يزحم باقي الأجهزة */
+    var perKey = 'ri_' + installId + '_' + minute;
+    var per = Number(cache.get(perKey) || 0);
+    if (per >= RATE_PER_INSTALL) {
+      return out_({ ok: false, error: 'rate_limited_install' }, null);
+    }
+    cache.put(perKey, String(per + 1), 120);
+
+    /* سقف عام أعلى بكتير، شبكة أمان ضد هجمة موزّعة */
+    var rlKey = 'rl_' + minute;
+    var rl = Number(cache.get(rlKey) || 0);
+    if (rl >= RATE_MAX) {
+      return out_({ ok: false, error: 'rate_limited' }, null);
+    }
+    cache.put(rlKey, String(rl + 1), 120);
+
+    /* فتحة واحدة: بتتسجل في شيت الفتحات بس ومش بتلمس عدادات الذكر */
+    if (Number(body.open) === 1) {
+      bumpOpen_(installId);
+      var ot = opensTotals_();
+      return out_({ ok: true, opens: 1, opens_today: ot.today, opens_total: ot.total }, null);
+    }
+
+    var i = clamp_(body.istighfar);
+    var s = clamp_(body.subhan);
+    var h = clamp_(body.hawla);
+    var events = Array.isArray(body.events) ? body.events.slice(0, MAX_EVENTS) : [];
+
+    if (i + s + h === 0 && events.length === 0) {
+      return out_({ ok: true, skipped: true }, null);
+    }
+
+    var name = String(body.name || '').replace(/[<>]/g, '').trim().slice(0, 60);
+    var ss = getSheet_();
+    var log = ensureSchema_(ss);
+    if (!log) {
+      log = ss.insertSheet(LOG_SHEET);
+      log.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+    }
+
+    var tot = ss.getSheetByName(TOTALS_SHEET);
+    var row = tot.getRange(2, 1, 1, TOT_HEADERS.length).getValues()[0];
+    var num = [];
+    for (var k = 0; k < TOT_HEADERS.length; k++) num.push(Number(row[k]) || 0);
+
+    var now = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss');
+    var rows = [];
+
+    // 1) دفعة التسبيح بالشكل القديم (أستغفر الله / سبحان الله / لا حول ولا قوة)
+    if (i + s + h > 0) {
+      rows.push([now, name, i, s, h, i + s + h, 'تسبيح', '']);
+      num[1] += i;
+      num[2] += s;
+      num[3] += h;
+      num[0] += i + s + h;
+      num[4] += 1;
+    }
+
+    // 2) دفعات أقسام الأذكار: صف لكل ذكر
+    for (var j = 0; j < events.length; j++) {
+      var ev = events[j] || {};
+      var secId = String(ev.s || '');
+      var count = Math.min(MAX_EVENT_COUNT, clamp_(ev.n));
+      if (count === 0) continue;
+      var label = String(ev.l || '').replace(/[<>]/g, '').trim().slice(0, 90);
+      var title = '', col = 0;
+      if (secId === 'tasbih') {
+        var tc = TASBIH_COLS[String(ev.i || '')];
+        if (!tc) continue;
+        title = 'تسبيح'; col = tc - 1;
+      } else {
+        var sec = SECTIONS[secId];
+        if (!sec) continue;
+        title = sec.title; col = sec.col - 1;
+      }
+      rows.push([now, name, '', '', '', count, title, label]);
+      num[col] += count;
+      num[0] += count;
+      num[4] += 1;
+    }
+
+    if (rows.length === 0) {
+      return out_({ ok: true, skipped: true }, null);
+    }
+
+    log.getRange(log.getLastRow() + 1, 1, rows.length, HEADERS.length).setValues(rows);
+    tot.getRange(2, 1, 1, TOT_HEADERS.length).setValues([num]);
+
+    return out_({
+      ok: true,
+      total: num[0],
+      istighfar: num[1],
+      subhan: num[2],
+      hawla: num[3],
+      sabah: num[5],
+      masa: num[6],
+      nawm: num[7],
+      dua: num[8],
+      yawm: num[9],
+      hamd: num[10],
+      tahlil: num[11],
+      takbir: num[12],
+      batches: num[4],
+      sheetUrl: ss.getUrl()
+    }, null);
+  } catch (err) {
+    return out_({ ok: false, error: String(err) }, null);
+  } finally {
+    try { lock.releaseLock(); } catch (err2) {}
+  }
+}
+
+
+/** يعيد حساب صف الإجمالي من السجل نفسه (كل الأعمدة، بما فيها الجديدة) */
+function repairFromLog_(ss, tot) {
+  var log = ensureSchema_(ss);
+  var last = log.getLastRow();
+  var num = new Array(TOT_HEADERS.length).fill(0);
+  var batches = 0;
+  var WORD_COL = { 'أستغفر الله': 1, 'سبحان الله': 2, 'لا حول ولا قوة إلا بالله': 3,
+                   'الحمد لله': 10, 'لا إله إلا الله': 11, 'الله أكبر': 12, 'صلّ على النبي': 15 };
+  var SEC_COL = {};
+  for (var k in SECTIONS) { SEC_COL[SECTIONS[k].title] = SECTIONS[k].col - 1; }
+  if (last > 1) {
+    var vals = log.getRange(2, 1, last - 1, HEADERS.length).getValues();
+    for (var r = 0; r < vals.length; r++) {
+      var row = vals[r];
+      var cnt = Number(row[5]) || 0;
+      var sec = String(row[6] || '').trim();
+      var label = String(row[7] || '').trim();
+      batches++;
+      // الصفوف القديمة (دفعة تسبيح): الأعمدة 3 و4 و5
+      num[1] += Number(row[2]) || 0;
+      num[2] += Number(row[3]) || 0;
+      num[3] += Number(row[4]) || 0;
+      if (sec === 'تسبيح') {
+        if (WORD_COL.hasOwnProperty(label)) num[WORD_COL[label]] += cnt;
+      } else if (SEC_COL.hasOwnProperty(sec)) {
+        num[SEC_COL[sec]] += cnt;
+      }
+    }
+  }
+  var sum = 0;
+  for (var c = 1; c < num.length; c++) { if (c !== 4) sum += num[c]; }
+  num[0] = sum;
+  num[4] = batches;
+  tot.getRange(2, 1, 1, TOT_HEADERS.length).setValues([num]);
+  Logger.log('REPAIR total=' + num[0] + ' batches=' + batches + ' ' + JSON.stringify(num));
+  return num;
+}
+
+/** تُشغَّل يدويًا من المحرر عند الحاجة */
+function repair() {
+  var ss = getSheet_();
+  var tot = ss.getSheetByName(TOTALS_SHEET);
+  repairFromLog_(ss, tot);
+  return totals_().total;
+}
+
+/** تُشغَّل مرة واحدة من المحرر لإنشاء الشيت */
+function setup() {
+  var ss = buildSheet_();
+  Logger.log('SHEET_URL=' + ss.getUrl());
+  return ss.getUrl();
+}
+
+/** تصفير السجل والإجمالي (تُشغَّل من المحرر) */
+function resetAll() {
+  var ss = getSheet_();
+  var log = ss.getSheetByName(LOG_SHEET);
+  if (log) {
+    var last = log.getLastRow();
+    if (last > 1) log.getRange(2, 1, last - 1, HEADERS.length).clearContent();
+  }
+  var tot = ss.getSheetByName(TOTALS_SHEET);
+  if (tot) tot.getRange(2, 1, 1, TOT_HEADERS.length).setValues([new Array(TOT_HEADERS.length).fill(0)]);
+  Logger.log('RESET_DONE total=' + totals_().total);
+  return totals_().total;
+}
