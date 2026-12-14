@@ -46,6 +46,8 @@ html{margin:0;padding:0}
 body{margin:0;padding:0;background:var(--page);color:var(--ink);-webkit-text-size-adjust:100%;
   font-family:-apple-system,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;overflow-x:hidden;
   transition:background 200ms ease,color 200ms ease}
+@media (min-width:700px){.tb-root{max-width:680px;margin:0 auto;border-radius:26px;box-shadow:0 24px 60px -30px rgba(0,0,0,.45)}
+.tb-nav{max-width:680px;left:50%!important;right:auto!important;transform:translateX(-50%);border-radius:22px 22px 0 0}}
 .tb-root{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"page";padding:14px 16px 20px;
   background:radial-gradient(120% 55% at 50% 0%,var(--page-glow) 0%,transparent 70%)}
 .tb-col{grid-area:page;position:relative;z-index:1;max-width:640px;margin:0 auto;width:100%;min-width:0}
@@ -1315,7 +1317,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function startAudioPreload(){
     if(!BUNDLED || !window.caches) return;
-    if(st("najah-audio-bundled","")==="1") return;
+    if(st("najah-audio-bundled-v2","")==="1") return;
     var list=[];
     BUNDLED.surahs.forEach(function(s){ for(var a=1;a<=s.count;a++) list.push(bundledPath(s.n,a)); });
     if(!list.length) return;
@@ -1327,7 +1329,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     caches.open(ACACHE).then(function(c){
       function finish(){
         bar.textContent="الصوت جاهز للعمل بدون إنترنت ✓";
-        setSt("najah-audio-bundled","1");
+        setSt("najah-audio-bundled-v2","1");
         setTimeout(function(){ if(bar.parentNode) bar.parentNode.removeChild(bar); }, 4000);
       }
       function tick(){
