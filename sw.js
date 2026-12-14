@@ -1,5 +1,5 @@
 /* خدمة العمل بدون إنترنت — نسخة التطبيق تتغير مع كل نشر */
-const VERSION = "v9";
+const VERSION = "v10";
 const APP_CACHE = "najah-app-" + VERSION;
 const DATA_CACHE = "najah-data";     /* quran.json — ما يتنزّلش تاني مع كل تحديث */
 const AUDIO_CACHE = "najah-audio";   /* صوت السور اللي المستخدم نزّله — ما يتمسحش أبدًا */
@@ -74,7 +74,7 @@ self.addEventListener("fetch", function(e){
   if (url.origin !== location.origin) return;
 
   /* بيانات القرآن: كاش منفصل، ما بيتنزّلش مع كل تحديث */
-  if (url.pathname.endsWith("/quran.json")) {
+  if (url.pathname.endsWith("/quran.json") || url.pathname.endsWith("/tafsir.json")) {
     e.respondWith(caches.open(DATA_CACHE).then(function(c){
       return c.match(req).then(function(hit){
         if (hit) return hit;
