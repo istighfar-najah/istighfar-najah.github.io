@@ -1420,7 +1420,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   })();
 
   /* ---------- مشاركة الصفحة + QR ---------- */
-  var SHARE_URL="https://ahmedgasser2024-boop.github.io/istighfar-najah/";
+  /* لينك المشاركة بيتبع الدومين اللي التطبيق مفتوح منه، فمش محتاج تعديل لو الاسم اتغيّر */
+  var SHARE_URL=(function(){
+    try{
+      var o=location.origin;
+      if(/^https:\/\//.test(o) && !/localhost|127\.0\.0\.1/.test(o)) return o+"/";
+    }catch(e){}
+    return "https://ahmedgasser2024-boop.github.io/istighfar-najah/";
+  })();
   var SHARE_MSG="الاستغفار نجاة\n";
   function shareNote(t){ var n=el("share-note"); if(n){ n.textContent=t; n.hidden=false; setTimeout(function(){ n.hidden=true; }, 4000); } }
   (function(){
