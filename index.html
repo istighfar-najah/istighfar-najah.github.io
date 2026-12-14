@@ -18,7 +18,14 @@
 @font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url('amiri-700.woff2') format('woff2')}
 @font-face{font-family:'Reem Kufi';font-style:normal;font-weight:700;font-display:swap;src:url('reem-kufi-700.woff2') format('woff2')}
 
+@font-face{font-family:"Plex Arabic";src:url("plex-ar-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Arabic";src:url("plex-ar-600.woff2") format("woff2");font-weight:600;font-display:swap}
 :root{
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+  --r-sm:12px;--r-md:16px;--r-lg:22px;
+  --fs-xs:11px;--fs-sm:12.5px;--fs-md:14px;--fs-lg:17px;--fs-xl:22px;
+  --dur:200ms;--ease:cubic-bezier(.2,.7,.3,1);
+  --ui:"Plex Arabic",-apple-system,"Segoe UI","Noto Naskh Arabic","Helvetica Neue",Arial,sans-serif;
   /* ليل فاخر (الافتراضي) */
   --page:#0f2018;--page-glow:#0b1a13;--ink:#f1ecdc;--ink-2:#a7b4aa;--gold:#c9a227;
   --card:#1d3a2c;--panel:#17301f;--panel-2:#12261a;--line:rgba(201,162,39,.22);
@@ -44,7 +51,7 @@
 *{box-sizing:border-box}
 html{margin:0;padding:0}
 body{margin:0;padding:0;background:var(--page);color:var(--ink);-webkit-text-size-adjust:100%;
-  font-family:-apple-system,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;overflow-x:hidden;
+  font-family:var(--ui);line-height:1.85;overflow-x:hidden;
   transition:background 200ms ease,color 200ms ease}
 @media (min-width:700px){.tb-root{max-width:680px;margin:0 auto;border-radius:26px;box-shadow:0 24px 60px -30px rgba(0,0,0,.45)}
 .tb-nav{max-width:680px;left:50%!important;right:auto!important;transform:translateX(-50%);border-radius:22px 22px 0 0}}
@@ -101,7 +108,11 @@ body:not(.is-home) .tb-name-row{display:none}
 .tb-mem-watermark{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;border-radius:18px}
 .tb-mem-watermark .tb-watermark-text{max-width:100%}
 #sec-memorial .tb-hero,#sec-memorial .tb-group,#sec-memorial .tb-sr{position:relative;z-index:1}
-.tb-sec.is-active{display:block}
+.tb-sec.is-active{display:block;animation:tbFade var(--dur) var(--ease)}
+@keyframes tbFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tb-navbtn,.tb-pbtn,.tb-share-btn,.tb-square,.tb-zk{transition:transform 160ms var(--ease),background var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.tb-navbtn:active,.tb-pbtn:active,.tb-share-btn:active,.tb-square:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .tb-sec-intro{margin:14px auto 2px;max-width:520px;font-size:12px;line-height:1.8;color:var(--ink-2);text-align:center}
 .tb-name-row{max-width:520px;margin:12px auto 0}
 .tb-name-input{width:100%;min-height:42px;padding:9px 13px;border-radius:12px;border:1px solid var(--line);background:var(--chip);
@@ -319,11 +330,15 @@ body:not(.is-memorial) .tb-share{display:none}
 .tb-seek{flex:1 1 auto;-webkit-appearance:none;height:4px;border-radius:999px;background:var(--line);outline:none}
 .tb-seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--gold);border:0}
 .tb-time{flex:0 0 auto;font-size:11px;color:var(--ink-2);min-width:78px;text-align:center}
-.tb-player-actions{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-.tb-pbtn{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-family:inherit;font-size:11.5px;cursor:pointer}
+.tb-player-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:10px;width:100%}
+.tb-pbtn{min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-family:inherit;font-size:12px;
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;justify-content:center}
+.tb-player-actions .tb-time{grid-column:1/-1;text-align:center}
 .tb-pbtn.is-on{border-color:var(--gold);color:var(--gold)}
-.tb-qbar{display:flex;gap:8px;margin:14px auto 0;max-width:520px;flex-wrap:wrap}
-.tb-qbar .tb-name-input{flex:1 1 180px}
+.tb-qbar{display:flex;align-items:center;gap:8px;margin:10px auto 0;max-width:560px;flex-wrap:wrap;min-height:44px}
+.tb-qbar-search{margin-top:14px}
+.tb-qbar .tb-name-input{flex:1 1 100%;min-height:44px}
+.tb-qbar-tools .tb-qresume{flex:0 1 auto}
 .tb-qresume{min-height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .tb-qresume[hidden]{display:none}
 .tb-qlist{margin:10px auto 0;max-width:520px}
@@ -352,10 +367,11 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 .tb-ayah-num{transition:background 200ms ease,color 200ms ease,box-shadow 200ms ease}
 [data-theme="dark"] .tb-ayah.is-playing{background:linear-gradient(180deg,rgba(201,162,39,.26),rgba(201,162,39,.14));box-shadow:0 0 0 1px rgba(201,162,39,.55),0 12px 30px -14px rgba(201,162,39,.5),inset 0 0 26px rgba(201,162,39,.12)}
 .tb-pbtn.is-on{border-color:#c9a227;color:#8a6a2a;background:rgba(201,162,39,.12)}
-.tb-ayah{display:block;width:100%;padding:8px 12px;margin:4px 0 0;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--zk-ink);font-family:inherit;text-align:start;cursor:pointer}
+.tb-ayah{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:8px;align-items:start;width:100%;padding:10px 12px;margin:4px 0 0;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--zk-ink);font-family:inherit;text-align:start;cursor:pointer}
+.tb-ayah .tb-tafsir{grid-column:1/-1}
 .tb-ayah.is-mark{border-color:var(--gold);background:var(--zk-bg)}
 .tb-ayah-text{font-family:"Amiri",Georgia,serif;font-size:19px;line-height:2.15;display:block}
-.tb-ayah-num{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 5px;margin:0 6px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-size:10px;vertical-align:middle}
+.tb-ayah-num{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;margin:2px 0 0;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-size:11px;line-height:1}
 
 </style>
 </head>
@@ -429,8 +445,8 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <div class="tb-share" id="share-box"><p class="tb-share-title">شارك الصفحة — كل دعاء من غيرك صدقة جارية</p><p class="tb-share-sub">ابعت الرابط على واتساب أو خلّي حد يصوّر الكود</p><div class="tb-share-btns"><button type="button" class="tb-share-btn is-visit" id="share-visit">زيارة الموقع</button><button type="button" class="tb-share-btn is-install" id="share-install">تحميل التطبيق</button></div><div class="tb-share-btns tb-share-btns2"><button type="button" class="tb-share-btn" id="share-more">مشاركة…</button><button type="button" class="tb-share-btn" id="share-copy">نسخ الرابط</button></div><div class="tb-qr" id="qr-box" aria-label="كود QR لرابط التطبيق"></div><p class="tb-share-note" id="share-note" hidden></p></div>
 
 <section class="tb-sec" id="sec-quran" role="tabpanel" aria-labelledby="tab-quran">
-<div class="tb-qbar"><input class="tb-name-input" id="q-search" type="search" placeholder="ابحث في القرآن…"><button type="button" class="tb-qresume" id="q-resume" hidden>متابعة القراءة</button></div>
-<div class="tb-qbar"><button type="button" class="tb-qresume" id="q-dlall">تحميل صوت السور المشهورة</button><span class="tb-time" id="q-dlstatus"></span></div>
+<div class="tb-qbar tb-qbar-search"><input class="tb-name-input" id="q-search" type="search" placeholder="ابحث في القرآن…"></div>
+<div class="tb-qbar tb-qbar-tools"><button type="button" class="tb-qresume" id="q-resume" hidden>متابعة القراءة</button><button type="button" class="tb-qresume" id="q-dlall">تحميل صوت السور المشهورة</button><span class="tb-time" id="q-dlstatus"></span></div>
 <div class="tb-qlist" id="q-list"><p class="tb-sec-intro">جاري تحميل المصحف…</p></div>
 <div class="tb-qread" id="q-read" hidden></div>
 </section>
@@ -1613,7 +1629,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(audio){ audio.pause(); }
     var html=buildPlayer(s)+'<div class="tb-qhead"><button type="button" class="tb-qback" id="q-back">→ السور</button><span class="tb-qtitle">سورة '+esc(s.name)+'</span><span class="tb-qnum">'+toAr(s.n)+'</span></div>';
     s.ayahs.forEach(function(t,i){
-      html+='<div class="tb-ayah" data-a="'+(i+1)+'"><span class="tb-ayah-text">'+esc(t)+' <span class="tb-ayah-num">'+toAr(i+1)+'</span></span></div>';
+      html+='<div class="tb-ayah" data-a="'+(i+1)+'"><span class="tb-ayah-num">'+toAr(i+1)+'</span><span class="tb-ayah-text">'+esc(t)+'</span></div>';
     });
     read.innerHTML=html; read.hidden=false; list.hidden=true;
     Array.prototype.forEach.call(read.querySelectorAll(".tb-ayah"), function(el, idx){
