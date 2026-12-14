@@ -319,6 +319,11 @@ body:not(.is-memorial) .tb-khatma{display:none}
   padding:10px 16px;font-size:12.5px;line-height:1.6;text-align:center;opacity:0;pointer-events:none;
   transition:opacity 180ms ease,transform 180ms ease}
 .tb-toast.is-on{opacity:1;transform:translate(-50%,0)}
+.tb-netchip{position:fixed;top:calc(6px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:70;
+  background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line);border-radius:999px;
+  padding:5px 14px;font-size:11px;font-weight:600;white-space:nowrap}
+.tb-netchip[hidden]{display:none!important}
+.is-offline .tb-netchip{color:var(--gold);border-color:var(--gold)}
 .tb-khatma-bar{margin:10px 0 12px;height:6px;border-radius:999px;background:var(--panel-2);overflow:hidden}
 .tb-khatma-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width 200ms ease}
 .tb-khatma-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
@@ -1167,6 +1172,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return WIRD_SET[((doy%WIRD_SET.length)+WIRD_SET.length)%WIRD_SET.length];
   }
 
+  /* ---------- حالة الشبكة ---------- */
+  (function(){
+    function chip(){
+      var c=el("netchip");
+      if(!c){ c=document.createElement("div"); c.id="netchip"; c.className="tb-netchip"; document.body.appendChild(c); }
+      return c;
+    }
+    function sync(){
+      var off = (navigator.onLine===false);
+      var c=chip();
+      if(off){ c.textContent="أوفلاين — التطبيق شغال من جهازك"; c.hidden=false; document.documentElement.classList.add("is-offline"); }
+      else { c.hidden=true; document.documentElement.classList.remove("is-offline"); }
+    }
+    window.addEventListener("offline", sync);
+    window.addEventListener("online", function(){ sync(); toast("رجعت الشبكة — بنزامن العدّاد"); });
+    sync();
+  })();
+
   /* ---------- الختمة ---------- */
   var KH_KEY="najah-khatma", KH_TOTAL=604;
   function khGet(){
@@ -1180,7 +1203,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var line=el("kh-line"), bar=el("kh-bar"), sel=el("kh-perday");
     if(!line) return;
     var o=khGet(), done=Math.min(KH_TOTAL, o.done), left=KH_TOTAL-done, days=Math.ceil(left/o.perDay);
-    line.textContent = "خلّصت "+num(done)+" من "+num(KH_TOTAL)+" صفحة — فاضل "+num(left)+" صفحة"+(left>0? " (حوالي "+num(days)+" يوم بمعدل "+num(o.perDay)+" صفحة)" : " — تمّت الختمة، تقبّل الله");
+    if(done===0){ line.textContent = "لسه ما بدأتش — اضغط «+ صفحة قرأتها» بعد كل قراءة، والعداد هيمشي لوحده"; }
+    else line.textContent = "خلّصت "+num(done)+" من "+num(KH_TOTAL)+" صفحة — فاضل "+num(left)+" صفحة"+(left>0? " (حوالي "+num(days)+" يوم بمعدل "+num(o.perDay)+" صفحة)" : " — تمّت الختمة، تقبّل الله");
     bar.style.width = Math.min(100,(done/KH_TOTAL)*100)+"%";
     if(sel) sel.value=String(o.perDay);
   }
