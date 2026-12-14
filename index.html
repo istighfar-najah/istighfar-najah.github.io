@@ -365,6 +365,12 @@ html[data-fs="s"]{font-size:15px}html[data-fs="m"]{font-size:16px}html[data-fs="
 body:not(.is-memorial) .tb-privacy{display:none}
 .tb-privacy-title{margin:0 0 8px;font-family:"Amiri",Georgia,serif;font-size:16px;font-weight:700;color:var(--gold);text-align:center}
 .tb-privacy-line{margin:6px 0 0;font-size:12px;line-height:1.9;color:var(--ink-2)}
+.tb-whats{margin:16px auto 0;max-width:680px;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--panel)}
+body:not(.is-memorial) .tb-whats{display:none}
+.tb-whats-title{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--gold)}
+.tb-whats-ver{margin:0 0 10px;font-size:11px;color:var(--ink-2)}
+.tb-whats-list{margin:0;padding-inline-start:16px;display:grid;gap:7px}
+.tb-whats-list li{font-size:12px;line-height:1.8;color:var(--ink)}
 .tb-cal{margin:16px auto 6px;max-width:640px;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
 body:not(.is-memorial) .tb-cal{display:none}
 .tb-cal-title{margin:0 0 8px;font-family:"Amiri",Georgia,serif;font-size:16px;font-weight:700;color:var(--gold);text-align:center}
@@ -562,6 +568,7 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <div class="tb-zk-list" data-sec="dua"></div>
 </section>
 <div class="tb-privacy" id="privacy-box"><p class="tb-privacy-title">الخصوصية</p><p class="tb-privacy-line">كل حاجة بتتحفظ على جهازك: العدّادات، الورد، الختمة، الموقع، وإعدادات التنبيهات. مفيش حسابات ولا تسجيل دخول.</p><p class="tb-privacy-line">اللي بيتبعت على الإنترنت حاجة واحدة بس: رقم عدّاد الذكر (بدون اسمك) عشان الإجمالي المشترك. ولو النت مقطوع بيتحفظ وبيتبعت لما يرجع.</p><p class="tb-privacy-line">مفيش تتبّع ولا إعلانات ولا أدوات تحليل. مفيش سكربتات من مواقع تانية، كل الملفات من نفس الموقع، ما عدا صوت التلاوة من CDN القرآن.</p><p class="tb-privacy-line">الموقع بيستخدم مرة واحدة بس عشان يجيب اسم مدينتك، وبيتحفظ عندك بعدها.</p></div>
+<div class="tb-whats" id="whatsnew-box"><p class="tb-whats-title">الجديد في التحديث</p><p class="tb-whats-ver">الإصدار ١٫١ · ١٥ ديسمبر ٢٠٢٦</p><ul class="tb-whats-list"><li>البسملة بصوت المنشاوي قبل أول آية في كل سورة.</li><li>خانة «ابدأ من الآية» في المشغّل عشان تبدأ من أي آية على طول.</li><li>التلاوة بقت بدون أي تظليل أو تلوين على الآيات.</li><li>صفحة القرآن بترجّعك لنفس السورة ونفس مكان الوقوف بعد الريفريش.</li><li>كل الإعدادات بتتحفظ على جهازك، وكارت الترحيب بيظهر مرة واحدة بس.</li><li>تحسينات سرعة: العدّاد والتمرير والبحث بقوا أخف.</li></ul></div>
 <div class="tb-cal" id="cal-box"><p class="tb-cal-title">مواعيد وفضائل</p><p class="tb-cal-line" id="cal-today">…</p><p class="tb-cal-line" id="cal-night">…</p><p class="tb-cal-line" id="cal-next">…</p><p class="tb-cal-line" id="cal-streak">…</p></div>
 <div class="tb-challenge" id="challenge-box"><p class="tb-challenge-title">تحدي النهاردة</p><p class="tb-challenge-line" id="ch-line">١٠٠٠ استغفار</p><div class="tb-khatma-bar"><i id="ch-bar"></i></div><button type="button" class="tb-share-btn tb-ch-img" id="ch-img">صورة إنجازي</button></div>
 <div class="tb-pp" id="postprayer" hidden><span id="pp-text">حان وقت أذكار بعد الصلاة</span><button type="button" id="pp-go">افتح</button><button type="button" id="pp-x" aria-label="إغلاق">×</button></div>
@@ -798,9 +805,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
 
   var COUNTS_KEY = "najah-counts";
-  function saveCounts(){
-    try{ localStorage.setItem(COUNTS_KEY, JSON.stringify({t:tcount, i:itemCount})); }catch(e){}
+  /* كاتب موحّد مؤجل: كل الحفظ المحلي بيتجمع ويكتب مرة واحدة كل ٢٥٠ مللي */
+  var dirtySet={}, dirtyTimer=null;
+  function flushDirty(){
+    dirtyTimer=null;
+    if(dirtySet.counts) saveCountsNow();
+    if(dirtySet.outbox){ try{ localStorage.setItem("najah-outbox", JSON.stringify(outbox)); }catch(e){} }
+    if(dirtySet.wird && typeof wird!=="undefined"){ setSt("najah-wird", JSON.stringify(wird)); }
+    dirtySet={};
   }
+  function markDirty(k){
+    dirtySet[k]=true;
+    if(!dirtyTimer) dirtyTimer=setTimeout(flushDirty, 250);
+  }
+  window.addEventListener("pagehide", function(){ if(dirtyTimer){ clearTimeout(dirtyTimer); flushDirty(); } });
+  document.addEventListener("visibilitychange", function(){ if(document.hidden && dirtyTimer){ clearTimeout(dirtyTimer); flushDirty(); } });
+  var saveTimer=null;
+  function saveCountsNow(){
+    try{ localStorage.setItem(COUNTS_KEY, JSON.stringify({t:tcount, i:itemCount})); }catch(e){}
+    if(typeof ckSet==="function"){ try{ ckSet(COUNTS_KEY, JSON.stringify({t:tcount, i:itemCount})); }catch(e){} }
+  }
+  /* كتابة مؤجلة: مفيش كتابة على كل ضغطة، بنجمعها كل ٢٥٠ مللي ونكتب مرة واحدة */
+  function saveCounts(){ markDirty("counts"); }
   function loadCounts(){
     try{
       var raw = localStorage.getItem(COUNTS_KEY); if(!raw) return;
@@ -827,7 +853,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try{ if(typeof chBump==="function" && ev && ev.i) chBump(ev.i); }catch(e){}
     try{ if(typeof haptic==="function") haptic(8); }catch(e){}
     outbox.push(ev);
-    try{ localStorage.setItem("najah-outbox", JSON.stringify(outbox)); }catch(e){}
+    markDirty("outbox");
   }
   function loadOutbox(){
     try{
@@ -867,7 +893,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try{ var o=JSON.parse(getSt("najah-wird","{}")); if(o && o.d===todayKey()){ return {d:o.d,n:o.n||0}; } }catch(e){}
     return {d:todayKey(), n:0};
   }
-  function saveWird(w){ setSt("najah-wird", JSON.stringify(w)); }
+  function saveWird(w){ markDirty("wird"); }
   var wird = loadWird();
   function bumpWird(k){
     if(wird.d !== todayKey()) wird = {d:todayKey(), n:0};
@@ -2003,6 +2029,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     document.getElementById("q-back").addEventListener("click", function(){ savePos(); setSt("najah-qview","list"); if(audio) audio.pause(); renderList(); showResume(); });
     wirePlayer(s);
+    try{ prefetchAyah(n, 1, 2); }catch(e){}   /* تجهيز أول آية قبل ما تدوس تشغيل */
+    posTops=null;
     window.scrollTo(0,0);
     if(ayahNo){
       var t=read.querySelector('[data-a="'+ayahNo+'"]');
@@ -2010,13 +2038,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   }
 
+  /* فهرس البحث: تنضيف النص مرة واحدة بدل كل ضغطة */
+  var QIDX=null;
+  function buildIdx(){
+    if(QIDX || !q) return;
+    QIDX=[];
+    q.surahs.forEach(function(s){ QIDX.push(s.ayahs.map(function(t){ return strip(t); })); });
+  }
+  var posTops=null, posTicking=false;
+  function cacheTops(){
+    var ayahs=read.querySelectorAll(".tb-ayah");
+    posTops=[]; for(var i=0;i<ayahs.length;i++) posTops.push(ayahs[i].offsetTop);
+  }
+  function visibleAyah(){
+    if(!posTops || !posTops.length) cacheTops();
+    if(!posTops || !posTops.length) return "1";
+    var y=window.scrollY+40, lo=0, hi=posTops.length-1, ans=0;
+    while(lo<=hi){ var mid=(lo+hi)>>1; if(posTops[mid]<=y){ ans=mid; lo=mid+1; } else hi=mid-1; }
+    return String(ans+1);
+  }
   function savePos(){
     if(!cur) return;
-    var a="1", ayahs=read.querySelectorAll(".tb-ayah");
-    for(var i=0;i<ayahs.length;i++){
-      var r=ayahs[i].getBoundingClientRect();
-      if(r.top>=-40){ a=ayahs[i].getAttribute("data-a"); break; }
-    }
+    var a=visibleAyah();
     setSt("najah-quran", JSON.stringify({n:cur,a:a,name:curName,y:Math.round(window.scrollY||0),ts:Date.now()}));
   }
   window.addEventListener("pagehide", savePos);
@@ -2033,16 +2076,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }catch(e){ resume.hidden=true; }
   }
 
-  window.addEventListener("scroll", function(){ if(cur && !read.hidden) savePos(); }, {passive:true});
+  window.addEventListener("scroll", function(){
+    if(!cur || read.hidden || posTicking) return;
+    posTicking=true;
+    requestAnimationFrame(function(){ posTicking=false; savePos(); });
+  }, {passive:true});
+  window.addEventListener("resize", function(){ posTops=null; }, {passive:true});
 
-  search.addEventListener("input", function(){
+  var searchTimer=null;
+  function runSearch(){
     var term=strip(search.value.trim());
     if(!q) return;
     if(term.length<2){ renderList(); return; }
+    buildIdx();
     var hits=0, out=[];
-    q.surahs.forEach(function(s){
+    q.surahs.forEach(function(s, si){
+      var idx=QIDX[si];
       for(var i=0;i<s.ayahs.length;i++){
-        if(strip(s.ayahs[i]).indexOf(term)>=0){
+        if(idx[i].indexOf(term)>=0){
           hits++;
           if(out.length<40) out.push({n:s.n,name:s.name,a:i+1,t:s.ayahs[i]});
         }
@@ -2054,7 +2105,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       html+='<button type="button" class="tb-qsurah" data-open="'+h.n+'" data-ayah="'+h.a+'"><span><b>'+esc(h.name)+' · آية '+toAr(h.a)+'</b><br><small>'+esc(h.t.slice(0,90))+'…</small></span></button>';
     });
     list.innerHTML=html;
+  }
+  search.addEventListener("input", function(){
+    if(searchTimer) clearTimeout(searchTimer);
+    searchTimer=setTimeout(runSearch, 160);
   });
+  search.addEventListener("search", function(){ if(searchTimer) clearTimeout(searchTimer); runSearch(); });
 
   list.addEventListener("click", function(e){
     var b=e.target.closest?e.target.closest(".tb-qsurah"):null;
