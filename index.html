@@ -339,8 +339,8 @@ body:not(.is-memorial) .tb-share{display:none}
 .tb-tafsir{margin:12px 0 0;padding:14px 16px 12px;border-radius:14px;background:#fffdf5;border:1px solid rgba(43,42,31,.14);border-inline-start:3px solid var(--gold);
   font-family:"Amiri",Georgia,serif;font-size:15.5px;line-height:2.05;color:#23231b;box-shadow:0 6px 18px -14px rgba(0,0,0,.35)}
 .tb-tafsir::before{content:"التفسير — الميسر";display:block;margin-bottom:6px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.06em;color:#8a6a2a}
-[data-theme="dark"] .tb-tafsir{background:#16231e;border-color:rgba(201,162,39,.35);border-inline-start-color:var(--gold);color:#f0ead9}
-[data-theme="dark"] .tb-tafsir::before{color:#e8c964}
+html[data-theme="dark"] body:not(.is-quran) .tb-tafsir{background:#16231e;border-color:rgba(201,162,39,.35);border-inline-start-color:var(--gold);color:#f0ead9}
+html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 .tb-ayah{transition:background 220ms cubic-bezier(.2,.7,.3,1),box-shadow 220ms cubic-bezier(.2,.7,.3,1),transform 220ms cubic-bezier(.2,.7,.3,1)}
 .tb-ayah.is-playing{
   background:linear-gradient(180deg,rgba(201,162,39,.20),rgba(201,162,39,.10));
