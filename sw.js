@@ -1,5 +1,5 @@
 /* خدمة العمل بدون إنترنت — نسخة التطبيق تتغير مع كل نشر */
-const VERSION = "v11";
+const VERSION = "v12";
 const APP_CACHE = "najah-app-" + VERSION;
 const DATA_CACHE = "najah-data";     /* quran.json — ما يتنزّلش تاني مع كل تحديث */
 const AUDIO_CACHE = "najah-audio";   /* صوت السور اللي المستخدم نزّله — ما يتمسحش أبدًا */
@@ -80,6 +80,14 @@ self.addEventListener("fetch", function(e){
         if (hit) return hit;
         return fetch(req).then(function(res){ c.put(req, res.clone()); return res; });
       });
+    }));
+    return;
+  }
+
+  /* صوت الآيات: كاش najah-audio بس (مايتخزنش مرتين) */
+  if (url.pathname.indexOf("/audio/") >= 0) {
+    e.respondWith(caches.open(AUDIO_CACHE).then(function(c){
+      return c.match(req).then(function(hit){ return hit || fetch(req); });
     }));
     return;
   }

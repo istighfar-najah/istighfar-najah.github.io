@@ -333,6 +333,7 @@ body:not(.is-memorial) .tb-share{display:none}
 .tb-qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px}
 .tb-qback{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-family:inherit;font-size:12px;cursor:pointer}
 .tb-qtitle{font-family:"Amiri",Georgia,serif;font-size:19px;font-weight:700;color:var(--gold)}
+.tb-audiobar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));z-index:59;background:rgba(15,32,24,.94);color:#e8c964;border:1px solid rgba(201,162,39,.45);font-family:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:9px 16px;box-shadow:0 8px 22px rgba(0,0,0,.35);max-width:88vw;text-align:center}
 .tb-hifz .tb-ayah-text{filter:blur(6px);transition:filter 160ms ease}
 .tb-hifz .tb-ayah.is-revealed .tb-ayah-text{filter:none}
 .tb-tafsir{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(201,162,39,.10);border:1px solid rgba(201,162,39,.35);font-family:"Amiri",Georgia,serif;font-size:15px;line-height:1.9;color:#3a3327}
@@ -1295,6 +1296,49 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return Array.prototype.map.call(new Uint8Array(h), function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
     });
   }
+  function loadBundled(){
+    return fetch("audio/bundled.json").then(function(r){ return r.json(); }).then(function(j){
+      var m={}; (j.surahs||[]).forEach(function(s){ m[s.n]=s.count; });
+      BUNDLED={surahs:j.surahs||[], map:m};
+      return BUNDLED;
+    }).catch(function(){ return null; });
+  }
+  function startAudioPreload(){
+    if(!BUNDLED || !window.caches) return;
+    if(st("najah-audio-bundled","")==="1") return;
+    var list=[];
+    BUNDLED.surahs.forEach(function(s){ for(var a=1;a<=s.count;a++) list.push(bundledPath(s.n,a)); });
+    if(!list.length) return;
+    var bar=document.createElement("div");
+    bar.className="tb-audiobar"; bar.id="audio-bar";
+    bar.textContent="بتحمّل الصوت للعمل بدون إنترنت… 0/"+toAr(list.length);
+    document.body.appendChild(bar);
+    var idx=0, ok=0, active=0, workers=4;
+    caches.open(ACACHE).then(function(c){
+      function finish(){
+        bar.textContent="الصوت جاهز للعمل بدون إنترنت ✓";
+        setSt("najah-audio-bundled","1");
+        setTimeout(function(){ if(bar.parentNode) bar.parentNode.removeChild(bar); }, 4000);
+      }
+      function tick(){
+        if(idx>=list.length && active===0) return finish();
+        while(active<workers && idx<list.length){
+          var url=list[idx++]; active++;
+          (function(u){
+            c.match(u).then(function(hit){
+              if(hit){ ok++; return null; }
+              return fetch(u).then(function(r){ if(r && r.ok) return c.put(u, r.clone()).then(function(){ ok++; }); }).catch(function(){});
+            }).catch(function(){}).then(function(){
+              active--;
+              if((ok+idx)%7===0 || active===0){ bar.textContent="بتحمّل الصوت للعمل بدون إنترنت "+toAr(ok)+"/"+toAr(list.length); }
+              tick();
+            });
+          })(url);
+        }
+      }
+      tick();
+    }).catch(function(){});
+  }
   function load(){
     fetch("quran.json").then(function(r){ return r.text(); }).then(function(txt){
       return sha256(new TextEncoder().encode(txt)).then(function(h){
@@ -1306,7 +1350,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     }).then(function(d){
       if(!d) return;
-      q=d; renderList(); showResume();
+      q=d; renderList(); showResume(); loadBundled().then(function(){ startAudioPreload(); });
     }).catch(function(){
       list.innerHTML='<p class="tb-sec-intro">المصحف مش متحمّل. افتح الصفحة والنت شغال مرة واحدة وهو بيتحفظ ويشتغل بعدها بدون إنترنت.</p>';
     });
@@ -1373,7 +1417,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(!offsets){ offsets=[0]; var t=0; q.surahs.forEach(function(x){ t+=x.ayahs.length; offsets.push(t); }); }
     return offsets[n-1]+a;
   }
-  function ayahAudioUrl(n,a){ return AYAH_BASE+globalAyah(n,a)+".mp3"; }
+  var BUNDLED=null;
+  function pad3s(x){ x=String(x); while(x.length<3) x="0"+x; return x; }
+  function bundledPath(n,a){ return "audio/"+pad3s(n)+"/"+pad3s(a)+".mp3"; }
+  function isBundled(n){ return !!(BUNDLED && BUNDLED.map && BUNDLED.map[n]); }
+  function ayahAudioUrl(n,a){ return isBundled(n) ? bundledPath(n,a) : (AYAH_BASE+globalAyah(n,a)+".mp3"); }
   function hlOn(){ return st(HL_KEY,"1")!=="0"; }
   var ay={on:false, s:null, i:1, total:0};
   function markAyah(i, scroll){
