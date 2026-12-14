@@ -357,11 +357,7 @@ body:not(.is-home) .tb-challenge{display:none}
 .tb-stars i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0;animation:tbStar 1200ms var(--ease) forwards}
 @keyframes tbStar{0%{opacity:0;transform:translateY(0) scale(.4)}25%{opacity:.95}100%{opacity:0;transform:translateY(-70px) scale(1.1)}}
 html[data-fs="s"]{font-size:15px}html[data-fs="m"]{font-size:16px}html[data-fs="l"]{font-size:18px}
-.tb-privacy{margin:16px auto 6px;max-width:640px;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-body:not(.is-memorial) .tb-privacy{display:none}
-.tb-privacy-title{margin:0 0 8px;font-family:"Amiri",Georgia,serif;font-size:16px;font-weight:700;color:var(--gold);text-align:center}
-.tb-privacy-line{margin:6px 0 0;font-size:12px;line-height:1.9;color:var(--ink-2)}
-.tb-installcard{margin:16px auto 0;max-width:680px;padding:16px;border-radius:20px;border:1px solid var(--gold);background:var(--panel)}
+body:not(.is-memorial) .tb-installcard{margin:16px auto 0;max-width:680px;padding:16px;border-radius:20px;border:1px solid var(--gold);background:var(--panel)}
 .tb-installcard[hidden]{display:none!important}
 .tb-installcard-title{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--gold)}
 .tb-installcard-line{margin:0 0 12px;font-size:12px;line-height:1.8;color:var(--ink)}
@@ -560,8 +556,6 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <p class="tb-sec-intro">أدعية من «حصن المسلم».</p>
 <div class="tb-zk-list" data-sec="dua"></div>
 </section>
-<div class="tb-privacy" id="privacy-box"><p class="tb-privacy-title">الخصوصية</p><p class="tb-privacy-line">كل حاجة بتتحفظ على جهازك: العدّادات، الورد، الختمة، الموقع، وإعدادات التنبيهات. مفيش حسابات ولا تسجيل دخول.</p><p class="tb-privacy-line">اللي بيتبعت على الإنترنت حاجة واحدة بس: رقم عدّاد الذكر (بدون اسمك) عشان الإجمالي المشترك. ولو النت مقطوع بيتحفظ وبيتبعت لما يرجع.</p><p class="tb-privacy-line">التطبيق بيعدّ الفتحات بشكل مجهول: مرة واحدة في اليوم لكل جهاز، برقم عشوائي بيتعمل على جهازك، من غير اسم ولا إيميل ولا IP ولا أي بيانات شخصية.</p><p class="tb-privacy-line" id="opens-line" hidden></p><p class="tb-privacy-line">مفيش إعلانات ولا أدوات تحليل. مفيش سكربتات من مواقع تانية، كل الملفات من نفس الموقع، ما عدا صوت التلاوة من CDN القرآن.</p><p class="tb-privacy-line">الموقع بيستخدم مرة واحدة بس عشان يجيب اسم مدينتك، وبيتحفظ عندك بعدها.</p></div>
-<div class="tb-installcard" id="installcard" hidden><p class="tb-installcard-title">ثبّت التطبيق</p><p class="tb-installcard-line">ثبّته على شاشتك وافتحه من غير متصفح، وبيشتغل بدون إنترنت.</p><button type="button" class="tb-installcard-go" id="installcard-go">ثبّت التطبيق</button><div class="tb-installcard-steps" id="installcard-steps" hidden></div></div>
 <div class="tb-cal" id="cal-box"><p class="tb-cal-title">مواعيد وفضائل</p><p class="tb-cal-line" id="cal-today">…</p><p class="tb-cal-line" id="cal-night">…</p><p class="tb-cal-line" id="cal-next">…</p><p class="tb-cal-line" id="cal-streak">…</p></div>
 <div class="tb-challenge" id="challenge-box"><p class="tb-challenge-title">تحدي النهاردة</p><p class="tb-challenge-line" id="ch-line">١٠٠٠ استغفار</p><div class="tb-khatma-bar"><i id="ch-bar"></i></div><button type="button" class="tb-share-btn tb-ch-img" id="ch-img">صورة إنجازي</button></div>
 <div class="tb-pp" id="postprayer" hidden><span id="pp-text">حان وقت أذكار بعد الصلاة</span><button type="button" id="pp-go">افتح</button><button type="button" id="pp-x" aria-label="إغلاق">×</button></div>
@@ -933,12 +927,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function renderShared(d){
     if(!d) return;
-    /* سطر الفتحات مستقل عن باقي الإجماليات */
-    var ol0=el("opens-line");
-    if(ol0 && typeof d.opens_total !== "undefined"){
-      ol0.textContent = "فتحات التطبيق: "+num(d.opens_today||0)+" النهاردة · "+num(d.opens_total||0)+" إجمالي";
-      ol0.hidden=false;
-    }
     if(!el("shared-total")) return;
     if(typeof d.total==="undefined") return;
     el("badge-num").textContent = num(d.total);
