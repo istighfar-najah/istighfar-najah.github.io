@@ -691,8 +691,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------- الإعدادات: المظهر والخلفية ---------- */
   var THEME_KEY="najah-theme", BG_KEY="najah-bg";
-  function getSt(k,d){ try{ return localStorage.getItem(k)||d; }catch(e){ return d; } }
-  function setSt(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  /* حفظ مزدوج: localStorage + كوكي احتياطي (بيشتغل حتى لو المتصفح بيمنع التخزين المحلي) */
+  function ckSet(k,v){ try{ document.cookie = "nj_"+k+"="+encodeURIComponent(v)+";path=/;max-age=31536000;SameSite=Lax"; }catch(e){} }
+  function ckGet(k){ try{ var m=document.cookie.match(new RegExp("(?:^|; )nj_"+encodeURIComponent(k)+"=([^;]*)")); return m?decodeURIComponent(m[1]):null; }catch(e){ return null; } }
+  function getSt(k,d){
+    var v=null;
+    try{ v=localStorage.getItem(k); }catch(e){}
+    if(v===null || v===""){ var c=ckGet(k); if(c!==null && c!==""){ try{ localStorage.setItem(k,c); }catch(e){} return c; } }
+    return (v===null || v==="") ? d : v;
+  }
+  function setSt(k,v){
+    try{ localStorage.setItem(k,v); }catch(e){}
+    if(typeof v==="string" && v.length<1800) ckSet(k,v);
+  }
   function systemDark(){ try{ return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches; }catch(e){ return false; } }
   function afterMaghrib(){
     try{
@@ -1535,7 +1546,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   renderAll();
   (function(){
     var w=el("welcome");
-    if(w && getSt("najah-welcome","")!=="1"){ w.hidden=false; }
+    if(w && getSt("najah-welcome","")!=="1"){ w.hidden=false; setSt("najah-welcome","1"); }
     function closeWelcome(){ if(!w) return; w.hidden=true; setSt("najah-welcome","1"); }
     var g=el("welcome-go"), x=el("welcome-x");
     if(g) g.addEventListener("click", closeWelcome);
