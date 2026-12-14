@@ -1,4 +1,4 @@
-const CACHE = "najah-v3";
+const CACHE = "najah-v6";
 const ASSETS = [
   "./",
   "./index.html",
