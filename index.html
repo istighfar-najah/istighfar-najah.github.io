@@ -1830,7 +1830,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       })(k);
     }
   }
-  var BASMALA_URL="audio/basmala-minshawi.mp3", basmalaPending=false;
+  /* الاستعاذة: بتشتغل لما التشغيل يبدأ من آية جوه السورة (مش من أولها).
+     الملف لسه مش متحط في التطبيق لحد ما يتأكد إنه الاستعاذة بصوت المنشاوي. */
+  var ISTIAADHA_URL="audio/istiaadha-minshawi.mp3", ISTIAADHA_READY=false, istPending=false;
   function loadIntoAudio(url){
     caches.open(ACACHE).then(function(c){ return c.match(url); }).then(function(hit){
       if(hit){ return hit.blob().then(function(b){ return URL.createObjectURL(b); }); }
@@ -1849,14 +1851,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var seek=document.getElementById("q-seek"), timeEl=document.getElementById("q-time");
     if(seek) seek.value=a;
     if(timeEl) timeEl.textContent="آية "+toAr(a)+" / "+toAr(total);
-    if(a===1 && n!==1 && n!==9 && !noBasmala){
-      basmalaPending=true;
-      if(timeEl) timeEl.textContent="بسم الله الرحمن الرحيم";
-      loadIntoAudio(BASMALA_URL);
-      prefetchAyah(n, 1, 2);
+    if(a>1 && ISTIAADHA_READY && !noBasmala){
+      istPending=true;
+      loadIntoAudio(ISTIAADHA_URL);
+      prefetchAyah(n, a, 2);
       return;
     }
-    basmalaPending=false;
+    istPending=false;
     var url=ayahAudioUrl(n,a);
     caches.open(ACACHE).then(function(c){ return c.match(url); }).then(function(hit){
       if(hit){ return hit.blob().then(function(b){ return URL.createObjectURL(b); }); }
@@ -1903,12 +1904,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     audio.onplay=function(){ playBtn.textContent="❚❚"; };
     audio.onpause=function(){ playBtn.textContent="▶"; };
     audio.onended=function(){
-      if(basmalaPending){ basmalaPending=false; playAyah(ay.s, 1, true); return; }
+      if(istPending){ istPending=false; playAyah(ay.s, ay.i, true); return; }
       if(ay.on && ay.i < ay.total){ playAyah(ay.s, ay.i+1); }
       else { playBtn.textContent="▶"; }
     };
     audio.onerror=function(){
-      if(basmalaPending){ basmalaPending=false; playAyah(ay.s, 1, true); return; }
+      if(istPending){ istPending=false; playAyah(ay.s, ay.i, true); return; }
       if(!ay.on) return;
       ay.on=false; markAyah(0,false);
       var note=document.getElementById("q-note");
