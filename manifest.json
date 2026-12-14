@@ -1,5 +1,5 @@
 {
-  "name": "الاستغفار نجاة — صدقة جارية على روح أحمد إبراهيم عمار وأحمد محمد عثمان",
+  "name": "الاستغفار نجاة",
   "short_name": "الاستغفار نجاة",
   "description": "تسبيح واستغفار وأذكار الصباح والمساء والنوم وأذكار اليوم وأدعية. كل ذكر بيتجمع في عدّاد واحد للجميع، ويعمل بدون إنترنت.",
   "lang": "ar",
@@ -8,11 +8,26 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fdfcf8",
-  "theme_color": "#14342a",
+  "background_color": "#0f2018",
+  "theme_color": "#0f2018",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
