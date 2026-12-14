@@ -252,6 +252,11 @@ body.is-quran .tb-top-actions .tb-icon-btn{border-color:rgba(169,128,60,.35)}
 .tb-resume-value{margin:3px 0 0;font-size:13px;color:var(--ink)}
 .tb-resume>div{flex:1 1 auto;min-width:0}
 .tb-resume-go{margin-inline-start:auto;border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.tb-notif{display:flex;flex-direction:column;gap:8px}
+.tb-notif-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.tb-notif-row label{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink)}
+.tb-notif-row input[type=time],.tb-notif-row select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 8px;font-family:inherit;font-size:12px}
+.tb-notif-row input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px}
 .tb-share{margin:18px auto 8px;max-width:640px;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);text-align:center}
 body:not(.is-memorial) .tb-share{display:none}
 .tb-share-title{margin:0;font-family:"Amiri",Georgia,serif;font-size:16px;font-weight:700;color:var(--gold)}
@@ -429,6 +434,14 @@ body:not(.is-memorial) .tb-share{display:none}
 <button type="button" class="tb-swatch" data-val="sand" style="--sw:#efe2cb" aria-label="رملي دافئ"></button>
 <button type="button" class="tb-swatch" data-val="sage" style="--sw:#e3ebe1" aria-label="أخضر باهت"></button>
 <button type="button" class="tb-swatch" data-val="charcoal" style="--sw:#1b1f1d" aria-label="فحمي ليلي"></button>
+</div>
+<p class="tb-sheet-label">التنبيهات</p>
+<div class="tb-notif" id="notif-box">
+<div class="tb-notif-row"><label><input type="checkbox" id="nt-sabah"> أذكار الصباح</label><input type="time" id="nt-sabah-t" value="06:30"></div>
+<div class="tb-notif-row"><label><input type="checkbox" id="nt-masa"> أذكار المساء</label><input type="time" id="nt-masa-t" value="17:30"></div>
+<div class="tb-notif-row"><label><input type="checkbox" id="nt-prayer"> تنبيه قبل الصلاة</label><select id="nt-before"><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option></select></div>
+<button type="button" class="tb-loc-btn" id="nt-ask">تفعيل الإشعارات</button>
+<p class="tb-sheet-note2" id="nt-state">التنبيهات بتشتغل والتطبيق مفتوح أو في الخلفية. على أندرويد لازم تضيف التطبيق للشاشة الرئيسية وتسمح بالإشعارات.</p>
 </div>
 <p class="tb-sheet-label">الموقع ومواقيت الصلاة</p>
 <div class="tb-loc-row">
@@ -834,6 +847,67 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       queue({s:"tasbih", i:"salahn", n:1, l:"صلّ على النبي"});
       flush(false);
     });
+  })();
+
+  /* ---------- التنبيهات ---------- */
+  var NT_KEY="najah-notif";
+  function ntGet(){ try{ return JSON.parse(getSt(NT_KEY,"{}"))||{}; }catch(e){ return {}; } }
+  function ntSet(o){ setSt(NT_KEY, JSON.stringify(o)); }
+  function ntToday(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+  function ntState(t){ var n=el("nt-state"); if(n && t) n.textContent=t; }
+  function ntCan(){ return ("Notification" in window) && Notification.permission==="granted"; }
+  function ntFire(title, body){
+    if(!ntCan()) return;
+    try{
+      var n=new Notification(title, {body:body, icon:"icon-192.png", badge:"icon-192.png", tag:title, dir:"rtl", lang:"ar"});
+      n.onclick=function(){ try{ window.focus(); }catch(e){} n.close(); };
+    }catch(e){}
+  }
+  function ntCheck(){
+    var c=ntGet(), now=new Date(), today=ntToday();
+    var hm=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
+    if(c.sabah && c.sabahT===hm && c.sabahDay!==today){ c.sabahDay=today; ntSet(c); ntFire("أذكار الصباح", "وقت أذكار الصباح — افتح التطبيق واقرأها."); }
+    if(c.masa && c.masaT===hm && c.masaDay!==today){ c.masaDay=today; ntSet(c); ntFire("أذكار المساء", "وقت أذكار المساء — افتح التطبيق واقرأها."); }
+    if(c.prayer){
+      var ct=cityNow(), t=prayerTimes(ct[1],ct[2],now), mins=parseInt(c.before||"5",10);
+      ["fajr","dhuhr","asr","maghrib","isha"].forEach(function(k){
+        var d=t[k]; if(!d) return;
+        var diff=Math.round((d.getTime()-now.getTime())/60000);
+        var flag=k+"Day";
+        if(diff<=mins && diff>=0 && c[flag]!==today){
+          c[flag]=today; ntSet(c);
+          var nm={fajr:"الفجر",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"}[k];
+          ntFire("قرب وقت "+nm, "باقي "+toAr(diff)+" دقيقة على أذان "+nm+".");
+        }
+      });
+    }
+  }
+  (function(){
+    var c=ntGet();
+    var s1=el("nt-sabah"), s1t=el("nt-sabah-t"), s2=el("nt-masa"), s2t=el("nt-masa-t"), sp=el("nt-prayer"), sb=el("nt-before"), ask=el("nt-ask");
+    if(!s1) return;
+    s1.checked=!!c.sabah; if(c.sabahT) s1t.value=c.sabahT;
+    s2.checked=!!c.masa; if(c.masaT) s2t.value=c.masaT;
+    sp.checked=!!c.prayer; if(c.before) sb.value=c.before;
+    function save(){
+      var o=ntGet();
+      o.sabah=s1.checked; o.sabahT=s1t.value||"06:30";
+      o.masa=s2.checked; o.masaT=s2t.value||"17:30";
+      o.prayer=sp.checked; o.before=sb.value||"5";
+      ntSet(o);
+      if((o.sabah||o.masa||o.prayer) && !ntCan()) ntState("اختارت التنبيه — دوس تفعيل الإشعارات عشان يشتغل.");
+    }
+    [s1,s2,sp].forEach(function(x){ x.addEventListener("change", save); });
+    [s1t,s2t,sb].forEach(function(x){ x.addEventListener("change", save); });
+    if(ask) ask.addEventListener("click", function(){
+      if(!("Notification" in window)){ ntState("المتصفح ده مش بيدعم الإشعارات — جرّب تضيف التطبيق للشاشة الرئيسية."); return; }
+      Notification.requestPermission().then(function(p){
+        if(p==="granted") ntState("الإشعارات متاحة ✓ — التنبيهات هتشتغل والتطبيق مفتوح أو في الخلفية.");
+        else ntState("الإشعارات مرفوضة — من إعدادات المتصفح اقدر تسمح بيها بعدين.");
+      }).catch(function(){ ntState("مش قادرين نطلب إذن الإشعارات — جرّب من إعدادات المتصفح."); });
+    });
+    if(ntCan() && (c.sabah||c.masa||c.prayer)) ntState("الإشعارات متاحة ✓ — التنبيهات هتشتغل والتطبيق مفتوح أو في الخلفية.");
+    setInterval(ntCheck, 30000);
   })();
 
   /* ---------- مشاركة الصفحة + QR ---------- */
