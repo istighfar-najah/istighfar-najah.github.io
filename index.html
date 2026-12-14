@@ -19,6 +19,10 @@
   cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;justify-content:center}
 .tb-player-actions .tb-time{grid-column:1/-1;text-align:center}
 .tb-pbtn.is-on{border-color:var(--gold);color:var(--gold)}
+.tb-jumpwrap{display:inline-flex;align-items:center;gap:6px}
+.tb-jump{width:62px;text-align:center;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink);font-family:inherit;font-size:13px;padding:8px 4px;-moz-appearance:textfield}
+.tb-jump::-webkit-outer-spin-button,.tb-jump::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .tb-qbar{display:flex;align-items:center;gap:8px;margin:10px auto 0;max-width:560px;flex-wrap:wrap;min-height:44px}
 .tb-qbar-search{margin-top:14px}
 .tb-qbar .tb-name-input{flex:1 1 100%;min-height:44px}
@@ -456,6 +460,10 @@ body:not(.is-memorial) .tb-share{display:none}
   cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;justify-content:center}
 .tb-player-actions .tb-time{grid-column:1/-1;text-align:center}
 .tb-pbtn.is-on{border-color:var(--gold);color:var(--gold)}
+.tb-jumpwrap{display:inline-flex;align-items:center;gap:6px}
+.tb-jump{width:62px;text-align:center;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink);font-family:inherit;font-size:13px;padding:8px 4px;-moz-appearance:textfield}
+.tb-jump::-webkit-outer-spin-button,.tb-jump::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .tb-qbar{display:flex;align-items:center;gap:8px;margin:10px auto 0;max-width:560px;flex-wrap:wrap;min-height:44px}
 .tb-qbar-search{margin-top:14px}
 .tb-qbar .tb-name-input{flex:1 1 100%;min-height:44px}
@@ -1753,6 +1761,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       +'<input class="tb-seek" id="q-seek" type="range" min="0" max="100" value="0" step="0.1">'
       +'<span class="tb-time" id="q-time">٠:٠٠ / ٠:٠٠</span></div>'
       +'<div class="tb-player-actions">'
+      +'<span class="tb-jumpwrap"><input class="tb-jump" id="q-jump" type="text" inputmode="numeric" placeholder="آية" aria-label="ابدأ من آية رقم"><button type="button" class="tb-pbtn" id="q-jump-go">ابدأ من الآية</button></span>'
       +'<button type="button" class="tb-pbtn" id="q-prev">‹ السابقة</button>'
       +'<button type="button" class="tb-pbtn" id="q-next">التالية ›</button>'
       +'<button type="button" class="tb-pbtn" id="q-dl">تحميل الصوت</button>'
@@ -1795,7 +1804,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       })(k);
     }
   }
-  function playAyah(n,a){
+  var BASMALA_URL="audio/basmala-minshawi.mp3", basmalaPending=false;
+  function loadIntoAudio(url){
+    caches.open(ACACHE).then(function(c){ return c.match(url); }).then(function(hit){
+      if(hit){ return hit.blob().then(function(b){ return URL.createObjectURL(b); }); }
+      return null;
+    }).then(function(obj){
+      audio.src = obj || url;
+      audio.load();
+      audio.play().catch(function(){});
+    }).catch(function(){ audio.src=url; audio.load(); audio.play().catch(function(){}); });
+  }
+  function playAyah(n,a,noBasmala){
     var total=q.surahs[n-1].ayahs.length;
     a=Math.max(1, Math.min(total, a));
     ay.on=true; ay.s=n; ay.i=a; ay.total=total;
@@ -1803,6 +1823,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var seek=document.getElementById("q-seek"), timeEl=document.getElementById("q-time");
     if(seek) seek.value=a;
     if(timeEl) timeEl.textContent="آية "+toAr(a)+" / "+toAr(total);
+    if(a===1 && n!==1 && n!==9 && !noBasmala){
+      basmalaPending=true;
+      if(timeEl) timeEl.textContent="بسم الله الرحمن الرحيم";
+      loadIntoAudio(BASMALA_URL);
+      prefetchAyah(n, 1, 2);
+      return;
+    }
+    basmalaPending=false;
     var url=ayahAudioUrl(n,a);
     caches.open(ACACHE).then(function(c){ return c.match(url); }).then(function(hit){
       if(hit){ return hit.blob().then(function(b){ return URL.createObjectURL(b); }); }
@@ -1821,6 +1849,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(!audio){ audio=new Audio(); audio.preload="none"; }
     audio.pause();
     var n=s.n, total=s.ayahs.length;
+    var jump=document.getElementById("q-jump"), jumpGo=document.getElementById("q-jump-go");
+    function jumpNow(){
+      if(!jump) return;
+      var raw=String(jump.value||"").replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); }).replace(/[^0-9]/g,"");
+      var v=parseInt(raw,10);
+      if(!v || v<1 || v>total){ jump.value=""; jump.focus(); return; }
+      jump.value="";
+      playAyah(n, v);
+      var t=read.querySelector('[data-a="'+v+'"]');
+      if(t){ try{ t.scrollIntoView({block:"start", behavior:"smooth"}); }catch(e){ t.scrollIntoView(); } }
+    }
+    if(jump){
+      jump.setAttribute("maxlength","3");
+      jump.addEventListener("keydown", function(ev){ if(ev.key==="Enter"){ ev.preventDefault(); jumpNow(); } });
+    }
+    if(jumpGo) jumpGo.onclick=jumpNow;
     audioState.n=n;
     ay={on:true, s:n, i:1, total:total};
     seek.min=1; seek.max=total; seek.step=1; seek.value=1;
@@ -1833,10 +1877,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     audio.onplay=function(){ playBtn.textContent="❚❚"; };
     audio.onpause=function(){ playBtn.textContent="▶"; };
     audio.onended=function(){
+      if(basmalaPending){ basmalaPending=false; playAyah(ay.s, 1, true); return; }
       if(ay.on && ay.i < ay.total){ playAyah(ay.s, ay.i+1); }
       else { playBtn.textContent="▶"; }
     };
     audio.onerror=function(){
+      if(basmalaPending){ basmalaPending=false; playAyah(ay.s, 1, true); return; }
       if(!ay.on) return;
       ay.on=false; markAyah(0,false);
       var note=document.getElementById("q-note");
