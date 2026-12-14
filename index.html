@@ -252,6 +252,11 @@ body.is-quran .tb-top-actions .tb-icon-btn{border-color:rgba(169,128,60,.35)}
 .tb-resume-value{margin:3px 0 0;font-size:13px;color:var(--ink)}
 .tb-resume>div{flex:1 1 auto;min-width:0}
 .tb-resume-go{margin-inline-start:auto;border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.tb-cal{margin:16px auto 6px;max-width:640px;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+body:not(.is-memorial) .tb-cal{display:none}
+.tb-cal-title{margin:0 0 8px;font-family:"Amiri",Georgia,serif;font-size:16px;font-weight:700;color:var(--gold);text-align:center}
+.tb-cal-line{margin:6px 0 0;font-size:12.5px;line-height:1.9;color:var(--ink)}
+.tb-cal-line b{color:var(--gold);font-weight:700}
 .tb-khatma{margin:16px auto 6px;max-width:640px;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);text-align:center}
 body:not(.is-memorial) .tb-khatma{display:none}
 .tb-khatma-title{margin:0 0 6px;font-family:"Amiri",Georgia,serif;font-size:16px;font-weight:700;color:var(--gold)}
@@ -322,6 +327,8 @@ body:not(.is-memorial) .tb-share{display:none}
 .tb-qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px}
 .tb-qback{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-family:inherit;font-size:12px;cursor:pointer}
 .tb-qtitle{font-family:"Amiri",Georgia,serif;font-size:19px;font-weight:700;color:var(--gold)}
+.tb-hifz .tb-ayah-text{filter:blur(6px);transition:filter 160ms ease}
+.tb-hifz .tb-ayah.is-revealed .tb-ayah-text{filter:none}
 .tb-tafsir{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(201,162,39,.10);border:1px solid rgba(201,162,39,.35);font-family:"Amiri",Georgia,serif;font-size:15px;line-height:1.9;color:#3a3327}
 [data-theme="dark"] .tb-tafsir{color:#efe7d2}
 .tb-ayah.is-playing{background:rgba(201,162,39,.16);box-shadow:inset 0 0 0 1px rgba(201,162,39,.55),0 6px 18px rgba(201,162,39,.18);border-radius:12px;transition:background 200ms ease,box-shadow 200ms ease}
@@ -397,6 +404,7 @@ body:not(.is-memorial) .tb-share{display:none}
 <p class="tb-sec-intro">أدعية من «حصن المسلم».</p>
 <div class="tb-zk-list" data-sec="dua"></div>
 </section>
+<div class="tb-cal" id="cal-box"><p class="tb-cal-title">مواعيد وفضائل</p><p class="tb-cal-line" id="cal-today">…</p><p class="tb-cal-line" id="cal-night">…</p><p class="tb-cal-line" id="cal-next">…</p><p class="tb-cal-line" id="cal-streak">…</p></div>
 <div class="tb-khatma" id="khatma-box"><p class="tb-khatma-title">الختمة</p><p class="tb-khatma-line" id="kh-line">…</p><div class="tb-khatma-bar"><i id="kh-bar"></i></div><div class="tb-khatma-btns"><button type="button" class="tb-share-btn" id="kh-add">+ صفحة قرأتها</button><button type="button" class="tb-share-btn" id="kh-reset">ختمة جديدة</button><select id="kh-perday" class="tb-khatma-sel"><option value="10">١٠ صفحات/يوم</option><option value="20" selected>٢٠ صفحة/يوم</option><option value="40">٤٠ صفحة/يوم</option><option value="60">٦٠ صفحة/يوم</option></select></div></div>
 <div class="tb-share" id="share-box"><p class="tb-share-title">شارك الصفحة — كل دعاء من غيرك صدقة جارية</p><p class="tb-share-sub">ابعت الرابط على واتساب أو خلّي حد يصوّر الكود</p><div class="tb-share-btns"><button type="button" class="tb-share-btn is-wa" id="share-wa">واتساب</button><button type="button" class="tb-share-btn" id="share-more">مشاركة…</button><button type="button" class="tb-share-btn" id="share-copy">نسخ الرابط</button></div><div class="tb-qr" id="qr-box" aria-label="كود QR لرابط التطبيق"></div><p class="tb-share-note" id="share-note" hidden></p></div>
 
@@ -622,6 +630,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     card.querySelector(".tb-zk-reset").hidden = c <= 0;
   }
   function queue(ev){
+    try{ if(typeof stBump==="function") stBump(); }catch(e){}
     outbox.push(ev);
     try{ localStorage.setItem("najah-outbox", JSON.stringify(outbox)); }catch(e){}
   }
@@ -859,6 +868,66 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       flush(false);
     });
   })();
+
+  /* ---------- مواعيد وفضائل: صيام، قيام الليل، مناسبات هجرية ---------- */
+  function hijriParts(d){
+    try{
+      var f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {day:"numeric",month:"numeric",year:"numeric",timeZone:"Africa/Cairo"});
+      var o={}; f.formatToParts(d).forEach(function(x){ if(x.type!=="literal") o[x.type]=parseInt(x.value,10); });
+      return {d:o.day, m:o.month, y:o.year};
+    }catch(e){ return null; }
+  }
+  var HIJRI_EVENTS=[{m:1,d:10,name:"عاشوراء"},{m:9,d:1,name:"رمضان"},{m:12,d:9,name:"يوم عرفة"},{m:12,d:10,name:"عيد الأضحى"}];
+  function daysUntilHijri(m,d){
+    var now=new Date();
+    for(var i=0;i<400;i++){
+      var x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
+      var h=hijriParts(x);
+      if(h && h.m===m && h.d===d) return i;
+    }
+    return null;
+  }
+  function renderCal(){
+    var t1=el("cal-today"), t2=el("cal-night"), t3=el("cal-next");
+    if(!t1) return;
+    var now=new Date(), h=hijriParts(now), wd=now.getDay();
+    var parts=[];
+    if(wd===1) parts.push("النهارده الاتنين — صيام مستحب");
+    if(wd===4) parts.push("النهارده الخميس — صيام مستحب");
+    if(h && (h.d===13||h.d===14||h.d===15)) parts.push("النهارده من الأيام البيض ("+num(h.d)+" هجري) — صيام مستحب");
+    t1.innerHTML = parts.length ? parts.join(" · ") : "النهارده مش من أيام الصيام المستحبة (الاثنين والخميس والأيام البيض ١٣-١٥).";
+    try{
+      var c=cityNow(), today=prayerTimes(c[1],c[2],now), tom=prayerTimes(c[1],c[2],new Date(now.getTime()+86400000));
+      if(today.maghrib && tom.fajr){
+        var nightMs=tom.fajr.getTime()-today.maghrib.getTime();
+        var third=new Date(today.maghrib.getTime()+nightMs*2/3);
+        var on = now.getTime()>=third.getTime();
+        t2.innerHTML="الثلث الأخير من الليل بيبدأ <b>"+fmtClock(third)+"</b> ويفضل لحد فجر "+fmtClock(tom.fajr)+(on?" — إنت دلوقتي في الثلث الأخير":"");
+      }
+    }catch(e){}
+    var best=null;
+    HIJRI_EVENTS.forEach(function(ev){ var n=daysUntilHijri(ev.m,ev.d); if(n!==null && (!best || n<best.n)) best={n:n,name:ev.name}; });
+    if(best){ t3.innerHTML = best.n===0 ? ("النهارده <b>"+best.name+"</b>") : ("فاضل <b>"+num(best.n)+"</b> يوم على "+best.name); }
+  }
+  (function(){ if(el("cal-today")){ renderCal(); stRender(); setInterval(renderCal, 60000); } })();
+
+  /* ---------- عدّاد الالتزام اليومي ---------- */
+  var ST_KEY="najah-streak";
+  function stToday(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+  function stGet(){ try{ return JSON.parse(getSt(ST_KEY,"{}"))||{}; }catch(e){ return {}; } }
+  function stBump(){
+    var o=stGet(), t=stToday();
+    if(o.last===t) return;
+    var y=new Date(); y.setDate(y.getDate()-1);
+    var yd=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
+    o.n = (o.last===yd) ? (o.n||0)+1 : 1;
+    o.last=t; setSt(ST_KEY, JSON.stringify(o)); stRender();
+  }
+  function stRender(){
+    var e=el("cal-streak"); if(!e) return;
+    var o=stGet(), t=stToday(), n=o.last===t ? (o.n||0) : 0;
+    e.innerHTML = n>0 ? ("التزامك: <b>"+num(n)+"</b> يوم ورا بعض") : "لسه مفيش التزام متسجل — ابدأ بذكر النهارده";
+  }
 
   /* ---------- الختمة ---------- */
   var KH_KEY="najah-khatma", KH_TOTAL=604;
@@ -1251,6 +1320,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       +'<button type="button" class="tb-pbtn" id="q-dl">تحميل الصوت</button>'
       +'<button type="button" class="tb-pbtn" id="q-dlay">تحميل تلاوة الآيات</button>'
       +'<button type="button" class="tb-pbtn" id="q-hl">تظليل مع التلاوة ✓</button>'
+      +'<button type="button" class="tb-pbtn" id="q-hifz">وضع الحفظ</button>'
+      +'<button type="button" class="tb-pbtn" id="q-sleep">مؤقت نوم</button>'
       +'<span class="tb-time" id="q-note">المنشاوي — مرتّل</span>'
       +'</div></div>';
     return html;
@@ -1365,6 +1436,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         })(1);
       });
     };
+    var hifzBtn=document.getElementById("q-hifz"), sleepBtn=document.getElementById("q-sleep");
+    if(hifzBtn) hifzBtn.onclick=function(){
+      var on=read.classList.toggle("tb-hifz");
+      hifzBtn.classList.toggle("is-on", on);
+      hifzBtn.textContent = on ? "وضع الحفظ ✓" : "وضع الحفظ";
+      if(on) Array.prototype.forEach.call(read.querySelectorAll(".tb-ayah"), function(e){ e.classList.remove("is-revealed"); });
+    };
+    var sleepLeft=0, sleepTimer=null, sleepSteps=[15,30,45,0], sleepIdx=0;
+    if(sleepBtn) sleepBtn.onclick=function(){
+      sleepIdx=(sleepIdx+1)%sleepSteps.length;
+      var mins=sleepSteps[sleepIdx];
+      if(sleepTimer){ clearInterval(sleepTimer); sleepTimer=null; }
+      if(!mins){ sleepBtn.textContent="مؤقت نوم"; sleepBtn.classList.remove("is-on"); return; }
+      sleepLeft=mins*60;
+      sleepBtn.textContent="نوم بعد "+toAr(mins)+" د";
+      sleepBtn.classList.add("is-on");
+      sleepTimer=setInterval(function(){
+        sleepLeft--;
+        if(sleepLeft<=0){ clearInterval(sleepTimer); sleepTimer=null; audio.pause(); sleepBtn.textContent="مؤقت نوم"; sleepBtn.classList.remove("is-on"); return; }
+        var m=Math.floor(sleepLeft/60), sec=sleepLeft%60;
+        sleepBtn.textContent="نوم "+toAr(m)+":"+(sec<10?"٠":"")+toAr(sec);
+      }, 1000);
+    };
     if(hlBtn) hlBtn.onclick=function(){
       setSt(HL_KEY, hlOn()?"0":"1");
       hlBtn.textContent = hlOn() ? "تظليل مع التلاوة ✓" : "تظليل مع التلاوة ✗";
@@ -1422,6 +1516,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     Array.prototype.forEach.call(read.querySelectorAll(".tb-ayah"), function(el, idx){
       el.addEventListener("click", function(ev){
         if(ev.target && ev.target.closest && ev.target.closest(".tb-tafsir")) return;
+        if(read.classList.contains("tb-hifz")){ el.classList.toggle("is-revealed"); return; }
         toggleTafsir(el, n, idx+1);
       });
     });
