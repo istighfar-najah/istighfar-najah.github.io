@@ -265,6 +265,19 @@ body.is-quran .tb-top-actions .tb-icon-btn{border-color:rgba(169,128,60,.35)}
 .tb-resume-value{margin:3px 0 0;font-size:13px;color:var(--ink)}
 .tb-resume>div{flex:1 1 auto;min-width:0}
 .tb-resume-go{margin-inline-start:auto;border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.tb-challenge{margin:16px auto 6px;max-width:640px;padding:14px 16px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);text-align:center}
+body:not(.is-home) .tb-challenge{display:none}
+.tb-challenge-title{margin:0;font-family:"Amiri",Georgia,serif;font-size:15px;font-weight:700;color:var(--gold)}
+.tb-challenge-line{margin:4px 0 10px;font-size:12.5px;color:var(--ink)}
+.tb-celebrate{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(8,16,13,.55);backdrop-filter:blur(3px)}
+.tb-celebrate[hidden]{display:none}
+.tb-celebrate-card{position:relative;overflow:hidden;padding:26px 30px;border-radius:24px;background:var(--card);border:1px solid var(--gold);text-align:center;box-shadow:0 24px 60px -24px rgba(0,0,0,.6)}
+.tb-celebrate-title{margin:0;font-family:"Amiri",Georgia,serif;font-size:22px;font-weight:700;color:var(--gold)}
+.tb-celebrate-sub{margin:6px 0 0;font-size:12.5px;color:var(--ink-2)}
+.tb-stars{position:absolute;inset:0;pointer-events:none}
+.tb-stars i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0;animation:tbStar 1200ms var(--ease) forwards}
+@keyframes tbStar{0%{opacity:0;transform:translateY(0) scale(.4)}25%{opacity:.95}100%{opacity:0;transform:translateY(-70px) scale(1.1)}}
+html[data-fs="s"]{font-size:15px}html[data-fs="m"]{font-size:16px}html[data-fs="l"]{font-size:18px}
 .tb-privacy{margin:16px auto 6px;max-width:640px;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
 body:not(.is-memorial) .tb-privacy{display:none}
 .tb-privacy-title{margin:0 0 8px;font-family:"Amiri",Georgia,serif;font-size:16px;font-weight:700;color:var(--gold);text-align:center}
@@ -441,6 +454,8 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 </section>
 <div class="tb-privacy" id="privacy-box"><p class="tb-privacy-title">الخصوصية</p><p class="tb-privacy-line">كل حاجة بتتحفظ على جهازك: العدّادات، الورد، الختمة، الموقع، وإعدادات التنبيهات. مفيش حسابات ولا تسجيل دخول.</p><p class="tb-privacy-line">اللي بيتبعت على الإنترنت حاجة واحدة بس: رقم عدّاد الذكر (بدون اسمك) عشان الإجمالي المشترك. ولو النت مقطوع بيتحفظ وبيتبعت لما يرجع.</p><p class="tb-privacy-line">مفيش تتبّع ولا إعلانات ولا أدوات تحليل. مفيش سكربتات من مواقع تانية — كل الملفات من نفس الموقع، ما عدا صوت التلاوة من CDN القرآن.</p><p class="tb-privacy-line">الموقع بيستخدم مرة واحدة بس عشان يجيب اسم مدينتك، وبيتحفظ عندك بعدها.</p></div>
 <div class="tb-cal" id="cal-box"><p class="tb-cal-title">مواعيد وفضائل</p><p class="tb-cal-line" id="cal-today">…</p><p class="tb-cal-line" id="cal-night">…</p><p class="tb-cal-line" id="cal-next">…</p><p class="tb-cal-line" id="cal-streak">…</p></div>
+<div class="tb-challenge" id="challenge-box"><p class="tb-challenge-title">تحدي النهاردة</p><p class="tb-challenge-line" id="ch-line">١٠٠٠ استغفار</p><div class="tb-khatma-bar"><i id="ch-bar"></i></div></div>
+<div class="tb-celebrate" id="celebrate" hidden><div class="tb-celebrate-card"><p class="tb-celebrate-title">تم وردك النهاردة ✓</p><p class="tb-celebrate-sub">ربنا يتقبّل</p><div class="tb-stars" aria-hidden="true"></div></div></div>
 <div class="tb-khatma" id="khatma-box"><p class="tb-khatma-title">الختمة</p><p class="tb-khatma-line" id="kh-line">…</p><div class="tb-khatma-bar"><i id="kh-bar"></i></div><div class="tb-khatma-btns"><button type="button" class="tb-share-btn" id="kh-add">+ صفحة قرأتها</button><button type="button" class="tb-share-btn" id="kh-reset">ختمة جديدة</button><select id="kh-perday" class="tb-khatma-sel"><option value="10">١٠ صفحات/يوم</option><option value="20" selected>٢٠ صفحة/يوم</option><option value="40">٤٠ صفحة/يوم</option><option value="60">٦٠ صفحة/يوم</option></select></div></div>
 <div class="tb-share" id="share-box"><p class="tb-share-title">شارك الصفحة — كل دعاء من غيرك صدقة جارية</p><p class="tb-share-sub">ابعت الرابط على واتساب أو خلّي حد يصوّر الكود</p><div class="tb-share-btns"><button type="button" class="tb-share-btn is-visit" id="share-visit">زيارة الموقع</button><button type="button" class="tb-share-btn is-install" id="share-install">تحميل التطبيق</button></div><div class="tb-share-btns tb-share-btns2"><button type="button" class="tb-share-btn" id="share-more">مشاركة…</button><button type="button" class="tb-share-btn" id="share-copy">نسخ الرابط</button></div><div class="tb-qr" id="qr-box" aria-label="كود QR لرابط التطبيق"></div><p class="tb-share-note" id="share-note" hidden></p></div>
 
@@ -490,6 +505,14 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <button type="button" class="tb-swatch" data-val="sage" style="--sw:#e3ebe1" aria-label="أخضر باهت"></button>
 <button type="button" class="tb-swatch" data-val="charcoal" style="--sw:#1b1f1d" aria-label="فحمي ليلي"></button>
 </div>
+<p class="tb-sheet-label">حجم الخط</p>
+<div class="tb-seg" data-group="fs">
+<button type="button" data-val="s">صغير</button>
+<button type="button" data-val="m">عادي</button>
+<button type="button" data-val="l">كبير</button>
+</div>
+<p class="tb-sheet-label">الاهتزاز</p>
+<div class="tb-notif"><div class="tb-notif-row"><label><input type="checkbox" id="haptics-chk"> اهتزاز خفيف مع كل ذكر</label></div></div>
 <p class="tb-sheet-label">النسخة الأوفلاين</p>
 <p class="tb-sheet-note2" id="off-state">بيتحضّر للعمل بدون إنترنت…</p>
 <p class="tb-sheet-label">التنبيهات</p>
@@ -670,6 +693,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function queue(ev){
     try{ if(typeof stBump==="function") stBump(); }catch(e){}
+    try{ if(typeof chBump==="function" && ev && ev.i) chBump(ev.i); }catch(e){}
+    try{ if(typeof haptic==="function") haptic(8); }catch(e){}
     outbox.push(ev);
     try{ localStorage.setItem("najah-outbox", JSON.stringify(outbox)); }catch(e){}
   }
@@ -712,11 +737,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(wird.d !== todayKey()) wird = {d:todayKey(), n:0};
     wird.n += k; saveWird(wird); renderWird();
   }
+  function maybeCelebrate(w,goal){
+    try{
+      if(w && w.n>=goal){
+        var k="najah-celebrated";
+        if(getSt(k,"")!==stToday()){ setSt(k, stToday()); if(typeof celebrate==="function") celebrate(); }
+      }
+    }catch(e){}
+  }
   function renderWird(){
     var n=wird.n, goal=parseInt(getSt("najah-goal","100"),10)||100;
     var e1=el("wird-n"); if(e1) e1.textContent=num(n);
     var e2=el("wird-goal"); if(e2) e2.textContent=num(goal);
     var bar=el("wird-bar"); if(bar) bar.style.width=Math.min(100,Math.round(n*100/goal))+"%";
+    maybeCelebrate(wird, goal);
   }
   function renderPrayerInit(){ renderPrayer(); renderSalah(); renderResume(); if(typeof refreshLocUi==="function") refreshLocUi(); }
   function renderHijri(){
@@ -968,6 +1002,52 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var o=stGet(), t=stToday(), n=o.last===t ? (o.n||0) : 0;
     e.innerHTML = n>0 ? ("التزامك: <b>"+num(n)+"</b> يوم ورا بعض") : "لسه مفيش التزام متسجل — ابدأ بذكر النهارده";
   }
+
+  /* ---------- الاهتزاز وحجم الخط ---------- */
+  var HAP_KEY="najah-haptics", FS_KEY="najah-fs";
+  function haptic(ms){ try{ if(getSt(HAP_KEY,"1")==="1" && navigator.vibrate) navigator.vibrate(ms||8); }catch(e){} }
+  function applyFs(v){ document.documentElement.setAttribute("data-fs", v||"m");
+    var seg=document.querySelector('[data-group="fs"]');
+    if(seg) Array.prototype.forEach.call(seg.children,function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-val")===(v||"m")?"true":"false"); }); }
+  (function(){
+    applyFs(getSt(FS_KEY,"m"));
+    var seg=document.querySelector('[data-group="fs"]');
+    if(seg) Array.prototype.forEach.call(seg.children, function(b){
+      b.addEventListener("click", function(){ var v=b.getAttribute("data-val"); setSt(FS_KEY,v); applyFs(v); });
+    });
+    var chk=el("haptics-chk");
+    if(chk){ chk.checked = getSt(HAP_KEY,"1")==="1";
+      chk.addEventListener("change", function(){ setSt(HAP_KEY, chk.checked?"1":"0"); if(chk.checked) haptic(15); }); }
+  })();
+
+  /* ---------- تحدي النهاردة + احتفال الورد ---------- */
+  var CH_KEY="najah-challenge", CH_GOAL=1000;
+  function chGet(){
+    var o=null; try{ o=JSON.parse(getSt(CH_KEY,"")); }catch(e){}
+    var t=stToday();
+    if(!o || o.d!==t){ o={d:t, n:0}; setSt(CH_KEY, JSON.stringify(o)); }
+    return o;
+  }
+  function chBump(k){
+    if(k!=="istighfar") return;
+    var o=chGet(); o.n=(o.n||0)+1; setSt(CH_KEY, JSON.stringify(o)); chRender();
+  }
+  function chRender(){
+    var line=el("ch-line"), bar=el("ch-bar"); if(!line) return;
+    var o=chGet(), n=Math.min(CH_GOAL, o.n||0), left=CH_GOAL-n;
+    line.textContent = n>=CH_GOAL ? "خلصت التحدي ✓ — "+num(CH_GOAL)+" استغفار النهاردة"
+      : ("استغفرت "+num(n)+" من "+num(CH_GOAL)+" — فاضل "+num(left));
+    bar.style.width = Math.min(100,(n/CH_GOAL)*100)+"%";
+  }
+  function celebrate(){
+    var c=el("celebrate"); if(!c) return;
+    var stars=c.querySelector(".tb-stars");
+    if(stars){ stars.innerHTML=""; for(var i=0;i<18;i++){ var st=document.createElement("i"); st.style.left=(8+Math.random()*84)+"%"; st.style.top=(30+Math.random()*50)+"%"; st.style.animationDelay=(Math.random()*400)+"ms"; stars.appendChild(st); } }
+    c.hidden=false; haptic(30);
+    setTimeout(function(){ c.hidden=true; }, 3200);
+    c.onclick=function(){ c.hidden=true; };
+  }
+  (function(){ if(el("ch-line")){ chRender(); } })();
 
   /* ---------- الختمة ---------- */
   var KH_KEY="najah-khatma", KH_TOTAL=604;
