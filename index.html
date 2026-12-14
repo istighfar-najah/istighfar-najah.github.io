@@ -357,7 +357,8 @@ body:not(.is-home) .tb-challenge{display:none}
 .tb-stars i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0;animation:tbStar 1200ms var(--ease) forwards}
 @keyframes tbStar{0%{opacity:0;transform:translateY(0) scale(.4)}25%{opacity:.95}100%{opacity:0;transform:translateY(-70px) scale(1.1)}}
 html[data-fs="s"]{font-size:15px}html[data-fs="m"]{font-size:16px}html[data-fs="l"]{font-size:18px}
-body:not(.is-memorial) .tb-installcard{margin:16px auto 0;max-width:680px;padding:16px;border-radius:20px;border:1px solid var(--gold);background:var(--panel)}
+.tb-installcard{margin:16px auto 6px;max-width:640px;padding:16px;border-radius:var(--r-lg);border:1px solid var(--gold);background:var(--card);box-shadow:var(--shadow)}
+body:not(.is-home) .tb-installcard{display:none}
 .tb-installcard[hidden]{display:none!important}
 .tb-installcard-title{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--gold)}
 .tb-installcard-line{margin:0 0 12px;font-size:12px;line-height:1.8;color:var(--ink)}
@@ -558,6 +559,7 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 </section>
 <div class="tb-cal" id="cal-box"><p class="tb-cal-title">مواعيد وفضائل</p><p class="tb-cal-line" id="cal-today">…</p><p class="tb-cal-line" id="cal-night">…</p><p class="tb-cal-line" id="cal-next">…</p><p class="tb-cal-line" id="cal-streak">…</p></div>
 <div class="tb-challenge" id="challenge-box"><p class="tb-challenge-title">تحدي النهاردة</p><p class="tb-challenge-line" id="ch-line">١٠٠٠ استغفار</p><div class="tb-khatma-bar"><i id="ch-bar"></i></div><button type="button" class="tb-share-btn tb-ch-img" id="ch-img">صورة إنجازي</button></div>
+<div class="tb-installcard" id="installcard" hidden><p class="tb-installcard-title">ثبّت التطبيق</p><p class="tb-installcard-line">ثبّته على شاشتك وافتحه من غير متصفح، وبيشتغل بدون إنترنت.</p><button type="button" class="tb-installcard-go" id="installcard-go">ثبّت التطبيق</button><div class="tb-installcard-steps" id="installcard-steps" hidden></div></div>
 <div class="tb-pp" id="postprayer" hidden><span id="pp-text">حان وقت أذكار بعد الصلاة</span><button type="button" id="pp-go">افتح</button><button type="button" id="pp-x" aria-label="إغلاق">×</button></div>
 <div class="tb-welcome" id="welcome" hidden><div class="tb-welcome-card"><p class="tb-welcome-title">أهلًا بيك</p><p class="tb-welcome-lead">التطبيق ده صدقة جارية. تلات حاجات بسرعة:</p><ul class="tb-welcome-list"><li><b>التابات تحت:</b> الرئيسية للمواقيت والورد، التسبيح للعدّاد، الأذكار لكل ذكر بعدّاده، القرآن للمصحف والتفسير، والمزيد للختمة والصيام والدعاء.</li><li><b>كل حاجة بتتحفظ على جهازك</b>، والتطبيق بيفضل شغال بدون إنترنت بعد أول زيارة.</li><li><b>صفحة الصدقة الجارية</b> فيها الدعاء لأحمد إبراهيم عمار وأحمد محمد عثمان، وتوصلها من «المزيد».</li></ul><button type="button" class="tb-welcome-go" id="welcome-go">يلا نبدأ</button><button type="button" class="tb-welcome-x" id="welcome-x" aria-label="إغلاق">×</button></div></div>
 <div class="tb-celebrate" id="celebrate" hidden><div class="tb-celebrate-card"><p class="tb-celebrate-title">تم وردك النهاردة ✓</p><p class="tb-celebrate-sub">ربنا يتقبّل</p><div class="tb-stars" aria-hidden="true"></div></div></div>
