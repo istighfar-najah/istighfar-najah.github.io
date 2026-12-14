@@ -42,6 +42,12 @@
 .tb-tafsir::before{content:"التفسير — الميسر";display:block;margin-bottom:6px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.06em;color:#8a6a2a}
 html[data-theme="dark"] body:not(.is-quran) .tb-tafsir{background:#16231e;border-color:rgba(201,162,39,.35);border-inline-start-color:var(--gold);color:#f0ead9}
 html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
+.tb-pagesurah{margin:14px 0 6px;text-align:center;font-family:"Amiri",Georgia,serif;font-size:15px;font-weight:700;color:var(--gold)}
+.tb-page{border:1px solid var(--line);border-radius:16px;padding:10px 8px;background:var(--zk-bg)}
+.tb-pagenav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 4px}
+.tb-pagenav button{font-family:inherit;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer}
+.tb-pagenav button[disabled]{opacity:.45}
+.tb-pagenav span{font-size:11.5px;color:var(--ink-2)}
 .tb-ayah{transition:background 220ms cubic-bezier(.2,.7,.3,1),box-shadow 220ms cubic-bezier(.2,.7,.3,1),transform 220ms cubic-bezier(.2,.7,.3,1)}
 .tb-ayah-num{transition:background 200ms ease,color 200ms ease,box-shadow 200ms ease}
 [data-theme="dark"] .tb-pbtn.is-on{border-color:#c9a227;color:#8a6a2a;background:rgba(201,162,39,.12)}
@@ -357,6 +363,21 @@ body:not(.is-home) .tb-challenge{display:none}
 .tb-stars i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0;animation:tbStar 1200ms var(--ease) forwards}
 @keyframes tbStar{0%{opacity:0;transform:translateY(0) scale(.4)}25%{opacity:.95}100%{opacity:0;transform:translateY(-70px) scale(1.1)}}
 html[data-fs="s"]{font-size:15px}html[data-fs="m"]{font-size:16px}html[data-fs="l"]{font-size:18px}
+.tb-salah{margin:16px auto 6px;max-width:640px;padding:14px 16px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+body:not(.is-home) .tb-salah{display:none}
+.tb-salah-title{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold);text-align:center}
+.tb-salah-sub{margin:4px 0 12px;font-size:11px;color:var(--ink-2);text-align:center}
+.tb-salah-list{display:grid;gap:8px}
+.tb-srow{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.tb-srow.is-done{border-color:var(--gold);background:var(--panel-2)}
+.tb-srow-f{flex:1 1 auto;font-size:13px;font-weight:700;color:var(--ink);text-align:right}
+.tb-srow.is-done .tb-srow-f{color:var(--gold)}
+.tb-schip{font-family:inherit;font-size:10.5px;font-weight:600;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--ink-2);padding:5px 9px;cursor:pointer}
+.tb-schip.is-done{border-style:solid;border-color:var(--gold);color:var(--gold)}
+.tb-srow-chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:58%}
+.tb-stick{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:transparent;font-size:15px;line-height:1;cursor:pointer}
+.tb-stick.is-done{border-color:var(--gold);background:var(--gold);color:#10261c}
+.tb-salah-note{margin:10px 0 0;font-size:10px;line-height:1.7;color:var(--ink-2);text-align:center}
 .tb-installcard{margin:16px auto 6px;max-width:640px;padding:16px;border-radius:var(--r-lg);border:1px solid var(--gold);background:var(--card);box-shadow:var(--shadow)}
 body:not(.is-home) .tb-installcard{display:none}
 .tb-installcard[hidden]{display:none!important}
@@ -487,6 +508,12 @@ body:not(.is-memorial) .tb-share{display:none}
 .tb-tafsir::before{content:"التفسير — الميسر";display:block;margin-bottom:6px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.06em;color:#8a6a2a}
 html[data-theme="dark"] body:not(.is-quran) .tb-tafsir{background:#16231e;border-color:rgba(201,162,39,.35);border-inline-start-color:var(--gold);color:#f0ead9}
 html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
+.tb-pagesurah{margin:14px 0 6px;text-align:center;font-family:"Amiri",Georgia,serif;font-size:15px;font-weight:700;color:var(--gold)}
+.tb-page{border:1px solid var(--line);border-radius:16px;padding:10px 8px;background:var(--zk-bg)}
+.tb-pagenav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 4px}
+.tb-pagenav button{font-family:inherit;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer}
+.tb-pagenav button[disabled]{opacity:.45}
+.tb-pagenav span{font-size:11.5px;color:var(--ink-2)}
 .tb-ayah{transition:background 220ms cubic-bezier(.2,.7,.3,1),box-shadow 220ms cubic-bezier(.2,.7,.3,1),transform 220ms cubic-bezier(.2,.7,.3,1)}
 .tb-ayah-num{transition:background 200ms ease,color 200ms ease,box-shadow 200ms ease}
 [data-theme="dark"] .tb-pbtn.is-on{border-color:#c9a227;color:#8a6a2a;background:rgba(201,162,39,.12)}
@@ -563,9 +590,10 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 </section>
 <div class="tb-cal" id="cal-box"><p class="tb-cal-title">مواعيد وفضائل</p><p class="tb-cal-line" id="cal-today">…</p><p class="tb-cal-line" id="cal-night">…</p><p class="tb-cal-line" id="cal-next">…</p><p class="tb-cal-line" id="cal-streak">…</p></div>
 <div class="tb-challenge" id="challenge-box"><p class="tb-challenge-title">تحدي النهاردة</p><p class="tb-challenge-line" id="ch-line">١٠٠٠ استغفار</p><div class="tb-khatma-bar"><i id="ch-bar"></i></div><button type="button" class="tb-share-btn tb-ch-img" id="ch-img">صورة إنجازي</button></div>
+<div class="tb-salah" id="salah-log"><p class="tb-salah-title">صلوات النهاردة</p><p class="tb-salah-sub" id="salah-sub">علّم على كل فرض صليته، والنوافل اللي معاه</p><div class="tb-salah-list" id="salah-list"></div><p class="tb-salah-note">السنن الرواتب المؤكدة ١٢ ركعة: ٢ قبل الفجر، ٤ قبل الظهر، ٢ بعد الظهر، ٢ بعد المغرب، ٢ بعد العشاء. والمستحب زيادة على كده.</p></div>
 <div class="tb-installcard" id="installcard" hidden><p class="tb-installcard-title">ثبّت التطبيق</p><p class="tb-installcard-line">ثبّته على شاشتك وافتحه من غير متصفح، وبيشتغل بدون إنترنت.</p><button type="button" class="tb-installcard-go" id="installcard-go">ثبّت التطبيق</button><div class="tb-installcard-steps" id="installcard-steps" hidden></div></div>
 <div class="tb-pp" id="postprayer" hidden><span id="pp-text">حان وقت أذكار بعد الصلاة</span><button type="button" id="pp-go">افتح</button><button type="button" id="pp-x" aria-label="إغلاق">×</button></div>
-<div class="tb-welcome" id="welcome" hidden><div class="tb-welcome-card"><p class="tb-welcome-title">أهلًا بيك</p><p class="tb-welcome-lead">التطبيق ده صدقة جارية. تلات حاجات بسرعة:</p><ul class="tb-welcome-list"><li><b>التابات تحت:</b> الرئيسية للمواقيت والورد، التسبيح للعدّاد، الأذكار لكل ذكر بعدّاده، القرآن للمصحف والتفسير، والمزيد للختمة والصيام والدعاء.</li><li><b>كل حاجة بتتحفظ على جهازك</b>، والتطبيق بيفضل شغال بدون إنترنت بعد أول زيارة.</li><li><b>صفحة الصدقة الجارية</b> فيها الدعاء لأحمد إبراهيم عمار وأحمد محمد عثمان، وتوصلها من «المزيد».</li></ul><button type="button" class="tb-welcome-go" id="welcome-go">يلا نبدأ</button><button type="button" class="tb-welcome-x" id="welcome-x" aria-label="إغلاق">×</button></div></div>
+<div class="tb-welcome" id="welcome" hidden><div class="tb-welcome-card"><p class="tb-welcome-title">أهلًا بيك</p><p class="tb-welcome-lead">التطبيق ده صدقة جارية. تلات حاجات بسرعة:</p><ul class="tb-welcome-list"><li><b>التابات تحت:</b> الرئيسية للمواقيت والورد، التسبيح للعدّاد، الأذكار لكل ذكر بعدّاده، القرآن للمصحف والتفسير، والمزيد للختمة والصيام والدعاء.</li><li><b>كل حاجة بتتحفظ على جهازك</b>، والتطبيق بيفضل شغال بدون إنترنت بعد أول زيارة.</li><li><b>صفحة الصدقة الجارية</b> فيها الدعاء لأحمد إبراهيم عمار وأحمد محمد عثمان وعصام محمد محمد، وتوصلها من «المزيد».</li></ul><button type="button" class="tb-welcome-go" id="welcome-go">يلا نبدأ</button><button type="button" class="tb-welcome-x" id="welcome-x" aria-label="إغلاق">×</button></div></div>
 <div class="tb-celebrate" id="celebrate" hidden><div class="tb-celebrate-card"><p class="tb-celebrate-title">تم وردك النهاردة ✓</p><p class="tb-celebrate-sub">ربنا يتقبّل</p><div class="tb-stars" aria-hidden="true"></div></div></div>
 <div class="tb-khatma" id="khatma-box"><p class="tb-khatma-title">الختمة</p><p class="tb-khatma-line" id="kh-line">…</p><div class="tb-khatma-bar"><i id="kh-bar"></i></div><div class="tb-khatma-btns"><button type="button" class="tb-share-btn" id="kh-add">+ صفحة قرأتها</button><button type="button" class="tb-share-btn" id="kh-reset">ختمة جديدة</button><select id="kh-perday" class="tb-khatma-sel"><option value="10">١٠ صفحات/يوم</option><option value="20" selected>٢٠ صفحة/يوم</option><option value="40">٤٠ صفحة/يوم</option><option value="60">٦٠ صفحة/يوم</option></select></div></div>
 <div class="tb-share" id="share-box"><p class="tb-share-title">شارك الصفحة، كل دعاء من غيرك صدقة جارية</p><div class="tb-sharecard"><img class="tb-shareimg" id="share-img" src="og-1200x630.png" alt="الاستغفار نجاة" loading="lazy"><p class="tb-sharename">الاستغفار نجاة</p><p class="tb-sharelink" id="share-link"></p></div><p class="tb-share-sub">ابعت الرابط على واتساب أو خلّي حد يصوّر الكود</p><div class="tb-share-btns"><button type="button" class="tb-share-btn is-visit" id="share-visit">زيارة الموقع</button><button type="button" class="tb-share-btn is-install" id="share-install">تحميل التطبيق</button></div><div class="tb-share-btns tb-share-btns2"><button type="button" class="tb-share-btn" id="share-more">مشاركة…</button><button type="button" class="tb-share-btn" id="share-copy">نسخ الرابط</button></div><div class="tb-qr" id="qr-box" aria-label="كود QR لرابط التطبيق"></div><p class="tb-share-note" id="share-note" hidden></p></div>
@@ -585,7 +613,7 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <span class="tb-name-block"><span class="tb-honorific">المرحوم</span><span class="tb-name-text">أحمد إبراهيم عمار</span></span>
 <span class="tb-name-sep" aria-hidden="true">✦</span>
 <span class="tb-name-block"><span class="tb-honorific">والمرحوم</span><span class="tb-name-text">أحمد محمد عثمان</span></span>
-</h1>
+<span class="tb-name-sep" aria-hidden="true">✦</span><span class="tb-name-block"><span class="tb-honorific">والمرحوم</span><span class="tb-name-text">عصام محمد محمد</span></span></h1>
 <p class="tb-verse">إنا لله وإنا إليه راجعون</p>
 <p class="tb-lead">استغفار وذكر ودعاء على أرواحهم. اذكر الله ولو مرة، ولك أجر عند الله.</p>
 <p class="tb-ayah-ref">سورة البقرة ١٥٥-١٥٧</p>
@@ -945,6 +973,76 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(parts.length){ b2.textContent = parts.join(" · "); b2.hidden=false; }
   }
 
+  /* ---------- جدول الصلوات ---------- */
+  var PRAYERS=[
+    {id:"fajr",  n:"الفجر",  s:[{id:"fajr_b",  t:"٢ قبلها", r:2}]},
+    {id:"dhuhr", n:"الظهر",  s:[{id:"dhuhr_b", t:"٤ قبلها", r:4},{id:"dhuhr_a", t:"٢ بعدها", r:2}]},
+    {id:"asr",   n:"العصر",  s:[]},
+    {id:"maghrib",n:"المغرب", s:[{id:"maghrib_a",t:"٢ بعدها", r:2}]},
+    {id:"isha",  n:"العشاء", s:[{id:"isha_a",  t:"٢ بعدها", r:2}]}
+  ];
+  var EXTRA=[{id:"duhr_extra",t:"٢ بعد الظهر (مستحب)"},{id:"asr_b",t:"٤ قبل العصر (مستحب)"},{id:"maghrib_b",t:"٢ قبل المغرب (مستحب)"},{id:"isha_b",t:"٢ قبل العشاء (مستحب)"},{id:"witr",t:"الوتر"}];
+  var SKEY="najah-salah-log";
+  function cairoDay(){
+    try{ return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()); }
+    catch(e){ return stToday(); }
+  }
+  function slLoad(){
+    var o=null; try{ o=JSON.parse(getSt(SKEY,"{}")); }catch(e){}
+    if(!o || typeof o!=="object") o={};
+    var d=cairoDay();
+    if(!o[d]) o[d]={};
+    var keys=Object.keys(o).sort();
+    while(keys.length>40){ delete o[keys.shift()]; }
+    return {all:o, day:d};
+  }
+  function slSave(all){ setSt(SKEY, JSON.stringify(all)); }
+  function slToggle(id){
+    var st=slLoad(), day=st.all[st.day];
+    if(day[id]) delete day[id]; else day[id]=1;
+    slSave(st.all); slRender();
+  }
+  function slRender(){
+    var host=el("salah-list"); if(!host) return;
+    var st=slLoad(), day=st.all[st.day]||{};
+    var done=0, total=0;
+    var html="";
+    PRAYERS.forEach(function(p){
+      var on=!!day[p.id]; if(on) done++; total++;
+      html+='<div class="tb-srow'+(on?" is-done":"")+'">'
+        +'<button type="button" class="tb-stick'+(on?" is-done":"")+'" data-p="'+p.id+'" aria-label="صليت '+p.n+'">✓</button>'
+        +'<span class="tb-srow-f">'+p.n+'</span>'
+        +'<span class="tb-srow-chips">';
+      p.s.forEach(function(x){
+        var so=!!day[x.id]; if(so) done++; total++;
+        html+='<button type="button" class="tb-schip'+(so?" is-done":"")+'" data-p="'+x.id+'">'+x.t+'</button>';
+      });
+      html+='</span></div>';
+    });
+    var exOn=EXTRA.filter(function(x){ return !!day[x.id]; }).length;
+    done+=exOn; total+=EXTRA.length;
+    html+='<div class="tb-srow"><span class="tb-srow-f" style="font-size:11.5px;font-weight:600">نوافل إضافية</span><span class="tb-srow-chips">';
+    EXTRA.forEach(function(x){
+      var so=!!day[x.id];
+      html+='<button type="button" class="tb-schip'+(so?" is-done":"")+'" data-p="'+x.id+'">'+x.t+'</button>';
+    });
+    html+='</span></div>';
+    host.innerHTML=html;
+    var sub=el("salah-sub");
+    if(sub) sub.textContent="علّمت "+num(done)+" من "+num(total)+" النهاردة";
+  }
+  (function(){
+    var host=el("salah-list"); if(!host) return;
+    host.addEventListener("click", function(e){
+      var b=e.target.closest?e.target.closest("[data-p]"):null;
+      if(!b) return;
+      slToggle(b.getAttribute("data-p"));
+      try{ if(navigator.vibrate) navigator.vibrate(8); }catch(err){}
+    });
+    slRender();
+    setInterval(slRender, 60000);
+  })();
+
   /* ---------- عدّاد الفتحات: مرة واحدة في اليوم لكل جهاز ---------- */
   (function(){
     try{
@@ -1250,7 +1348,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     x.fillStyle="#a7b4aa"; x.font="36px serif";
     x.fillText(new Intl.DateTimeFormat("ar-EG",{day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Cairo"}).format(new Date()), w/2, 730);
     x.fillStyle="#8fa396"; x.font="30px serif";
-    x.fillText("صدقة جارية على روح أحمد إبراهيم عمار وأحمد محمد عثمان", w/2, 840);
+    x.fillText("صدقة جارية على روح أحمد إبراهيم عمار وأحمد محمد عثمان وعصام محمد محمد", w/2, 840);
     return cv;
   }
   function shareAchievement(){
@@ -1819,7 +1917,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     }).then(function(d){
       if(!d) return;
-      q=d; renderList(); showResume(); restorePos(); loadBundled().then(function(){ startAudioPreload(); });
+      q=d; return loadPages().then(function(){ renderList(); showResume(); restorePos(); }); loadBundled().then(function(){ startAudioPreload(); });
     }).catch(function(){
       list.innerHTML='<p class="tb-sec-intro">المصحف مش متحمّل. افتح الصفحة والنت شغال مرة واحدة وهو بيتحفظ ويشتغل بعدها بدون إنترنت.</p>';
     });
@@ -2073,32 +2171,70 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }
   window.tbOpenSurah = function(n,a){ openSurah(n,a); };
+  /* ---------- عرض المصحف صفحة صفحة (٦٠٤ صفحة، حدود من مصدر الآيات نفسه) ---------- */
+  var PAGES=null, curPage=1;
+  function loadPages(){
+    return fetch("qpages.json").then(function(r){ return r.json(); }).then(function(d){ PAGES=d; }).catch(function(){ PAGES=null; });
+  }
+  function gIndexOf(n,a){ var t=0; for(var i=0;i<n-1;i++) t+=q.surahs[i].ayahs.length; return t+(a-1); }
+  function locOf(g){
+    var t=0;
+    for(var i=0;i<q.surahs.length;i++){ var c=q.surahs[i].ayahs.length; if(g<t+c) return {n:q.surahs[i].n,a:g-t+1}; t+=c; }
+    return {n:1,a:1};
+  }
+  function pageOf(g){ return PAGES ? PAGES.pages[g] : 1; }
+  function renderPage(p, keepScroll){
+    if(!q) return;
+    if(!PAGES){ return; }
+    p=Math.max(1, Math.min(604, p|0));
+    curPage=p;
+    var start=PAGES.starts[String(p)];
+    var end=(p<604) ? PAGES.starts[String(p+1)] : 6236;
+    var first=locOf(start);
+    cur=first.n; curName=q.surahs[first.n-1].name; setSt("najah-qview","read");
+    var juz=PAGES.juz[start];
+    var html='<div class="tb-qhead"><button type="button" class="tb-qback" id="q-back">→ السور</button>'
+      +'<span class="tb-qtitle">صفحة '+toAr(p)+'</span><span class="tb-qnum">جزء '+toAr(juz)+'</span></div>';
+    html+='<div class="tb-page" id="q-page">';
+    var lastS=null;
+    for(var g=start;g<end;g++){
+      var L=locOf(g);
+      if(L.n!==lastS){ lastS=L.n; html+='<p class="tb-pagesurah">سورة '+esc(q.surahs[L.n-1].name)+'</p>'; }
+      html+='<div class="tb-ayah" data-s="'+L.n+'" data-a="'+L.a+'"><span class="tb-ayah-num">'+toAr(L.a)+'</span><span class="tb-ayah-text">'+esc(q.surahs[L.n-1].ayahs[L.a-1])+'</span></div>';
+    }
+    html+='</div>';
+    html+='<div class="tb-pagenav"><button type="button" id="q-pgprev"'+(p<=1?" disabled":"")+'>الصفحة السابقة</button>'
+      +'<span>'+toAr(p)+' من '+toAr(604)+'</span>'
+      +'<button type="button" id="q-pgnext"'+(p>=604?" disabled":"")+'>الصفحة التالية</button></div>';
+    read.innerHTML=html; read.hidden=false; list.hidden=true;
+    var pp=document.getElementById("q-pgprev"), pn=document.getElementById("q-pgnext");
+    if(pp) pp.onclick=function(){ if(curPage>1){ savePos(); renderPage(curPage-1); } };
+    if(pn) pn.onclick=function(){ if(curPage<604){ savePos(); renderPage(curPage+1); } };
+    var bk=document.getElementById("q-back");
+    if(bk) bk.onclick=function(){ savePos(); setSt("najah-qview","list"); if(audio) audio.pause(); renderList(); showResume(); };
+    Array.prototype.forEach.call(read.querySelectorAll(".tb-ayah"), function(el){
+      el.addEventListener("click", function(ev){
+        if(ev.target && ev.target.closest && ev.target.closest(".tb-tafsir")) return;
+        var sn=parseInt(el.getAttribute("data-s"),10), an=parseInt(el.getAttribute("data-a"),10);
+        if(read.classList.contains("tb-hifz")){ el.classList.toggle("is-revealed"); return; }
+        toggleTafsir(el, sn, an);
+      });
+    });
+    var s2=q.surahs[first.n-1];
+    var old=document.getElementById("q-player"); if(old) old.remove();
+    read.insertAdjacentHTML("afterbegin", buildPlayer(s2));
+    wirePlayer(s2);
+    try{ prefetchAyah(first.n, first.a, 2); }catch(e){}
+    posTops=null;
+    if(!keepScroll) window.scrollTo(0,0);
+  }
+
   function openSurah(n, ayahNo){
     var s=null; q.surahs.forEach(function(x){ if(x.n===n) s=x; });
     if(!s) return;
-    cur=n; curName=s.name; setSt("najah-qview","read");
     if(audio){ audio.pause(); }
-    var html=buildPlayer(s)+'<div class="tb-qhead"><button type="button" class="tb-qback" id="q-back">→ السور</button><span class="tb-qtitle">سورة '+esc(s.name)+'</span><span class="tb-qnum">'+toAr(s.n)+'</span></div>';
-    s.ayahs.forEach(function(t,i){
-      html+='<div class="tb-ayah" data-a="'+(i+1)+'"><span class="tb-ayah-num">'+toAr(i+1)+'</span><span class="tb-ayah-text">'+esc(t)+'</span></div>';
-    });
-    read.innerHTML=html; read.hidden=false; list.hidden=true;
-    Array.prototype.forEach.call(read.querySelectorAll(".tb-ayah"), function(el, idx){
-      el.addEventListener("click", function(ev){
-        if(ev.target && ev.target.closest && ev.target.closest(".tb-tafsir")) return;
-        if(read.classList.contains("tb-hifz")){ el.classList.toggle("is-revealed"); return; }
-        toggleTafsir(el, n, idx+1);
-      });
-    });
-    document.getElementById("q-back").addEventListener("click", function(){ savePos(); setSt("najah-qview","list"); if(audio) audio.pause(); renderList(); showResume(); });
-    wirePlayer(s);
-    try{ prefetchAyah(n, 1, 2); }catch(e){}   /* تجهيز أول آية قبل ما تدوس تشغيل */
-    posTops=null;
-    window.scrollTo(0,0);
-    if(ayahNo){
-      var t=read.querySelector('[data-a="'+ayahNo+'"]');
-      if(t){ setTimeout(function(){ t.scrollIntoView({block:"start"}); },60); }
-    }
+    if(!PAGES){ loadPages().then(function(){ openSurah(n, ayahNo); }); return; }
+    renderPage(pageOf(gIndexOf(n, ayahNo||1)));
   }
 
   /* فهرس البحث: تنضيف النص مرة واحدة بدل كل ضغطة */
@@ -2123,7 +2259,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function savePos(){
     if(!cur) return;
     var a=visibleAyah();
-    setSt("najah-quran", JSON.stringify({n:cur,a:a,name:curName,y:Math.round(window.scrollY||0),ts:Date.now()}));
+    setSt("najah-quran", JSON.stringify({n:cur,a:a,name:curName,p:curPage,y:Math.round(window.scrollY||0),ts:Date.now()}));
   }
   window.addEventListener("pagehide", savePos);
   document.addEventListener("visibilitychange", function(){ if(document.hidden) savePos(); });
@@ -2134,8 +2270,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var o=JSON.parse(raw);
       if(!o||!o.n){ resume.hidden=true; return; }
       resume.hidden=false;
-      resume.textContent="متابعة: "+o.name+" · آية "+toAr(o.a);
-      resume.onclick=function(){ openSurah(o.n, o.a); };
+      resume.textContent="متابعة: "+o.name+" · صفحة "+toAr(o.p||1);
+      resume.onclick=function(){ if(o.p && PAGES){ renderPage(o.p); } else { openSurah(o.n, o.a); } };
     }catch(e){ resume.hidden=true; }
   }
 
@@ -2188,11 +2324,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var raw=st("najah-quran",""); if(!raw) return false;
     var o=null; try{ o=JSON.parse(raw); }catch(e){ return false; }
     if(!o||!o.n) return false;
+    if(o.p && PAGES){ renderPage(o.p); return true; }
     openSurah(o.n, 0);
-    setTimeout(function(){
-      if(typeof o.y==="number" && o.y>0){ window.scrollTo(0, o.y); }
-      else if(o.a){ var t=read.querySelector('[data-a="'+o.a+'"]'); if(t) t.scrollIntoView({block:"start"}); }
-    }, 220);
+    return true;
     return true;
   }
 
