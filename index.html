@@ -276,7 +276,9 @@ body:not(.is-memorial) .tb-share{display:none}
 .tb-share-sub{margin:5px 0 12px;font-size:11px;color:var(--ink-2)}
 .tb-share-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .tb-share-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:9px 16px;cursor:pointer}
-.tb-share-btn.is-wa{border-color:#25d366;color:#1da851}
+.tb-share-btn.is-visit{border-color:var(--gold);color:var(--gold);font-weight:700;padding:11px 22px}
+.tb-share-btn.is-install{border-color:#25d366;color:#1da851;font-weight:700;padding:11px 22px}
+.tb-share-btns2{margin-top:8px}
 .tb-qr{margin:14px auto 0;width:fit-content;padding:10px;border-radius:14px;background:#fff;line-height:0}
 .tb-qr svg{width:150px;height:150px;display:block}
 .tb-share-note{margin:10px 0 0;font-size:11px;color:var(--ink-2)}
@@ -406,7 +408,7 @@ body:not(.is-memorial) .tb-share{display:none}
 </section>
 <div class="tb-cal" id="cal-box"><p class="tb-cal-title">مواعيد وفضائل</p><p class="tb-cal-line" id="cal-today">…</p><p class="tb-cal-line" id="cal-night">…</p><p class="tb-cal-line" id="cal-next">…</p><p class="tb-cal-line" id="cal-streak">…</p></div>
 <div class="tb-khatma" id="khatma-box"><p class="tb-khatma-title">الختمة</p><p class="tb-khatma-line" id="kh-line">…</p><div class="tb-khatma-bar"><i id="kh-bar"></i></div><div class="tb-khatma-btns"><button type="button" class="tb-share-btn" id="kh-add">+ صفحة قرأتها</button><button type="button" class="tb-share-btn" id="kh-reset">ختمة جديدة</button><select id="kh-perday" class="tb-khatma-sel"><option value="10">١٠ صفحات/يوم</option><option value="20" selected>٢٠ صفحة/يوم</option><option value="40">٤٠ صفحة/يوم</option><option value="60">٦٠ صفحة/يوم</option></select></div></div>
-<div class="tb-share" id="share-box"><p class="tb-share-title">شارك الصفحة — كل دعاء من غيرك صدقة جارية</p><p class="tb-share-sub">ابعت الرابط على واتساب أو خلّي حد يصوّر الكود</p><div class="tb-share-btns"><button type="button" class="tb-share-btn is-wa" id="share-wa">واتساب</button><button type="button" class="tb-share-btn" id="share-more">مشاركة…</button><button type="button" class="tb-share-btn" id="share-copy">نسخ الرابط</button></div><div class="tb-qr" id="qr-box" aria-label="كود QR لرابط التطبيق"></div><p class="tb-share-note" id="share-note" hidden></p></div>
+<div class="tb-share" id="share-box"><p class="tb-share-title">شارك الصفحة — كل دعاء من غيرك صدقة جارية</p><p class="tb-share-sub">ابعت الرابط على واتساب أو خلّي حد يصوّر الكود</p><div class="tb-share-btns"><button type="button" class="tb-share-btn is-visit" id="share-visit">زيارة الموقع</button><button type="button" class="tb-share-btn is-install" id="share-install">تحميل التطبيق</button></div><div class="tb-share-btns tb-share-btns2"><button type="button" class="tb-share-btn" id="share-more">مشاركة…</button><button type="button" class="tb-share-btn" id="share-copy">نسخ الرابط</button></div><div class="tb-qr" id="qr-box" aria-label="كود QR لرابط التطبيق"></div><p class="tb-share-note" id="share-note" hidden></p></div>
 
 <section class="tb-sec" id="sec-quran" role="tabpanel" aria-labelledby="tab-quran">
 <div class="tb-qbar"><input class="tb-name-input" id="q-search" type="search" placeholder="ابحث في القرآن…"><button type="button" class="tb-qresume" id="q-resume" hidden>متابعة القراءة</button></div>
@@ -1024,8 +1026,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var SHARE_MSG="صدقة جارية على روح أحمد إبراهيم عمار وأحمد محمد عثمان — تطبيق أذكار وقرآن يعمل بدون إنترنت. ادعي لهم: ";
   function shareNote(t){ var n=el("share-note"); if(n){ n.textContent=t; n.hidden=false; setTimeout(function(){ n.hidden=true; }, 4000); } }
   (function(){
-    var wa=el("share-wa"), more=el("share-more"), copy=el("share-copy"), box=el("qr-box");
-    if(wa) wa.onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent(SHARE_MSG+SHARE_URL), "_blank"); };
+    var visit=el("share-visit"), install=el("share-install"), more=el("share-more"), copy=el("share-copy"), box=el("qr-box");
+    var INSTALL_MSG="تطبيق «الاستغفار نجاة» — أذكار وقرآن يعمل بدون إنترنت، صدقة جارية على روح أحمد إبراهيم عمار وأحمد محمد عثمان.\nطريقة التثبيت: افتح الرابط في كروم ← قائمة النقاط الثلاثة ← «إضافة إلى الشاشة الرئيسية» ← تثبيت. وبعدها يشتغل من غير نت.\n";
+    if(visit) visit.onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent(SHARE_MSG+SHARE_URL), "_blank"); };
+    if(install) install.onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent(INSTALL_MSG+SHARE_URL), "_blank"); };
     if(more) more.onclick=function(){
       if(navigator.share){ navigator.share({title:"الاستغفار نجاة", text:SHARE_MSG, url:SHARE_URL}).catch(function(){}); }
       else { shareNote("المشاركة مش متاحة على المتصفح ده — استخدم واتساب أو انسخ الرابط"); }
