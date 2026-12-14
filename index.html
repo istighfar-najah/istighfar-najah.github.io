@@ -336,9 +336,19 @@ body:not(.is-memorial) .tb-share{display:none}
 .tb-audiobar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));z-index:59;background:rgba(15,32,24,.94);color:#e8c964;border:1px solid rgba(201,162,39,.45);font-family:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:9px 16px;box-shadow:0 8px 22px rgba(0,0,0,.35);max-width:88vw;text-align:center}
 .tb-hifz .tb-ayah-text{filter:blur(6px);transition:filter 160ms ease}
 .tb-hifz .tb-ayah.is-revealed .tb-ayah-text{filter:none}
-.tb-tafsir{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(201,162,39,.10);border:1px solid rgba(201,162,39,.35);font-family:"Amiri",Georgia,serif;font-size:15px;line-height:1.9;color:#3a3327}
-[data-theme="dark"] .tb-tafsir{color:#efe7d2}
-.tb-ayah.is-playing{background:rgba(201,162,39,.16);box-shadow:inset 0 0 0 1px rgba(201,162,39,.55),0 6px 18px rgba(201,162,39,.18);border-radius:12px;transition:background 200ms ease,box-shadow 200ms ease}
+.tb-tafsir{margin:12px 0 0;padding:14px 16px 12px;border-radius:14px;background:#fffdf5;border:1px solid rgba(43,42,31,.14);border-inline-start:3px solid var(--gold);
+  font-family:"Amiri",Georgia,serif;font-size:15.5px;line-height:2.05;color:#23231b;box-shadow:0 6px 18px -14px rgba(0,0,0,.35)}
+.tb-tafsir::before{content:"التفسير — الميسر";display:block;margin-bottom:6px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.06em;color:#8a6a2a}
+[data-theme="dark"] .tb-tafsir{background:#16231e;border-color:rgba(201,162,39,.35);border-inline-start-color:var(--gold);color:#f0ead9}
+[data-theme="dark"] .tb-tafsir::before{color:#e8c964}
+.tb-ayah{transition:background 220ms cubic-bezier(.2,.7,.3,1),box-shadow 220ms cubic-bezier(.2,.7,.3,1),transform 220ms cubic-bezier(.2,.7,.3,1)}
+.tb-ayah.is-playing{
+  background:linear-gradient(180deg,rgba(201,162,39,.20),rgba(201,162,39,.10));
+  box-shadow:0 0 0 1px rgba(201,162,39,.38),0 10px 28px -12px rgba(169,128,60,.55),inset 0 0 22px rgba(201,162,39,.10);
+  border-radius:14px}
+.tb-ayah.is-playing .tb-ayah-num{background:var(--gold);color:#fff;box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+.tb-ayah-num{transition:background 200ms ease,color 200ms ease,box-shadow 200ms ease}
+[data-theme="dark"] .tb-ayah.is-playing{background:linear-gradient(180deg,rgba(201,162,39,.26),rgba(201,162,39,.14));box-shadow:0 0 0 1px rgba(201,162,39,.55),0 12px 30px -14px rgba(201,162,39,.5),inset 0 0 26px rgba(201,162,39,.12)}
 .tb-pbtn.is-on{border-color:#c9a227;color:#8a6a2a;background:rgba(201,162,39,.12)}
 .tb-ayah{display:block;width:100%;padding:8px 12px;margin:4px 0 0;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--zk-ink);font-family:inherit;text-align:start;cursor:pointer}
 .tb-ayah.is-mark{border-color:var(--gold);background:var(--zk-bg)}
