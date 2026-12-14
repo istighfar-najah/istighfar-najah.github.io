@@ -219,7 +219,17 @@ body.is-quran .tb-top-actions .tb-icon-btn{border-color:rgba(169,128,60,.35)}
 .tb-datecard .tb-hijri-g{margin-top:4px;font-size:11.5px}
 .tb-prayer{margin:0 0 14px;padding:14px 14px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
 .tb-pr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.tb-pr-city{font-size:11.5px;font-weight:600;color:var(--gold);letter-spacing:.04em}
+.tb-pr-citywrap{display:flex;align-items:center;gap:8px;min-width:0}
+.tb-pr-city{font-size:11.5px;font-weight:600;color:var(--gold);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw}
+.tb-pr-loc{border:1px solid var(--line);background:transparent;color:var(--ink-2);font-family:inherit;font-size:10.5px;font-weight:600;border-radius:999px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.tb-pr-loc:active{background:var(--panel)}
+.tb-pr-note{margin:8px 0 0;text-align:center;font-size:10.5px;line-height:1.6;color:var(--ink-2)}
+.tb-pr-note[hidden]{display:none}
+.tb-loc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tb-loc-btn{border:1px solid var(--gold);background:transparent;color:var(--gold);font-family:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:8px 14px;cursor:pointer}
+.tb-loc-state{font-size:11px;color:var(--ink-2)}
+.tb-city-select{width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-size:13px}
+.tb-sheet-note2{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:var(--ink-2)}
 .tb-pr-next{font-size:11px;color:var(--ink-2)}
 .tb-pr-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .tb-pr-row{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:12px;border:1px solid transparent;background:var(--panel)}
@@ -298,7 +308,6 @@ body.is-quran .tb-top-actions .tb-icon-btn{border-color:rgba(169,128,60,.35)}
 <div class="tb-col">
 <div class="tb-top"><span class="tb-brand">الاستغفار نجاة</span><span class="tb-top-actions"><button type="button" class="tb-icon-btn" id="theme-btn" aria-label="تبديل المظهر">◐</button><button type="button" class="tb-icon-btn" id="settings-btn" aria-label="الإعدادات">⚙</button></span></div>
 <div class="tb-install" id="install" hidden><p class="tb-install-text" id="install-text">جاري تحضير التطبيق للعمل بدون إنترنت…</p><div class="tb-install-bar"><i id="install-bar"></i></div></div>
-<div class="tb-badge" aria-label="إجمالي الذكر للجميع"><span>إجمالي الجميع</span><span class="tb-badge-num" id="badge-num">…</span></div>
 <div class="tb-subs" id="adhkar-subs" hidden>
 <button type="button" class="tb-sub" data-sec="sabah">الصباح</button>
 <button type="button" class="tb-sub" data-sec="masa">المساء</button>
@@ -315,9 +324,8 @@ body.is-quran .tb-top-actions .tb-icon-btn{border-color:rgba(169,128,60,.35)}
 <button type="button" class="tb-navbtn" data-nav="quran"><span class="tb-navic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10 4.9 7.6 4.3 4.4 4.6v13c3.2-.3 5.6.3 7.6 2 2-1.7 4.4-2.3 7.6-2v-13C16.4 4.3 14 4.9 12 6.6z"/><path d="M12 6.6v13"/></svg></span><span>القرآن</span></button>
 <button type="button" class="tb-navbtn" data-nav="memorial"><span class="tb-navic"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span><span>المزيد</span></button>
 </nav>
-<div class="tb-name-row"><input class="tb-name-input" id="visitor-name" type="text" maxlength="60" autocomplete="name" placeholder="اسمك (اختياري) — يظهر في السجل"></div>
 <section class="tb-sec is-active" id="sec-home" role="tabpanel" aria-labelledby="tab-home">
-<div class="tb-home"><div class="tb-datecard"><p class="tb-hijri"><span class="tb-hijri-h" id="hijri-h">…</span><span class="tb-hijri-g" id="hijri-g"></span></p></div><div class="tb-prayer" id="prayer-card"><div class="tb-pr-head"><span class="tb-pr-city" id="pr-city">سمالوط</span><span class="tb-pr-next" id="pr-next">…</span></div><div class="tb-pr-list" id="pr-list"></div><p class="tb-pr-cd">باقي على <b id="pr-next-name">…</b> <span id="pr-cd">…</span></p></div><button type="button" class="tb-salah-btn" id="salah-btn"><span class="tb-salah-t">صلّ على النبي</span><span class="tb-salah-n" id="salah-count">٠</span><span class="tb-salah-s">دوسة واحدة = مرة</span></button><div class="tb-resume" id="resume-card" hidden><div><p class="tb-resume-label">كمّل قراءة</p><p class="tb-resume-value" id="resume-value">…</p></div><button type="button" class="tb-resume-go" id="resume-go">افتح</button></div><div class="tb-wird"><p class="tb-wird-label">ورد اليوم</p><p class="tb-wird-value"><span id="wird-n">٠</span><span class="tb-wird-goal">/ <span id="wird-goal">١٠٠</span></span></p><div class="tb-wird-bar"><i id="wird-bar"></i></div><p class="tb-wird-note" id="wird-note">هدفك اليومي ١٠٠ ذكر — تقدر تغيّره من الإعدادات</p></div></div>
+<div class="tb-home"><div class="tb-datecard"><p class="tb-hijri"><span class="tb-hijri-h" id="hijri-h">…</span><span class="tb-hijri-g" id="hijri-g"></span></p></div><div class="tb-prayer" id="prayer-card"><div class="tb-pr-head"><span class="tb-pr-citywrap"><span class="tb-pr-city" id="pr-city">سمالوط</span><button type="button" class="tb-pr-loc" id="pr-loc">استخدم موقعي</button></span><span class="tb-pr-next" id="pr-next">…</span></div><div class="tb-pr-list" id="pr-list"></div><p class="tb-pr-cd">باقي على <b id="pr-next-name">…</b> <span id="pr-cd">…</span></p><p class="tb-pr-note" id="pr-loc-note" hidden></p></div><button type="button" class="tb-salah-btn" id="salah-btn"><span class="tb-salah-t">صلّ على النبي</span><span class="tb-salah-n" id="salah-count">٠</span><span class="tb-salah-s">دوسة واحدة = مرة</span></button><div class="tb-resume" id="resume-card" hidden><div><p class="tb-resume-label">كمّل قراءة</p><p class="tb-resume-value" id="resume-value">…</p></div><button type="button" class="tb-resume-go" id="resume-go">افتح</button></div><div class="tb-wird"><p class="tb-wird-label">ورد اليوم</p><p class="tb-wird-value"><span id="wird-n">٠</span><span class="tb-wird-goal">/ <span id="wird-goal">١٠٠</span></span></p><div class="tb-wird-bar"><i id="wird-bar"></i></div><p class="tb-wird-note" id="wird-note">هدفك اليومي ١٠٠ ذكر — تقدر تغيّره من الإعدادات</p></div></div>
 </section>
 <section class="tb-sec" id="sec-tasbih" role="tabpanel" aria-labelledby="tab-tasbih">
 <div class="tb-panel"><div class="tb-squares" role="group" aria-label="اختر الذكر">
@@ -359,12 +367,6 @@ body.is-quran .tb-top-actions .tb-icon-btn{border-color:rgba(169,128,60,.35)}
 <p class="tb-sec-intro">أدعية من «حصن المسلم».</p>
 <div class="tb-zk-list" data-sec="dua"></div>
 </section>
-<div class="tb-shared">
-<p class="tb-shared-label">إجمالي الذكر للجميع</p>
-<p class="tb-shared-value" id="shared-total">…</p>
-<p class="tb-shared-break" id="shared-break">بيتجمع من كل اللي بيفتحوا الصفحة</p>
-<p class="tb-shared-break" id="shared-break-2" hidden></p>
-</div>
 
 <section class="tb-sec" id="sec-quran" role="tabpanel" aria-labelledby="tab-quran">
 <div class="tb-qbar"><input class="tb-name-input" id="q-search" type="search" placeholder="ابحث في القرآن…"><button type="button" class="tb-qresume" id="q-resume" hidden>متابعة القراءة</button></div>
@@ -412,6 +414,13 @@ body.is-quran .tb-top-actions .tb-icon-btn{border-color:rgba(169,128,60,.35)}
 <button type="button" class="tb-swatch" data-val="sage" style="--sw:#e3ebe1" aria-label="أخضر باهت"></button>
 <button type="button" class="tb-swatch" data-val="charcoal" style="--sw:#1b1f1d" aria-label="فحمي ليلي"></button>
 </div>
+<p class="tb-sheet-label">الموقع ومواقيت الصلاة</p>
+<div class="tb-loc-row">
+<button type="button" class="tb-loc-btn" id="loc-btn2">استخدم موقعي</button>
+<span class="tb-loc-state" id="loc-state">…</span>
+</div>
+<select class="tb-city-select" id="city-select" aria-label="اختار المدينة"></select>
+<p class="tb-sheet-note2">المواقيت بتتحسب على الجهاز بطريقة المساحة المصرية، فبتشتغل بدون إنترنت. لو الإذن مرفوض، اختار مدينتك من القائمة.</p>
 <p class="tb-sheet-label">هدف الورد اليومي</p>
 <div class="tb-seg" data-group="goal">
 <button type="button" data-val="33">٣٣</button>
@@ -613,7 +622,7 @@ body.is-quran .tb-top-actions .tb-icon-btn{border-color:rgba(169,128,60,.35)}
     var e2=el("wird-goal"); if(e2) e2.textContent=num(goal);
     var bar=el("wird-bar"); if(bar) bar.style.width=Math.min(100,Math.round(n*100/goal))+"%";
   }
-  function renderPrayerInit(){ renderPrayer(); renderSalah(); renderResume(); }
+  function renderPrayerInit(){ renderPrayer(); renderSalah(); renderResume(); if(typeof refreshLocUi==="function") refreshLocUi(); }
   function renderHijri(){
     var eh=el("hijri-h"), eg=el("hijri-g"); if(!eh) return;
     try{
@@ -628,6 +637,7 @@ body.is-quran .tb-top-actions .tb-icon-btn{border-color:rgba(169,128,60,.35)}
     el("total").textContent = num(n);
   }
   function renderShared(d){
+    if(!el("shared-total")) return;
     if(!d || typeof d.total==="undefined") return;
     el("badge-num").textContent = num(d.total);
     el("shared-total").textContent = num(d.total);
@@ -703,7 +713,59 @@ body.is-quran .tb-top-actions .tb-icon-btn{border-color:rgba(169,128,60,.35)}
     t.asr=at(noon+asr); t.maghrib=at(noon+rise); t.isha=at(noon+isha);
     return t;
   }
-  function cityNow(){ var n=getSt("najah-city","سمالوط"); for(var i=0;i<CITIES.length;i++){ if(CITIES[i][0]===n) return CITIES[i]; } return CITIES[0]; }
+  var LOC_KEY="najah-loc";
+  function locGet(){ try{ var o=JSON.parse(getSt(LOC_KEY,"")); if(o && typeof o.lat==="number" && typeof o.lon==="number") return o; }catch(e){} return null; }
+  function locSet(o){ setSt(LOC_KEY, JSON.stringify(o)); }
+  function cityNow(){
+    var l=locGet();
+    if(l) return [l.name||"موقعي", l.lat, l.lon];
+    var n=getSt("najah-city","سمالوط");
+    for(var i=0;i<CITIES.length;i++){ if(CITIES[i][0]===n) return CITIES[i]; }
+    return CITIES[0];
+  }
+  function locState(msg){ var a=el("loc-state"); if(a) a.textContent=msg; var b=el("pr-loc-note"); if(b){ if(msg){ b.textContent=msg; b.hidden=false; } else { b.hidden=true; } } }
+  function refreshLocUi(){
+    var l=locGet();
+    var t = l ? (l.name||"موقعي") : ("المدينة: "+getSt("najah-city","سمالوط"));
+    locState(t);
+    var sel=el("city-select"); if(sel && !sel.options.length){ sel.innerHTML = CITIES.map(function(c){ return '<option value="'+c[0]+'">'+c[0]+'</option>'; }).join(""); }
+    if(sel){ sel.value = getSt("najah-city","سمالوط"); }
+  }
+  function reverseGeocode(lat,lon){
+    var url="https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+lat+"&longitude="+lon+"&localityLanguage=ar";
+    try{
+      fetch(url).then(function(r){ return r.json(); }).then(function(j){
+        var name=j.city||j.locality||j.principalSubdivision||"موقعي";
+        var cur=locGet()||{}; if(Math.abs((cur.lat||0)-lat)>0.5) return;
+        locSet({lat:lat, lon:lon, name:name, src:"geo"});
+        refreshLocUi(); renderPrayer();
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function askLocation(){
+    if(!navigator.geolocation){ locState("المتصفح مش بيدعم تحديد الموقع — اختار مدينتك من القائمة"); return; }
+    locState("بنجيب موقعك…");
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat=pos.coords.latitude, lon=pos.coords.longitude;
+      locSet({lat:lat, lon:lon, name:"موقعي", src:"geo"});
+      refreshLocUi(); renderPrayer();
+      reverseGeocode(lat,lon);
+      setTimeout(function(){ var l=locGet(); if(l && l.name==="موقعي") locState("موقعك محفوظ ("+lat.toFixed(2)+"، "+lon.toFixed(2)+") — المواقيت محسوبة عليه"); }, 6000);
+    }, function(err){
+      var m = (err && err.code===1) ? "الإذن مرفوض — بنستخدم مدينتك من القائمة" : "مش قادرين نجيب موقعك دلوقتي — بنستخدم مدينتك من القائمة";
+      locState(m);
+    }, {enableHighAccuracy:false, timeout:12000, maximumAge:600000});
+  }
+  (function(){
+    var a=el("pr-loc"), b=el("loc-btn2");
+    if(a) a.addEventListener("click", askLocation);
+    if(b) b.addEventListener("click", askLocation);
+    var sel=el("city-select");
+    if(sel) sel.addEventListener("change", function(){
+      var n=sel.value; setSt("najah-city", n); setSt(LOC_KEY, ""); refreshLocUi(); renderPrayer();
+    });
+    refreshLocUi();
+  })();
   function fmtClock(d){ if(!d) return "—"; var h=d.getHours(), m=d.getMinutes(), ap=h<12?"ص":"م", hh=h%12; if(hh===0)hh=12;
     return toAr(hh)+":"+toAr(("0"+m).slice(-2))+" "+ap; }
   function renderPrayer(){
