@@ -1275,6 +1275,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   })();
   function fmtClock(d){ if(!d) return "—"; var h=d.getHours(), m=d.getMinutes(), ap=h<12?"ص":"م", hh=h%12; if(hh===0)hh=12;
     return toAr(hh)+":"+toAr(("0"+m).slice(-2))+" "+ap; }
+  /* بنبعت المواقيت والوضع للتطبيق الأندرويد الأصلي لو شغالين جواه */
+  function pushNativeSchedule(){
+    try{
+      if(!window.NajahAndroid || typeof window.NajahAndroid.setSchedule!=="function") return;
+      var c=cityNow(), now=new Date();
+      var t=prayerTimes(c[1],c[2],now), tm=prayerTimes(c[1],c[2],new Date(now.getTime()+86400000));
+      var labels={fajr:"الفجر",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
+      var arr=[];
+      ["fajr","dhuhr","asr","maghrib","isha"].forEach(function(k){
+        if(t[k]) arr.push({key:k,label:labels[k],at:t[k].getTime()});
+        if(tm[k]) arr.push({key:k,label:labels[k],at:tm[k].getTime()});
+      });
+      window.NajahAndroid.setSchedule(JSON.stringify({prayers:arr, mode:adhMode(), reciter:adhRec(), day:(typeof cairoDay==="function")?cairoDay():""}));
+    }catch(e){}
+  }
   function renderPrayer(){
     var list=el("pr-list"); if(!list) return;
     var c=cityNow(), now=new Date();
@@ -1294,6 +1309,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     list.innerHTML=html;
     el("pr-city").textContent=c[0];
+    pushNativeSchedule();
     var nn=""; PR_NAMES.forEach(function(p){ if(p[0]===nextKey) nn=p[1]; });
     el("pr-next-name").textContent=nn;
     el("pr-next").textContent="الصلاة الجاية: "+nn;
@@ -1771,10 +1787,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (m==="short" ? "هيشتغل «حي على الصلاة، حي على الفلاح» بس، "+rc.name+" ("+rc.cred+")." : "هيشتغل الأذان كامل، "+rc.name+" ("+rc.cred+").");
     }
     if(seg) Array.prototype.forEach.call(seg.children,function(b){
-      b.addEventListener("click", function(){ setSt(ADH_KEY, b.getAttribute("data-val")); adhPaint(); });
+      b.addEventListener("click", function(){ setSt(ADH_KEY, b.getAttribute("data-val")); adhPaint(); pushNativeSchedule(); });
     });
     if(segR) Array.prototype.forEach.call(segR.children,function(b){
-      b.addEventListener("click", function(){ setSt(ADH_REC_KEY, b.getAttribute("data-val")); adhPaint(); });
+      b.addEventListener("click", function(){ setSt(ADH_REC_KEY, b.getAttribute("data-val")); adhPaint(); pushNativeSchedule(); });
     });
     if(test) test.addEventListener("click", function(){ adhPlay(null, true); });
     adhPaint();
