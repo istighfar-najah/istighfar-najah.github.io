@@ -1,5 +1,5 @@
 /* خدمة العمل بدون إنترنت — نسخة التطبيق تتغير مع كل نشر */
-const VERSION = "v43";
+const VERSION = "v44";
 const APP_CACHE = "najah-app-" + VERSION;
 const DATA_CACHE = "najah-data";     /* quran.json — ما يتنزّلش تاني مع كل تحديث */
 const AUDIO_CACHE = "najah-audio";   /* صوت السور اللي المستخدم نزّله — ما يتمسحش أبدًا */
@@ -18,8 +18,10 @@ const SHELL = [
   "./plex-ar-400.woff2",
   "./plex-ar-600.woff2",
   "./audio/istiaadha-minshawi.mp3",
-  "./audio/adhan-full.mp3",
-  "./audio/adhan-short.mp3",
+  "./audio/adhan-1-full.mp3",
+  "./audio/adhan-1-short.mp3",
+  "./audio/adhan-2-full.mp3",
+  "./audio/adhan-2-short.mp3",
   "./og-1200x630.png"
 ];
 const DATA = [
