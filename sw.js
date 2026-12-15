@@ -1,5 +1,5 @@
 /* خدمة العمل بدون إنترنت — نسخة التطبيق تتغير مع كل نشر */
-const VERSION = "v64";
+const VERSION = "v66";
 const APP_CACHE = "najah-app-" + VERSION;
 const DATA_CACHE = "najah-data";     /* quran.json — ما يتنزّلش تاني مع كل تحديث */
 const AUDIO_CACHE = "najah-audio";   /* صوت السور اللي المستخدم نزّله — ما يتمسحش أبدًا */
@@ -27,7 +27,8 @@ const SHELL = [
 const DATA = [
   "./qpages.json",
   "./quran.json",
-  "./tafsir.json"
+  "./tafsir.json",
+  "./tajweed.json"
 ];
 
 function postAll(msg){
