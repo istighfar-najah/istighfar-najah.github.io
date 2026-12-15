@@ -40,9 +40,17 @@ public class MainActivity extends AppCompatActivity {
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
+        s.setAppCacheEnabled(true);
 
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient(){
+            @Override
+            public void onReceivedError(WebView view, android.webkit.WebResourceRequest req, android.webkit.WebResourceError err) {
+                if (req != null && req.isForMainFrame()) {
+                    view.loadUrl("file:///android_asset/offline.html");
+                }
+            }
+        });
         web.setWebChromeClient(new WebChromeClient());
         web.addJavascriptInterface(new Bridge(), "NajahAndroid");
         web.loadUrl(START_URL);
@@ -113,5 +121,18 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public boolean isNative() { return true; }
+
+        @JavascriptInterface
+        public void testAdhan() {
+            Intent svc = new Intent(MainActivity.this, AdhanService.class);
+            svc.putExtra("label", "تجربة");
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(svc);
+            else startService(svc);
+        }
+
+        @JavascriptInterface
+        public String nextAlarm() {
+            return Scheduler.nextAlarmJson(MainActivity.this);
+        }
     }
 }

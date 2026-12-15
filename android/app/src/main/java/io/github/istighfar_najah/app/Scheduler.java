@@ -53,6 +53,19 @@ public class Scheduler {
         }
     }
 
+    /** أقرب أذان جاي، بصيغة JSON للصفحة */
+    public static String nextAlarmJson(Context ctx) {
+        try {
+            long now = System.currentTimeMillis();
+            Schedule.Item best = null;
+            for (Schedule.Item it : Schedule.items(ctx)) {
+                if (it.at > now && (best == null || it.at < best.at)) best = it;
+            }
+            if (best == null) return "{}";
+            return "{\"label\":\"" + best.label + "\",\"at\":" + best.at + ",\"exact\":" + canExact(ctx) + "}";
+        } catch (Exception e) { return "{}"; }
+    }
+
     public static void cancelAll(Context ctx) {
         AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;

@@ -706,6 +706,11 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <p class="tb-sheet-note2" id="adhan-state">…</p>
 <p class="tb-sheet-note2">أذان المنشاوي من أرشيف الإنترنت (archive.org/details/20230209_20230209_1744)، وأذان طوبار من تسجيل متداول. الاتنين محفوظين على جهازك فبيشتغلوا بدون إنترنت.</p>
 <p class="tb-sheet-note2">الأذان بيشتغل والتطبيق مفتوح أو شغّال في الخلفية؛ لو قفلت التطبيق من قائمة التطبيقات أو الموبايل مقفول تمامًا، المتصفح مش هيسمح بالصوت.</p>
+<div id="native-box" hidden>
+<p class="tb-sheet-label">التطبيق الأندرويد</p>
+<p class="tb-sheet-note2" id="native-state">…</p>
+<button type="button" class="tb-loc-btn" id="native-test">تجربة الأذان</button>
+</div>
 <p class="tb-sheet-label">الموقع ومواقيت الصلاة</p>
 <div class="tb-loc-row">
 <button type="button" class="tb-loc-btn" id="loc-btn2">استخدم موقعي</button>
@@ -1018,6 +1023,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }catch(e){}
   }
   function renderWird(){ chRender(); }
+  (function(){
+    var box=el("native-box"), st=el("native-state"), tb=el("native-test");
+    if(!box) return;
+    var nat=window.NajahAndroid;
+    if(!nat || typeof nat.nextAlarm!=="function"){ box.hidden=true; return; }
+    box.hidden=false;
+    function paint(){
+      try{
+        var o=JSON.parse(nat.nextAlarm()||"{}");
+        if(!o.at){ st.textContent="مفيش أذان متظبط دلوقتي."; return; }
+        var d=new Date(o.at);
+        var hh=d.getHours(), mm=("0"+d.getMinutes()).slice(-2), ap=hh<12?"ص":"م", h12=hh%12||12;
+        st.textContent="المنبّه متظبط لأذان "+o.label+" "+toAr(h12)+":"+toAr(mm)+" "+ap+(o.exact?" · منبّه دقيق ✓":" · المنبّه الدقيق مش مسموح");
+      }catch(e){ st.textContent="مش قادرين نقرا حالة المنبّه."; }
+    }
+    if(tb) tb.addEventListener("click", function(){ try{ nat.testAdhan(); }catch(e){} });
+    paint();
+    setInterval(paint, 30000);
+  })();
   function renderPrayerInit(){ renderPrayer(); renderSalah(); renderResume(); if(typeof refreshLocUi==="function") refreshLocUi(); }
   function renderHijri(){
     var eh=el("hijri-h"), eg=el("hijri-g"); if(!eh) return;

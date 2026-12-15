@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Istighfar" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:statusBarColor">#0f2018</item>
+        <item name="android:navigationBarColor">#0f2018</item>
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:windowSplashScreenBackground">#0f2018</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable-nodpi/splash_logo</item>
+    </style>
+</resources>

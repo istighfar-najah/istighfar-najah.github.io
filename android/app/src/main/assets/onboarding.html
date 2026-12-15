@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الاستغفار نجاة</title>
+<style>
+:root{--bg:#0f2018;--bg2:#16291f;--gold:#c9a227;--ink:#f1ecdc;--ink2:#a7b4aa;--line:rgba(201,162,39,.28);--ok:#3d6b4f}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;display:flex;flex-direction:column;padding:28px 22px 26px}
+.logo{width:96px;height:96px;border-radius:24px;margin:18px auto 10px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:24px;margin:6px 0 4px;text-align:center;font-weight:700}
+.sub{color:var(--ink2);font-size:13px;text-align:center;margin:0 0 18px;line-height:1.7}
+.step{border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;background:rgba(255,255,255,.03)}
+.step h2{margin:0 0 6px;font-size:16px}
+.step p{margin:0 0 12px;color:var(--ink2);font-size:12.5px;line-height:1.7}
+button{font-family:inherit;font-size:16px;font-weight:700;border:0;border-radius:16px;padding:16px;width:100%;background:var(--gold);color:#12200f;cursor:pointer}
+button.done{background:transparent;border:1px solid var(--ok);color:#8fce9f}
+.spacer{flex:1}
+.finish{margin-top:8px}
+small{display:block;text-align:center;color:var(--ink2);font-size:11px;margin-top:14px;line-height:1.7}
+</style></head>
+<body>
+<img class="logo" src="file:///android_asset/icon.png" alt="">
+<h1>الاستغفار نجاة</h1>
+<p class="sub">ثلاث خطوات صغيرة، وبعدها الأذان هيشتغل معاك حتى والتطبيق مقفول.</p>
+
+<div class="step" id="s1">
+  <h2>١. الإشعارات</h2>
+  <p>عشان يوصلك الأذان وتذكير الورد في معادهم.</p>
+  <button id="b1" onclick="ask('notifications')">اسمح بالإشعارات</button>
+</div>
+
+<div class="step" id="s2">
+  <h2>٢. المنبّه الدقيق</h2>
+  <p>أندرويد بيحتاج إذن خاص عشان الأذان يضرب في معاده بالثانية، مش يتأخر.</p>
+  <button id="b2" onclick="ask('alarm')">اسمح بالمنبّه الدقيق</button>
+</div>
+
+<div class="step" id="s3">
+  <h2>٣. البطارية</h2>
+  <p>من غير كده الموبايل ممكن يقفل التطبيق في الخلفية ويضيّع الأذان.</p>
+  <button id="b3" onclick="ask('battery')">اسمح بالعمل في الخلفية</button>
+</div>
+
+<div class="spacer"></div>
+<button class="finish" id="go" onclick="finish()">يلا نبدأ</button>
+<small>تقدر تغيّر أي إذن من إعدادات الموبايل في أي وقت.</small>
+
+<script>
+function native(){ return window.NajahOnboarding || null; }
+function paint(){
+  var n = native(); if(!n) return;
+  [["notifications","b1"],["alarm","b2"],["battery","b3"]].forEach(function(p){
+    var ok = n.isGranted(p[0]);
+    var b = document.getElementById(p[1]);
+    if(ok){ b.textContent = "تم ✓"; b.classList.add("done"); b.onclick = null; }
+  });
+}
+function ask(kind){
+  var n = native(); if(!n) return;
+  n.request(kind);
+  setTimeout(paint, 1200);
+}
+function finish(){ var n = native(); if(n) n.done(); }
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) paint(); });
+paint();
+</script>
+</body></html>
