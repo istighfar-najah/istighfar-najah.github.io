@@ -43,6 +43,9 @@ public class MainActivity extends AppCompatActivity {
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
+        /* عشان window.open و target=_blank يوصلوا لـ onCreateWindow بدل ما يتجاهلهم الويب فيو */
+        s.setSupportMultipleWindows(true);
+        s.setJavaScriptCanOpenWindowsAutomatically(true);
         s.setUserAgentString(s.getUserAgentString() + " IstighfarNajah/" + UpdateChecker.currentName(this));
 
         web.setDownloadListener((url, ua, cd, mime, len) -> openExternally(url));
@@ -78,7 +81,37 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient(){
+            /** window.open / target=_blank: بنفتح اللينك بره الويب فيو بدل ما يضيع */
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, android.os.Message resultMsg) {
+                final WebView tmp = new WebView(MainActivity.this);
+                tmp.setWebViewClient(new WebViewClient(){
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView v, android.webkit.WebResourceRequest req) {
+                        Uri u = req == null ? null : req.getUrl();
+                        if (u != null) {
+                            String sch = u.getScheme() == null ? "" : u.getScheme().toLowerCase();
+                            if (!("http".equals(sch) || "https".equals(sch)) || openExternally(u.toString())) {
+                                /* اتفتح بره، أو scheme مش مدعوم: بنجرّب البديل */
+                            } else {
+                                Toast.makeText(MainActivity.this, "مفيش تطبيق يفتح الرابط ده", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                        try { v.destroy(); } catch (Exception ignored) {}
+                        return true;
+                    }
+                });
+                try {
+                    ((WebView.WebViewTransport) resultMsg.obj).setWebView(tmp);
+                    resultMsg.sendToTarget();
+                } catch (Exception e) {
+                    try { tmp.destroy(); } catch (Exception ignored) {}
+                    return false;
+                }
+                return true;
+            }
+        });
         web.addJavascriptInterface(new Bridge(), "NajahAndroid");
         web.loadUrl(START_URL);
 
@@ -211,6 +244,25 @@ public class MainActivity extends AppCompatActivity {
             Intent chooser = Intent.createChooser(i, "مشاركة");
             chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             try { startActivity(chooser); } catch (Exception ignored) {}
+        }
+
+        @JavascriptInterface
+        public void copy(String text) {
+            if (text == null) return;
+            runOnUiThread(() -> {
+                try {
+                    android.content.ClipboardManager cm =
+                            (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm != null) {
+                        cm.setPrimaryClip(android.content.ClipData.newPlainText("الاستغفار نجاة", text));
+                        Toast.makeText(MainActivity.this, "الرابط اتنسخ ✓", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(MainActivity.this, text, Toast.LENGTH_LONG).show();
+                    }
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, text, Toast.LENGTH_LONG).show();
+                }
+            });
         }
 
         @JavascriptInterface
