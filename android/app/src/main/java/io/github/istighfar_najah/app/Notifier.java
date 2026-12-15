@@ -1,0 +1,59 @@
+package io.github.istighfar_najah.app;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import org.json.JSONObject;
+
+/** إشعار دائم (اختياري) بالصلاة الجاية والوقت الفاضل */
+public class Notifier {
+
+    private static final String CHANNEL = "next_prayer";
+    private static final int ID = 41;
+
+    public static void updateNextPrayer(Context ctx) {
+        NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+        if (!Schedule.nextNotification(ctx)) { nm.cancel(ID); return; }
+        String json = Scheduler.nextAlarmJson(ctx);
+        String title = "الصلاة الجاية";
+        String body = "مفيش أذان متظبط";
+        try {
+            JSONObject o = new JSONObject(json);
+            if (o.has("at")) {
+                long at = o.getLong("at");
+                long mins = Math.max(0, (at - System.currentTimeMillis()) / 60000L);
+                java.util.Calendar c = java.util.Calendar.getInstance();
+                c.setTimeInMillis(at);
+                int h = c.get(java.util.Calendar.HOUR_OF_DAY), m = c.get(java.util.Calendar.MINUTE);
+                int h12 = h % 12; if (h12 == 0) h12 = 12;
+                String ap = h < 12 ? "ص" : "م";
+                body = o.optString("label", "") + " " + h12 + ":" + (m < 10 ? "0" + m : m) + " " + ap
+                        + " · فاضل " + (mins / 60 > 0 ? (mins / 60) + " س " : "") + (mins % 60) + " د";
+            }
+        } catch (Exception ignored) {}
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm.getNotificationChannel(CHANNEL) == null) {
+            NotificationChannel ch = new NotificationChannel(CHANNEL, "الصلاة الجاية", NotificationManager.IMPORTANCE_LOW);
+            ch.setShowBadge(false);
+            nm.createNotificationChannel(ch);
+        }
+        Intent open = new Intent(ctx, MainActivity.class);
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |= PendingIntent.FLAG_IMMUTABLE;
+        PendingIntent pi = PendingIntent.getActivity(ctx, 3, open, flags);
+
+        Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? new Notification.Builder(ctx, CHANNEL) : new Notification.Builder(ctx);
+        b.setContentTitle(title).setContentText(body)
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setContentIntent(pi)
+                .setOngoing(true)
+                .setOnlyAlertOnce(true);
+        nm.notify(ID, b.build());
+    }
+}

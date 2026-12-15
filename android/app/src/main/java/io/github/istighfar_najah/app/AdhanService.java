@@ -6,7 +6,9 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Intent;
+import android.app.NotificationManager;
 import android.media.AudioAttributes;
+import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.os.Build;
 import android.os.IBinder;
@@ -25,6 +27,11 @@ public class AdhanService extends Service {
         createChannel();
         startForeground(42, buildNotification(label));
 
+        if (shouldStaySilent()) {
+            postSilentNotice(label);
+            stopSelf();
+            return START_NOT_STICKY;
+        }
         int res = pickRaw();
         if (res == 0) { stopSelf(); return START_NOT_STICKY; }
         try {
@@ -35,6 +42,8 @@ public class AdhanService extends Service {
                         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                         .build());
                 player.setOnCompletionListener(mp -> stopSelf());
+                float vol = Schedule.volume(this);
+                player.setVolume(vol, vol);
                 player.start();
             } else {
                 stopSelf();
@@ -43,6 +52,34 @@ public class AdhanService extends Service {
             stopSelf();
         }
         return START_NOT_STICKY;
+    }
+
+    /** لو الموبايل صامت أو في وضع عدم الإزعاج، والاختيار إننا نحترم ده، يبقى إشعار بس */
+    private boolean shouldStaySilent() {
+        try {
+            if (Schedule.playOnSilent(this)) return false;
+            AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+            boolean ringerSilent = am != null && am.getRingerMode() != AudioManager.RINGER_MODE_NORMAL;
+            boolean dnd = false;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+                dnd = nm != null && nm.getCurrentInterruptionFilter() != NotificationManager.INTERRUPTION_FILTER_ALL;
+            }
+            return ringerSilent || dnd;
+        } catch (Exception e) { return false; }
+    }
+
+    private void postSilentNotice(String label) {
+        try {
+            NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                    ? new Notification.Builder(this, CHANNEL) : new Notification.Builder(this);
+            b.setContentTitle("حان وقت صلاة " + label)
+                    .setContentText("الموبايل صامت، والأذان مش هيشتغل حسب اختيارك.")
+                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setAutoCancel(true);
+            if (nm != null) nm.notify(43, b.build());
+        } catch (Exception ignored) {}
     }
 
     private int pickRaw() {

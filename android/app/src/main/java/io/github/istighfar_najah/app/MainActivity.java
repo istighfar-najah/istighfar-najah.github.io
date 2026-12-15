@@ -59,6 +59,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        Notifier.updateNextPrayer(this);
+    }
+
+    @Override
     public void onBackPressed() {
         if (web != null && web.canGoBack()) web.goBack();
         else super.onBackPressed();
@@ -102,6 +108,45 @@ public class MainActivity extends AppCompatActivity {
         public void setSchedule(String json) {
             Schedule.save(MainActivity.this, json);
             Scheduler.scheduleAll(MainActivity.this);
+            Notifier.updateNextPrayer(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void setAdhanVolume(float v) {
+            Schedule.setVolume(MainActivity.this, v);
+        }
+
+        @JavascriptInterface
+        public float getAdhanVolume() { return Schedule.volume(MainActivity.this); }
+
+        @JavascriptInterface
+        public void setPlayOnSilent(boolean v) {
+            Schedule.setPlayOnSilent(MainActivity.this, v);
+        }
+
+        @JavascriptInterface
+        public boolean getPlayOnSilent() { return Schedule.playOnSilent(MainActivity.this); }
+
+        @JavascriptInterface
+        public void setNextNotification(boolean v) {
+            Schedule.setNextNotification(MainActivity.this, v);
+            Notifier.updateNextPrayer(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public boolean getNextNotification() { return Schedule.nextNotification(MainActivity.this); }
+
+        @JavascriptInterface
+        public void stopAdhan() {
+            Intent svc = new Intent(MainActivity.this, AdhanService.class);
+            svc.setAction("stop");
+            startService(svc);
+        }
+
+        @JavascriptInterface
+        public String appVersion() {
+            try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
+            catch (Exception e) { return ""; }
         }
 
         @JavascriptInterface

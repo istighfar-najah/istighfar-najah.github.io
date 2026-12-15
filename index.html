@@ -710,6 +710,13 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <p class="tb-sheet-label">التطبيق الأندرويد</p>
 <p class="tb-sheet-note2" id="native-state">…</p>
 <button type="button" class="tb-loc-btn" id="native-test">تجربة الأذان</button>
+<div class="tb-notif">
+<div class="tb-notif-row"><label>صوت الأذان</label><input type="range" id="native-vol" min="0" max="100" step="5" value="100" style="flex:1;max-width:150px"></div>
+<div class="tb-notif-row"><label><input type="checkbox" id="native-silent"> شغّل الأذان حتى لو الموبايل صامت</label></div>
+<div class="tb-notif-row"><label><input type="checkbox" id="native-next" checked> إشعار دائم بالصلاة الجاية</label></div>
+</div>
+<button type="button" class="tb-loc-btn" id="native-stop">إيقاف الأذان</button>
+<p class="tb-sheet-note2" id="native-update" hidden></p>
 </div>
 <p class="tb-sheet-label">الموقع ومواقيت الصلاة</p>
 <div class="tb-loc-row">
@@ -1039,6 +1046,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }catch(e){ st.textContent="مش قادرين نقرا حالة المنبّه."; }
     }
     if(tb) tb.addEventListener("click", function(){ try{ nat.testAdhan(); }catch(e){} });
+    var vol=el("native-vol"), sil=el("native-silent"), nx=el("native-next"), stopB=el("native-stop");
+    if(vol){ try{ vol.value=String(Math.round((nat.getAdhanVolume?nat.getAdhanVolume():1)*100)); }catch(e){}
+      vol.addEventListener("change", function(){ try{ nat.setAdhanVolume(parseInt(vol.value,10)/100); }catch(e){} }); }
+    if(sil){ try{ sil.checked=!!nat.getPlayOnSilent(); }catch(e){}
+      sil.addEventListener("change", function(){ try{ nat.setPlayOnSilent(sil.checked); }catch(e){} }); }
+    if(nx){ try{ nx.checked=!!nat.getNextNotification(); }catch(e){}
+      nx.addEventListener("change", function(){ try{ nat.setNextNotification(nx.checked); }catch(e){} }); }
+    if(stopB) stopB.addEventListener("click", function(){ try{ nat.stopAdhan(); }catch(e){} });
+    /* فحص وجود نسخة أحدث من صفحة الإصدارات */
+    (function(){
+      var up=el("native-update"); if(!up || !nat.appVersion) return;
+      var cur=""; try{ cur=nat.appVersion(); }catch(e){}
+      if(!cur) return;
+      fetch("https://api.github.com/repos/istighfar-najah/istighfar-najah.github.io/releases/tags/android-latest",{headers:{"Accept":"application/vnd.github+json"}})
+        .then(function(r){ return r.ok? r.json():null; })
+        .then(function(j){
+          if(!j || !j.body) return;
+          var m=/versionName[^0-9]*([0-9]+\.[0-9]+\.[0-9]+)/i.exec(j.body||"");
+          var tag=(j.tag_name||"")+"";
+          if(m && m[1]!==cur){ up.hidden=false; up.innerHTML="فيه نسخة أحدث ("+m[1]+") — <a href=\""+(j.html_url||"")+"\" target=\"_blank\">افتح صفحة الإصدار</a>"; }
+        }).catch(function(){});
+    })();
     paint();
     setInterval(paint, 30000);
   })();

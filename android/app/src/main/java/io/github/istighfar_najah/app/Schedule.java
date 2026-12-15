@@ -27,6 +27,32 @@ public class Schedule {
         return sp.getString(KEY_JSON, "");
     }
 
+    public static float volume(Context ctx) {
+        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getFloat("volume", 1f);
+    }
+
+    public static void setVolume(Context ctx, float v) {
+        if (v < 0f) v = 0f;
+        if (v > 1f) v = 1f;
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putFloat("volume", v).apply();
+    }
+
+    public static boolean playOnSilent(Context ctx) {
+        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("play_on_silent", false);
+    }
+
+    public static void setPlayOnSilent(Context ctx, boolean v) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("play_on_silent", v).apply();
+    }
+
+    public static boolean nextNotification(Context ctx) {
+        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("next_notification", true);
+    }
+
+    public static void setNextNotification(Context ctx, boolean v) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("next_notification", v).apply();
+    }
+
     public static String mode(Context ctx) {
         try {
             JSONObject o = new JSONObject(raw(ctx));
