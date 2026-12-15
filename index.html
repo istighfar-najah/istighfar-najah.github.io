@@ -469,7 +469,6 @@ body:not(.is-memorial) .tb-share{display:none}
 .tb-sharelink{margin:0;font-size:10.5px;color:var(--ink-2);text-align:center;direction:ltr;word-break:break-all}
 .tb-share-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .tb-share-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:9px 16px;cursor:pointer}
-.tb-share-btn.is-visit{border-color:var(--gold);color:var(--gold);font-weight:700;padding:11px 22px}
 .tb-share-btn.is-install{border-color:#25d366;color:#1da851;font-weight:700;padding:11px 22px}
 .tb-share-btns2{margin-top:8px}
 .tb-qr{margin:14px auto 0;width:fit-content;padding:10px;border-radius:14px;background:#fff;line-height:0}
@@ -626,7 +625,7 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <div class="tb-welcome" id="welcome" hidden><div class="tb-welcome-card"><p class="tb-welcome-title">أهلًا بيك</p><p class="tb-welcome-lead">التطبيق ده صدقة جارية. تلات حاجات بسرعة:</p><ul class="tb-welcome-list"><li><b>التابات تحت:</b> الرئيسية للمواقيت والورد، التسبيح للعدّاد، الأذكار لكل ذكر بعدّاده، القرآن للمصحف والتفسير، والمزيد للختمة والصيام والدعاء.</li><li><b>كل حاجة بتتحفظ على جهازك</b>، والتطبيق بيفضل شغال بدون إنترنت بعد أول زيارة.</li><li><b>صفحة الصدقة الجارية</b> فيها الدعاء لأحمد إبراهيم عمار وأحمد محمد عثمان وعصام محمد محمد، وتوصلها من «المزيد».</li></ul><button type="button" class="tb-welcome-go" id="welcome-go">يلا نبدأ</button><button type="button" class="tb-welcome-x" id="welcome-x" aria-label="إغلاق">×</button></div></div>
 <div class="tb-celebrate" id="celebrate" hidden><div class="tb-celebrate-card"><p class="tb-celebrate-title">تم وردك النهاردة ✓</p><p class="tb-celebrate-sub">ربنا يتقبّل</p><div class="tb-stars" aria-hidden="true"></div></div></div>
 <div class="tb-khatma" id="khatma-box"><p class="tb-khatma-title">الختمة</p><p class="tb-khatma-line" id="kh-line">…</p><div class="tb-khatma-bar"><i id="kh-bar"></i></div><button type="button" class="tb-khatma-go" id="kh-today">أتممت القراءة اليوم</button><p class="tb-khatma-streak" id="kh-streak"></p><p class="tb-khatma-choice-label">وردي اليومي</p><div class="tb-khatma-choice" id="kh-choices"><button type="button" class="tb-share-btn" data-kh="4">٤ صفحات</button><button type="button" class="tb-share-btn" data-kh="8">٨ صفحات</button><button type="button" class="tb-share-btn" data-kh="20">٢٠ (جزء)</button><button type="button" class="tb-share-btn" data-kh="40">٤٠ صفحة</button></div><p class="tb-khatma-choice-label">أو اختار تخلص امتى</p><div class="tb-khatma-choice" id="kh-target"><button type="button" class="tb-share-btn" data-kh-t="30">٣٠ يوم</button><button type="button" class="tb-share-btn" data-kh-t="60">٦٠ يوم</button><button type="button" class="tb-share-btn" data-kh-t="ramadan">رمضان</button><button type="button" class="tb-share-btn" data-kh-t="0">إلغاء</button></div><p class="tb-khatma-plan" id="kh-plan"></p><div class="tb-khatma-btns"><button type="button" class="tb-share-btn" id="kh-reset">ختمة جديدة</button></div></div>
-<div class="tb-share" id="share-box"><p class="tb-share-title">شارك الصفحة، كل دعاء من غيرك صدقة جارية</p><div class="tb-sharecard"><img class="tb-shareimg" id="share-img" src="og-1200x630.png" alt="الاستغفار نجاة" loading="lazy"><p class="tb-sharename">الاستغفار نجاة</p><p class="tb-sharelink" id="share-link"></p></div><p class="tb-share-sub">ابعت الرابط على واتساب أو خلّي حد يصوّر الكود</p><div class="tb-share-btns"><button type="button" class="tb-share-btn is-visit" id="share-visit">شارك على واتساب</button><button type="button" class="tb-share-btn is-install" id="share-install">تحميل التطبيق</button></div><div class="tb-share-btns tb-share-btns2"><button type="button" class="tb-share-btn" id="share-more">مشاركة…</button><button type="button" class="tb-share-btn" id="share-copy">نسخ الرابط</button></div><div class="tb-qr" id="qr-box" aria-label="كود QR لرابط التطبيق"></div><p class="tb-share-note" id="share-note" hidden></p></div>
+<div class="tb-share" id="share-box"><p class="tb-share-title">شارك الصفحة، كل دعاء من غيرك صدقة جارية</p><div class="tb-sharecard"><img class="tb-shareimg" id="share-img" src="og-1200x630.png" alt="الاستغفار نجاة" loading="lazy"><p class="tb-sharename">الاستغفار نجاة</p><p class="tb-sharelink" id="share-link"></p></div><p class="tb-share-sub">انسخ الرابط وابعته على واتساب، أو خلّي حد يصوّر الكود</p><div class="tb-share-btns"><button type="button" class="tb-share-btn is-install" id="share-install">تحميل التطبيق</button></div><div class="tb-share-btns tb-share-btns2"><button type="button" class="tb-share-btn" id="share-copy">نسخ الرابط</button></div><div class="tb-qr" id="qr-box" aria-label="كود QR لرابط التطبيق"></div><p class="tb-share-note" id="share-note" hidden></p></div>
 
 <section class="tb-sec" id="sec-quran" role="tabpanel" aria-labelledby="tab-quran">
 <div class="tb-qbar tb-qbar-search"><input class="tb-name-input" id="q-search" type="search" placeholder="ابحث في القرآن…"></div>
@@ -2080,10 +2079,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }catch(e){}
     return "https://istighfar-najah.github.io/";
   })();
-  var SHARE_MSG="الاستغفار نجاة\n";
   function shareNote(t){ var n=el("share-note"); if(n){ n.textContent=t; n.hidden=false; setTimeout(function(){ n.hidden=true; }, 4000); } }
   (function(){
-    var visit=el("share-visit"), install=el("share-install"), more=el("share-more"), copy=el("share-copy"), box=el("qr-box");
+    var install=el("share-install"), copy=el("share-copy"), box=el("qr-box");
     var sl=el("share-link"); if(sl) sl.textContent=SHARE_URL;
     var si=el("share-img");
     if(si) si.onclick=function(){
@@ -2097,8 +2095,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
       }).catch(function(){ shareNote("مش قادرين نحمّل الصورة دلوقتي"); });
     };
-    var INSTALL_MSG="الاستغفار نجاة\n";
-    if(visit) visit.onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent(SHARE_MSG+SHARE_URL), "_blank"); };
     var inApp=false;
     try{ inApp = !!(window.NajahAndroid && window.NajahAndroid.setSchedule) || /IstighfarNajah/i.test(navigator.userAgent||""); }catch(e){}
     if(install){
@@ -2107,11 +2103,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         install.onclick=function(){ window.open("https://istighfar-najah.github.io/get.html", "_blank"); };
       }
     }
-    if(more) more.onclick=function(){
-      try{ if(window.NajahAndroid && window.NajahAndroid.share){ window.NajahAndroid.share("الاستغفار نجاة", SHARE_URL); return; } }catch(e){}
-      if(navigator.share){ navigator.share({title:"الاستغفار نجاة", text:"الاستغفار نجاة", url:SHARE_URL}).catch(function(){}); }
-      else { shareNote("المشاركة مش متاحة على المتصفح ده، استخدم واتساب أو انسخ الرابط"); }
-    };
     if(copy) copy.onclick=function(){
       var done=function(){ shareNote("الرابط اتنسخ ✓"); };
       try{ if(window.NajahAndroid && window.NajahAndroid.copy){ window.NajahAndroid.copy(SHARE_URL); return; } }catch(e){}
