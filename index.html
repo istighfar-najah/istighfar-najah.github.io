@@ -2823,7 +2823,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).then(function(j){
       if(j && j.versionCode && j.versionCode>cur){
         var started=false;
-        try{ if(n.downloadUpdate){ n.downloadUpdate(); started=true; } }catch(e){}
+        try{
+          if(n.openUpdatePage){ n.openUpdatePage(j.apk||""); started=true; }        /* النسخة الجديدة: المتصفح هو اللي بينزّل ويثبّت */
+          else if(n.downloadUpdate){ n.downloadUpdate(); started=true; }            /* شِل قديم: نفس المسار برضه بيفتح المتصفح */
+        }catch(e){}
         return {isNew:true, started:started, code:j.versionCode, name:j.versionName||""};
       }
       return {isNew:false};
@@ -2853,8 +2856,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return;
       }
       if(natr.isNew){
-        updState("new","في نسخة جديدة من التطبيق"+(natr.name?" ("+updEsc(natr.name)+")":"")+"، بينزل دلوقتي…");
-        updHelp("لو الموبايل سأل عن السماح بتثبيت التطبيقات، اسمح مرة واحدة وارجع للتطبيق وهو هيكمّل لوحده. أول ما التنزيل يخلص المثبّت هيفتح لوحده.");
+        updState("new","في نسخة جديدة من التطبيق"+(natr.name?" ("+updEsc(natr.name)+")":"")+"، فتحنا صفحة التنزيل في المتصفح…");
+        updHelp("كمّل التنزيل في المتصفح وثبّت الملف من هناك. لو الموبايل سأل عن السماح بتثبيت التطبيقات، اسمح مرة واحدة. العدّاد والإعدادات بتفضل زي ما هي بعد التحديث.");
         UPD.busy=false; updEnable(true); updPaintVers();
         return;
       }

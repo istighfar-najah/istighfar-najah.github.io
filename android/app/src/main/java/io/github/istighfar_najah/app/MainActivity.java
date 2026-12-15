@@ -3,7 +3,6 @@ package io.github.istighfar_najah.app;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.AlarmManager;
-import android.app.DownloadManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -136,17 +135,11 @@ public class MainActivity extends AppCompatActivity {
         askNotifications();
         Scheduler.scheduleAll(this);
 
-        /* مستقبل تنزيل التحديث: أول ما الملف يخلص بيفتح المثبّت */
-        try {
-            android.content.IntentFilter f = new android.content.IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
-            if (Build.VERSION.SDK_INT >= 33) registerReceiver(dlDone, f, Context.RECEIVER_EXPORTED);
-            else registerReceiver(dlDone, f);
-        } catch (Exception ignored) {}
         UpdateChecker.scheduleDaily(this);
         /* فحص النسخة الجديدة بعد ما الصفحة تظهر، ولو المستخدم جه من إشعار التحديث نكمّل على طول */
         web.postDelayed(() -> {
             String apk = getIntent() == null ? null : getIntent().getStringExtra("update");
-            if (apk != null && apk.startsWith("https://")) UpdateChecker.startDownload(this, apk);
+            if (apk != null && apk.startsWith("https://")) UpdateChecker.openInBrowser(this, apk);
             else UpdateChecker.check(this, false);
         }, 2500);
     }
@@ -165,7 +158,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private final UpdateChecker.DownloadDone dlDone = new UpdateChecker.DownloadDone();
 
     private static final int REQ_FILE = 501;
     private android.webkit.ValueCallback<Uri[]> filePathCallback;
@@ -193,13 +185,11 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         Notifier.updateNextPrayer(this);
-        UpdateChecker.resumeIfPending(this);   /* رجع من شاشة «اسمح بالتثبيت»؟ نكمّل */
         UpdateChecker.checkSilently(this);     /* فحص صامت، بحد أقصى كل ٢٠ ساعة */
     }
 
     @Override
     protected void onDestroy() {
-        try { unregisterReceiver(dlDone); } catch (Exception ignored) {}
         super.onDestroy();
     }
 
@@ -344,7 +334,13 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public void downloadUpdate() {
-            runOnUiThread(() -> UpdateChecker.startDownload(MainActivity.this, UpdateChecker.APK_URL));
+            runOnUiThread(() -> UpdateChecker.openInBrowser(MainActivity.this, UpdateChecker.APK_URL));
+        }
+
+        /** صف «مراجعة التحديث» بينادي الدالة دي بالرابط اللي في version.json */
+        @JavascriptInterface
+        public void openUpdatePage(String url) {
+            runOnUiThread(() -> UpdateChecker.openInBrowser(MainActivity.this, url));
         }
 
         @JavascriptInterface

@@ -2,7 +2,6 @@ package io.github.istighfar_najah.app;
 
 import android.app.Activity;
 import android.app.AlarmManager;
-import android.app.DownloadManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -12,17 +11,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Environment;
-import android.provider.Settings;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.core.content.FileProvider;
 
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
@@ -162,78 +157,28 @@ public class UpdateChecker {
         new AlertDialog.Builder(a)
                 .setTitle("في نسخة جديدة")
                 .setMessage(msg)
-                .setPositiveButton("حدّث", (d, w) -> startDownload(a, i.apk))
+                .setPositiveButton("حدّث", (d, w) -> openInBrowser(a, i.apk))
                 .setNegativeButton("بعدين", (d, w) -> { })
                 .setCancelable(true)
                 .show();
     }
 
-    /* ---------- التنزيل والتثبيت ---------- */
+    /* ---------- التنزيل والتثبيت: في المتصفح، مش في التطبيق ---------- */
 
-    public static void startDownload(Context c, String url) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                && !c.getPackageManager().canRequestPackageInstalls()) {
-            c.getSharedPreferences(PREFS, 0).edit().putString("pending_url", url).apply();
-            toast(c, "اسمح للتطبيق إنه يثبّت التحديث، وبعدين ارجع للتطبيق وهيكمّل لوحده");
-            try {
-                Intent s = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                        Uri.parse("package:" + c.getPackageName()));
-                s.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                c.startActivity(s);
-            } catch (Exception ignored) {}
+    /** بنفتح رابط الـAPK في المتصفح: هو اللي بينزّل ويثبّت.
+     *  التطبيق نفسه ما بيثبّتش أي حاجة، وعشان كده إذن REQUEST_INSTALL_PACKAGES اتشال خالص. */
+    public static void openInBrowser(Context c, String url) {
+        if (url == null || !url.startsWith("https://")) {
+            toast(c, "رابط التحديث مش صح");
             return;
         }
         try {
-            DownloadManager dm = (DownloadManager) c.getSystemService(Context.DOWNLOAD_SERVICE);
-            if (dm == null) { toast(c, "التحميل مش متاح على الجهاز ده"); return; }
-            File f = apkFile(c);
-            if (f.exists()) f.delete();
-            DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
-            r.setTitle("الاستغفار نجاة — نسخة جديدة");
-            r.setDescription("بينزل التحديث…");
-            r.setMimeType("application/vnd.android.package-archive");
-            r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-            r.setDestinationInExternalFilesDir(c, Environment.DIRECTORY_DOWNLOADS, APK_NAME);
-            long id = dm.enqueue(r);
-            c.getSharedPreferences(PREFS, 0).edit()
-                    .putLong("dl_id", id).putString("pending_url", "").apply();
-            toast(c, "التحديث بينزل، وهنفتح المثبّت لوحده أول ما يخلص");
-        } catch (Exception e) {
-            toast(c, "مش قادرين ننزّل التحديث، جرّب من الصفحة");
-        }
-    }
-
-    static File apkFile(Context c) {
-        File dir = c.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
-        return new File(dir, APK_NAME);
-    }
-
-    /** بيفتح مثبّت الأندرويد على الملف اللي نزل. */
-    public static boolean installDownloaded(Context c) {
-        File f = apkFile(c);
-        if (!f.exists() || f.length() < 1000000) {
-            toast(c, "ملف التحديث مش مكتمل، جرّب تنزّله تاني");
-            return false;
-        }
-        try {
-            Uri u = FileProvider.getUriForFile(c, c.getPackageName() + ".fileprovider", f);
-            Intent i = new Intent(Intent.ACTION_VIEW);
-            i.setDataAndType(u, "application/vnd.android.package-archive");
-            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             c.startActivity(i);
-            return true;
+            toast(c, "فتحنا صفحة التنزيل في المتصفح — نزّل الملف وثبّته من هناك");
         } catch (Exception e) {
-            toast(c, "مش قادرين نفتح المثبّت، افتح التحديث من صفحة التحميل");
-            return false;
-        }
-    }
-
-    /** لو المستخدم راح سمح بالتثبيت ورجع، نكمّل التنزيل أو التثبيت. */
-    public static void resumeIfPending(Context c) {
-        String url = c.getSharedPreferences(PREFS, 0).getString("pending_url", "");
-        if (url != null && url.length() > 0) {
-            c.getSharedPreferences(PREFS, 0).edit().putString("pending_url", "").apply();
-            startDownload(c, url);
+            toast(c, "مش قادرين نفتح المتصفح. افتح الرابط ده: " + url);
         }
     }
 
@@ -273,30 +218,6 @@ public class UpdateChecker {
                 .setContentIntent(pi)
                 .setAutoCancel(true);
         nm.notify(NOTIF_ID, b.build());
-    }
-
-    /** مستقبل تنزيل التحديث: أول ما يخلص بيفتح المثبّت. */
-    public static class DownloadDone extends BroadcastReceiver {
-        @Override public void onReceive(Context ctx, Intent intent) {
-            try {
-                long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
-                long mine = ctx.getSharedPreferences(PREFS, 0).getLong("dl_id", -2);
-                if (id != mine) return;
-                DownloadManager dm = (DownloadManager) ctx.getSystemService(Context.DOWNLOAD_SERVICE);
-                if (dm == null) return;
-                DownloadManager.Query q = new DownloadManager.Query().setFilterById(id);
-                android.database.Cursor cur = dm.query(q);
-                boolean ok = false;
-                if (cur != null) {
-                    if (cur.moveToFirst()) {
-                        int st = cur.getInt(cur.getColumnIndex(DownloadManager.COLUMN_STATUS));
-                        ok = st == DownloadManager.STATUS_SUCCESSFUL;
-                    }
-                    cur.close();
-                }
-                if (ok) installDownloaded(ctx);
-            } catch (Exception ignored) {}
-        }
     }
 
     /* ---------- مساعدات ---------- */
