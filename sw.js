@@ -1,5 +1,5 @@
 /* خدمة العمل بدون إنترنت — نسخة التطبيق تتغير مع كل نشر */
-const VERSION = "v60";
+const VERSION = "v61";
 const APP_CACHE = "najah-app-" + VERSION;
 const DATA_CACHE = "najah-data";     /* quran.json — ما يتنزّلش تاني مع كل تحديث */
 const AUDIO_CACHE = "najah-audio";   /* صوت السور اللي المستخدم نزّله — ما يتمسحش أبدًا */
@@ -56,7 +56,8 @@ self.addEventListener("install", function(e){
       done++;
       postAll({type:"najah-progress", done:done, total:total});
     }
-    await self.skipWaiting();
+    /* مابنستعجلش التنشيط: النسخة الجديدة تستنى، والصفحة تعرض شريط «في تحديث جديد»
+       وتفعّلها بضغطة أو أول ما التطبيق يتقفل ويتفتح. */
     postAll({type:"najah-ready"});
   })());
 });

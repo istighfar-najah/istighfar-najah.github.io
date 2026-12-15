@@ -3,6 +3,7 @@ package io.github.istighfar_najah.app;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.AlarmManager;
+import android.app.DownloadManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -42,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
-        s.setUserAgentString(s.getUserAgentString() + " IstighfarNajah/1.3.2");
+        s.setUserAgentString(s.getUserAgentString() + " IstighfarNajah/" + UpdateChecker.currentName(this));
 
         web.setDownloadListener((url, ua, cd, mime, len) -> openExternally(url));
         web.setWebViewClient(new WebViewClient(){
@@ -83,6 +84,20 @@ public class MainActivity extends AppCompatActivity {
 
         askNotifications();
         Scheduler.scheduleAll(this);
+
+        /* مستقبل تنزيل التحديث: أول ما الملف يخلص بيفتح المثبّت */
+        try {
+            android.content.IntentFilter f = new android.content.IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+            if (Build.VERSION.SDK_INT >= 33) registerReceiver(dlDone, f, Context.RECEIVER_EXPORTED);
+            else registerReceiver(dlDone, f);
+        } catch (Exception ignored) {}
+        UpdateChecker.scheduleDaily(this);
+        /* فحص النسخة الجديدة بعد ما الصفحة تظهر، ولو المستخدم جه من إشعار التحديث نكمّل على طول */
+        web.postDelayed(() -> {
+            String apk = getIntent() == null ? null : getIntent().getStringExtra("update");
+            if (apk != null && apk.startsWith("https://")) UpdateChecker.startDownload(this, apk);
+            else UpdateChecker.check(this, false);
+        }, 2500);
     }
 
     /** بيفتح الرابط بره الويب فيو (متصفح/واتساب/تليفون)، وبيرجّع false لو مفيش تطبيق */
@@ -99,10 +114,20 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private final UpdateChecker.DownloadDone dlDone = new UpdateChecker.DownloadDone();
+
     @Override
     protected void onResume() {
         super.onResume();
         Notifier.updateNextPrayer(this);
+        UpdateChecker.resumeIfPending(this);   /* رجع من شاشة «اسمح بالتثبيت»؟ نكمّل */
+        UpdateChecker.checkSilently(this);     /* فحص صامت، بحد أقصى كل ٢٠ ساعة */
+    }
+
+    @Override
+    protected void onDestroy() {
+        try { unregisterReceiver(dlDone); } catch (Exception ignored) {}
+        super.onDestroy();
     }
 
     @Override
@@ -193,6 +218,19 @@ public class MainActivity extends AppCompatActivity {
             Intent svc = new Intent(MainActivity.this, AdhanService.class);
             svc.setAction("stop");
             startService(svc);
+        }
+
+        @JavascriptInterface
+        public void checkUpdate(boolean manual) {
+            runOnUiThread(() -> UpdateChecker.check(MainActivity.this, manual));
+        }
+
+        @JavascriptInterface
+        public int appVersionCode() { return UpdateChecker.currentCode(MainActivity.this); }
+
+        @JavascriptInterface
+        public void downloadUpdate() {
+            runOnUiThread(() -> UpdateChecker.startDownload(MainActivity.this, UpdateChecker.APK_URL));
         }
 
         @JavascriptInterface

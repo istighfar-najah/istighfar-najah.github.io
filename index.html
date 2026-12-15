@@ -718,7 +718,8 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <div class="tb-notif-row"><label><input type="checkbox" id="native-next" checked> إشعار دائم بالصلاة الجاية</label></div>
 </div>
 <button type="button" class="tb-loc-btn" id="native-stop">إيقاف الأذان</button>
-<p class="tb-sheet-note2" id="native-update" hidden></p>
+<p class="tb-sheet-note2" id="native-update">النسخة <b id="native-ver">…</b></p>
+<button type="button" class="tb-loc-btn" id="native-check">تحقق من التحديث</button>
 <a class="tb-loc-btn" href="https://istighfar-najah.github.io/get.html" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:8px">تطبيق أندرويد (APK) — الأذان والتطبيق مقفول</a>
 </div>
 <p class="tb-sheet-label">الموقع ومواقيت الصلاة</p>
@@ -1057,19 +1058,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(nx){ try{ nx.checked=!!nat.getNextNotification(); }catch(e){}
       nx.addEventListener("change", function(){ try{ nat.setNextNotification(nx.checked); }catch(e){} }); }
     if(stopB) stopB.addEventListener("click", function(){ try{ nat.stopAdhan(); }catch(e){} });
-    /* فحص وجود نسخة أحدث من صفحة الإصدارات */
+    /* النسخة الحالية وزر التحديث: الفحص والتنزيل والتثبيت بيتعملوا في التطبيق نفسه */
     (function(){
-      var up=el("native-update"); if(!up || !nat.appVersion) return;
-      var cur=""; try{ cur=nat.appVersion(); }catch(e){}
-      if(!cur) return;
-      fetch("https://api.github.com/repos/istighfar-najah/istighfar-najah.github.io/releases/tags/android-latest",{headers:{"Accept":"application/vnd.github+json"}})
-        .then(function(r){ return r.ok? r.json():null; })
-        .then(function(j){
-          if(!j || !j.body) return;
-          var m=/versionName[^0-9]*([0-9]+\.[0-9]+\.[0-9]+)/i.exec(j.body||"");
-          var tag=(j.tag_name||"")+"";
-          if(m && m[1]!==cur){ up.hidden=false; up.innerHTML="فيه نسخة أحدث ("+m[1]+") — <a href=\""+(j.html_url||"")+"\" target=\"_blank\">افتح صفحة الإصدار</a>"; }
-        }).catch(function(){});
+      var ver=el("native-ver"), btn=el("native-check");
+      try{ if(ver && nat.appVersion) ver.textContent=nat.appVersion()+(nat.appVersionCode? " ("+toAr(nat.appVersionCode())+")":""); }catch(e){}
+      if(btn) btn.addEventListener("click", function(){
+        try{ if(nat.checkUpdate){ btn.textContent="بنتحقق…"; nat.checkUpdate(true); setTimeout(function(){ btn.textContent="تحقق من التحديث"; }, 6000); return; } }catch(e){}
+        if(btn) btn.textContent="التحديث بيتحقق منه في تطبيق الأندرويد";
+      });
     })();
     paint();
     setInterval(paint, 30000);
@@ -2402,7 +2398,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if(document.visibilityState==="visible") checkUpdate();
         });
         setInterval(checkUpdate, 30*60*1000);
-        if(reg.waiting && navigator.serviceWorker.controller) showUpdateBar(reg.waiting);
+        /* نسخة جديدة مستنية: الشريط بيظهر، ولو دي أول فتحة (مفيش شغل جاري) بتتطبق لوحدها */
+        if(reg.waiting && navigator.serviceWorker.controller){
+          showUpdateBar(reg.waiting);
+          try{
+            if(!sessionStorage.getItem("najah-autoupdate")){
+              sessionStorage.setItem("najah-autoupdate","1");
+              sessionStorage.setItem("najah-updating","1");
+              setTimeout(function(){ try{ reg.waiting.postMessage({type:"skip-waiting"}); }catch(e){ location.reload(); } }, 1200);
+            }
+          }catch(e){}
+        }
         reg.addEventListener("updatefound", function(){
           var w=reg.installing; if(!w) return;
           w.addEventListener("statechange", function(){
