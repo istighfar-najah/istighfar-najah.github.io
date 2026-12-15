@@ -401,6 +401,8 @@ body:not(.is-home) .tb-installcard{display:none}
 .tb-installcard-go{width:100%;font-family:inherit;font-size:13.5px;font-weight:700;border:none;border-radius:14px;padding:12px;background:var(--accent-2);color:#f6f1e2;cursor:pointer}
 .tb-installcard-steps{margin-top:12px;font-size:12px;line-height:1.9;color:var(--ink-2)}
 .tb-installcard-steps b{color:var(--ink)}
+.tb-installcard-apk{display:block;margin-top:10px;text-align:center;font-size:11.5px;line-height:1.7;color:var(--gold);text-decoration:none;border-top:1px solid var(--line);padding-top:10px}
+.tb-installcard-apk[hidden]{display:none}
 body:not(.is-memorial) .tb-cal{margin:16px auto 6px;max-width:640px;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
 body:not(.is-memorial) .tb-cal{display:none}
 .tb-cal-title{margin:0 0 8px;font-family:"Amiri",Georgia,serif;font-size:16px;font-weight:700;color:var(--gold);text-align:center}
@@ -619,7 +621,7 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 </section>
 <div class="tb-cal" id="cal-box"><p class="tb-cal-title">مواعيد وفضائل</p><p class="tb-cal-line" id="cal-today">…</p><p class="tb-cal-line" id="cal-night">…</p><p class="tb-cal-line" id="cal-next">…</p><p class="tb-cal-line" id="cal-streak">…</p></div>
 <div class="tb-salah" id="salah-log"><p class="tb-salah-title">صلوات النهاردة</p><p class="tb-salah-sub" id="salah-sub">علّم على كل فرض صليته، والنوافل اللي معاه</p><div class="tb-salah-list" id="salah-list"></div><p class="tb-salah-note">السنن الرواتب المؤكدة ١٢ ركعة: ٢ قبل الفجر، ٤ قبل الظهر، ٢ بعد الظهر، ٢ بعد المغرب، ٢ بعد العشاء. والمستحب زيادة على كده.</p></div>
-<div class="tb-installcard" id="installcard" hidden><p class="tb-installcard-title">ثبّت التطبيق</p><p class="tb-installcard-line">ثبّته على شاشتك وافتحه من غير متصفح، وبيشتغل بدون إنترنت.</p><button type="button" class="tb-installcard-go" id="installcard-go">ثبّت التطبيق</button><div class="tb-installcard-steps" id="installcard-steps" hidden></div></div>
+<div class="tb-installcard" id="installcard" hidden><p class="tb-installcard-title">ثبّت التطبيق</p><p class="tb-installcard-line">ثبّته على شاشتك وافتحه من غير متصفح، وبيشتغل بدون إنترنت.</p><button type="button" class="tb-installcard-go" id="installcard-go">ثبّت التطبيق</button><div class="tb-installcard-steps" id="installcard-steps" hidden></div><a class="tb-installcard-apk" id="installcard-apk" href="https://istighfar-najah.github.io/get.html" target="_blank" rel="noopener">أو نزّل تطبيق أندرويد (APK) — الأذان يشتغل والتطبيق مقفول</a></div>
 <div class="tb-pp" id="postprayer" hidden><span id="pp-text">حان وقت أذكار بعد الصلاة</span><button type="button" id="pp-go">افتح</button><button type="button" id="pp-x" aria-label="إغلاق">×</button></div>
 <div class="tb-welcome" id="welcome" hidden><div class="tb-welcome-card"><p class="tb-welcome-title">أهلًا بيك</p><p class="tb-welcome-lead">التطبيق ده صدقة جارية. تلات حاجات بسرعة:</p><ul class="tb-welcome-list"><li><b>التابات تحت:</b> الرئيسية للمواقيت والورد، التسبيح للعدّاد، الأذكار لكل ذكر بعدّاده، القرآن للمصحف والتفسير، والمزيد للختمة والصيام والدعاء.</li><li><b>كل حاجة بتتحفظ على جهازك</b>، والتطبيق بيفضل شغال بدون إنترنت بعد أول زيارة.</li><li><b>صفحة الصدقة الجارية</b> فيها الدعاء لأحمد إبراهيم عمار وأحمد محمد عثمان وعصام محمد محمد، وتوصلها من «المزيد».</li></ul><button type="button" class="tb-welcome-go" id="welcome-go">يلا نبدأ</button><button type="button" class="tb-welcome-x" id="welcome-x" aria-label="إغلاق">×</button></div></div>
 <div class="tb-celebrate" id="celebrate" hidden><div class="tb-celebrate-card"><p class="tb-celebrate-title">تم وردك النهاردة ✓</p><p class="tb-celebrate-sub">ربنا يتقبّل</p><div class="tb-stars" aria-hidden="true"></div></div></div>
@@ -717,6 +719,7 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 </div>
 <button type="button" class="tb-loc-btn" id="native-stop">إيقاف الأذان</button>
 <p class="tb-sheet-note2" id="native-update" hidden></p>
+<a class="tb-loc-btn" href="https://istighfar-najah.github.io/get.html" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:8px">تطبيق أندرويد (APK) — الأذان والتطبيق مقفول</a>
 </div>
 <p class="tb-sheet-label">الموقع ومواقيت الصلاة</p>
 <div class="tb-loc-row">
