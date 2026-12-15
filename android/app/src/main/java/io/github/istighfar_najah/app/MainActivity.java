@@ -41,7 +41,6 @@ public class MainActivity extends AppCompatActivity {
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
-        s.setAppCacheEnabled(true);
 
         web.setWebViewClient(new WebViewClient(){
             @Override
