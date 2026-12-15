@@ -35,8 +35,8 @@
 .tb-qback{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-family:inherit;font-size:12px;cursor:pointer}
 .tb-qtitle{font-family:"Amiri",Georgia,serif;font-size:19px;font-weight:700;color:var(--gold)}
 .tb-audiobar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));z-index:59;background:rgba(15,32,24,.94);color:#e8c964;border:1px solid rgba(201,162,39,.45);font-family:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:9px 16px;box-shadow:0 8px 22px rgba(0,0,0,.35);max-width:88vw;text-align:center}
-.tb-hifz .tb-ayah-text{filter:blur(6px);transition:filter 160ms ease}
-.tb-hifz .tb-ayah.is-revealed .tb-ayah-text{filter:none}
+.tb-hifz .tb-ayah-text,.tb-hifz .tb-ayah{filter:blur(5px);transition:filter 160ms ease}
+.tb-hifz .tb-ayah.is-revealed .tb-ayah-text,.tb-hifz .tb-ayah.is-revealed{filter:none}
 .tb-tafsir{margin:12px 0 0;padding:14px 16px 12px;border-radius:14px;background:#fffdf5;border:1px solid rgba(43,42,31,.14);border-inline-start:3px solid var(--gold);
   font-family:"Amiri",Georgia,serif;font-size:15.5px;line-height:2.05;color:#23231b;box-shadow:0 6px 18px -14px rgba(0,0,0,.35)}
 .tb-tafsir::before{content:"التفسير — الميسر";display:block;margin-bottom:6px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.06em;color:#8a6a2a}
@@ -525,8 +525,8 @@ body:not(.is-memorial) .tb-share{display:none}
 .tb-qback{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-family:inherit;font-size:12px;cursor:pointer}
 .tb-qtitle{font-family:"Amiri",Georgia,serif;font-size:19px;font-weight:700;color:var(--gold)}
 .tb-audiobar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));z-index:59;background:rgba(15,32,24,.94);color:#e8c964;border:1px solid rgba(201,162,39,.45);font-family:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:9px 16px;box-shadow:0 8px 22px rgba(0,0,0,.35);max-width:88vw;text-align:center}
-.tb-hifz .tb-ayah-text{filter:blur(6px);transition:filter 160ms ease}
-.tb-hifz .tb-ayah.is-revealed .tb-ayah-text{filter:none}
+.tb-hifz .tb-ayah-text,.tb-hifz .tb-ayah{filter:blur(5px);transition:filter 160ms ease}
+.tb-hifz .tb-ayah.is-revealed .tb-ayah-text,.tb-hifz .tb-ayah.is-revealed{filter:none}
 .tb-tafsir{margin:12px 0 0;padding:14px 16px 12px;border-radius:14px;background:#fffdf5;border:1px solid rgba(43,42,31,.14);border-inline-start:3px solid var(--gold);
   font-family:"Amiri",Georgia,serif;font-size:15.5px;line-height:2.05;color:#23231b;box-shadow:0 6px 18px -14px rgba(0,0,0,.35)}
 .tb-tafsir::before{content:"التفسير — الميسر";display:block;margin-bottom:6px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.06em;color:#8a6a2a}
