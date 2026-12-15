@@ -1451,6 +1451,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return o;
   }
   function khSet(o){ setSt(KH_KEY, JSON.stringify(o)); }
+  function khDayGap(from,to){
+    try{
+      var a=from.split("-").map(Number), b=to.split("-").map(Number);
+      var t1=Date.UTC(a[0],a[1]-1,a[2]), t2=Date.UTC(b[0],b[1]-1,b[2]);
+      return Math.round((t2-t1)/86400000);
+    }catch(e){ return 0; }
+  }
   function khRender(){
     var line=el("kh-line"), bar=el("kh-bar"), go=el("kh-today"), stk=el("kh-streak");
     if(!line) return;
@@ -1473,7 +1480,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var o=khGet(), today=(typeof cairoDay==="function")? cairoDay() : stToday();
       if(o.lastDay===today){ toast("سجّلت ورد النهاردة خلاص"); return; }
       o.done=Math.min(KH_TOTAL, o.done + o.perDay);
-      o.streak=(o.streak||0)+1;
+      o.streak=(o.lastDay && khDayGap(o.lastDay, today)===1) ? (o.streak||0)+1 : 1;
       o.lastDay=today;
       khSet(o); khRender();
       toast("تم تسجيل "+num(o.perDay)+" صفحة النهاردة ✓");
