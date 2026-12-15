@@ -998,7 +998,6 @@ body.is-quran .tw-silent{color:#6b7078}
 <button type="button" data-val="mn">المنشاوي</button>
 <button type="button" data-val="tb">طوبار</button>
 </div>
-<button type="button" class="tb-loc-btn" id="adhan-test">جرّب الأذان</button>
 <p class="tb-sheet-note2" id="adhan-state">…</p>
 <p class="tb-sheet-note2">أذان المنشاوي من أرشيف الإنترنت (archive.org/details/20230209_20230209_1744)، وأذان طوبار من تسجيل متداول. الاتنين محفوظين على جهازك فبيشتغلوا بدون إنترنت.</p>
 <p class="tb-sheet-note2">الأذان بيشتغل والتطبيق مفتوح أو شغّال في الخلفية؛ لو قفلت التطبيق من قائمة التطبيقات أو الموبايل مقفول تمامًا، المتصفح مش هيسمح بالصوت.</p>
@@ -1765,7 +1764,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function haptic(ms){ try{ if(getSt(HAP_KEY,"1")==="1" && navigator.vibrate) navigator.vibrate(ms||8); }catch(e){} }
   function applyFs(v){ document.documentElement.setAttribute("data-fs", v||"m");
     var seg=document.querySelector('[data-group="fs"]');
-    if(seg) Array.prototype.forEach.call(seg.children,function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-val")===(v||"m")?"true":"false"); }); }
+    if(seg) Array.prototype.forEach.call(seg.children,function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-val")===(v||"m")?"true":"false"); });
+    /* إعداد حجم الخط لازم يغيّر نص المصحف كمان: قبل كده كان بيسيب شغل بعد أول استخدام لزراير +/− */
+    try{ if(window.najahQfsSync) window.najahQfsSync(v||"m"); }catch(e){} }
   (function(){
     applyFs(getSt(FS_KEY,"m"));
     var seg=document.querySelector('[data-group="fs"]');
@@ -2141,7 +2142,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }catch(e){}
   }
   (function(){
-    var seg=document.querySelector('[data-group="adhan"]'), test=el("adhan-test");
+    var seg=document.querySelector('[data-group="adhan"]');
     var segR=document.querySelector('[data-group="reciter"]');
     function adhPaint(){
       var m=adhMode(), rc=ADH_FILES[adhRec()];
@@ -2157,7 +2158,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(segR) Array.prototype.forEach.call(segR.children,function(b){
       b.addEventListener("click", function(){ setSt(ADH_REC_KEY, b.getAttribute("data-val")); adhPaint(); pushNativeSchedule(); });
     });
-    if(test) test.addEventListener("click", function(){ adhPlay(null, true); });
     adhPaint();
     adhTick();
     if(adhTimer) clearInterval(adhTimer);
@@ -3435,6 +3435,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(mn) mn.disabled=(i<=0);
     if(pl) pl.disabled=(i>=QFS.length-1);
   }
+  /* بيتنادى من إعداد «حجم الخط» عشان زرارين الحجم مايتضاربوش */
+  window.najahQfsSync=function(bucket){
+    var i = (bucket==="s")?1:((bucket==="l")?6:3);
+    setSt(QFS_KEY, String(i));
+    qfsApply();
+  };
   function qfsStep(d){
     var i=Math.max(0,Math.min(QFS.length-1, qfsIndex()+d));
     setSt(QFS_KEY, String(i));
