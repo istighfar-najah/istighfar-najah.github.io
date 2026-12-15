@@ -56,4 +56,32 @@ public class Notifier {
                 .setOnlyAlertOnce(true);
         nm.notify(ID, b.build());
     }
+
+    /* لو تشغيل خدمة الأذان فشل (أندرويد بيمنع تشغيل الخدمة من الخلفية في حالات)،
+       الإشعار ده بيمنع إن وقت الصلاة يعدّي في صمت — مش معتمد على الخدمة خالص. */
+    public static void prayerTimeFallback(Context ctx, String label) {
+        NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+        final String CH = "adhan_fallback";
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm.getNotificationChannel(CH) == null) {
+            NotificationChannel ch = new NotificationChannel(CH, "وقت الصلاة", NotificationManager.IMPORTANCE_HIGH);
+            ch.setDescription("بيظهر لو التطبيق مش قادر يشغّل صوت الأذان في الخلفية");
+            ch.enableVibration(true);
+            nm.createNotificationChannel(ch);
+        }
+        Intent open = new Intent(ctx, MainActivity.class);
+        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |= PendingIntent.FLAG_IMMUTABLE;
+        PendingIntent pi = PendingIntent.getActivity(ctx, 7, open, flags);
+        Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? new Notification.Builder(ctx, CH) : new Notification.Builder(ctx);
+        b.setContentTitle("وقت الصلاة — " + (label == null ? "الصلاة" : label))
+                .setContentText("اضغط لتشغيل الأذان. الجهاز ماسمحش للصوت يشتغل لوحده في الخلفية.")
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setContentIntent(pi)
+                .setAutoCancel(true)
+                .setPriority(Notification.PRIORITY_HIGH);
+        try { nm.notify(43, b.build()); } catch (Exception ignored) {}
+    }
 }
