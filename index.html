@@ -473,7 +473,7 @@ body:not(.is-memorial) .tb-share{display:none}
   box-shadow:0 10px 26px rgba(0,0,0,.35);cursor:pointer}
 .tb-sheet-wrap{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,16,13,.62)}
 .tb-sheet-wrap[hidden]{display:none}
-.tb-sheet{width:100%;max-width:480px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;background:var(--page);color:var(--ink);border-radius:22px 22px 0 0;padding:18px 18px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.25);contain:layout paint style}
+.tb-sheet{width:100%;max-width:480px;height:88vh;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--page);color:var(--ink);border-radius:22px 22px 0 0;padding:18px 18px calc(22px + 76px);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
 .tb-sheet h2{margin:0 0 14px;font-family:"Amiri",Georgia,serif;font-size:20px;font-weight:700}
 .tb-sheet-label{margin:14px 0 7px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--gold)}
 .tb-seg{display:flex;gap:6px}
@@ -692,6 +692,7 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <button type="button" data-val="short">الحيعلتان</button>
 <button type="button" data-val="off">بدون صوت</button>
 </div>
+<p class="tb-sheet-sub" style="margin:8px 0 6px;font-size:11px;color:var(--ink-2)">المؤذن</p>
 <div class="tb-seg" data-group="reciter">
 <button type="button" data-val="mn">المنشاوي</button>
 <button type="button" data-val="tb">طوبار</button>
