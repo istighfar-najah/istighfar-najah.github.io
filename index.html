@@ -431,6 +431,8 @@ body:has(.tb-pp:not([hidden])){padding-bottom:calc(74px + 58px)}
 .is-offline .tb-netchip{color:var(--gold);border-color:var(--gold)}
 .tb-khatma-go{display:block;width:100%;margin:10px 0 6px;font-family:inherit;font-size:13px;font-weight:700;border:none;border-radius:14px;padding:12px;background:var(--accent-2);color:#f6f1e2;cursor:pointer}
 .tb-khatma-go.is-done{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.tb-khatma-plan{margin:4px 0 8px;font-size:11px;line-height:1.7;color:var(--ink-2);text-align:center}
+.tb-khatma-plan b{color:var(--gold);font-weight:700}
 .tb-khatma-streak{margin:0 0 10px;font-size:11px;color:var(--ink-2);text-align:center}
 .tb-khatma-choice-label{margin:8px 0 6px;font-size:11px;font-weight:700;color:var(--ink-2);text-align:center}
 .tb-khatma-choice{display:flex;gap:5px;justify-content:center;flex-wrap:nowrap;margin-bottom:8px}
@@ -612,7 +614,7 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <div class="tb-pp" id="postprayer" hidden><span id="pp-text">حان وقت أذكار بعد الصلاة</span><button type="button" id="pp-go">افتح</button><button type="button" id="pp-x" aria-label="إغلاق">×</button></div>
 <div class="tb-welcome" id="welcome" hidden><div class="tb-welcome-card"><p class="tb-welcome-title">أهلًا بيك</p><p class="tb-welcome-lead">التطبيق ده صدقة جارية. تلات حاجات بسرعة:</p><ul class="tb-welcome-list"><li><b>التابات تحت:</b> الرئيسية للمواقيت والورد، التسبيح للعدّاد، الأذكار لكل ذكر بعدّاده، القرآن للمصحف والتفسير، والمزيد للختمة والصيام والدعاء.</li><li><b>كل حاجة بتتحفظ على جهازك</b>، والتطبيق بيفضل شغال بدون إنترنت بعد أول زيارة.</li><li><b>صفحة الصدقة الجارية</b> فيها الدعاء لأحمد إبراهيم عمار وأحمد محمد عثمان وعصام محمد محمد، وتوصلها من «المزيد».</li></ul><button type="button" class="tb-welcome-go" id="welcome-go">يلا نبدأ</button><button type="button" class="tb-welcome-x" id="welcome-x" aria-label="إغلاق">×</button></div></div>
 <div class="tb-celebrate" id="celebrate" hidden><div class="tb-celebrate-card"><p class="tb-celebrate-title">تم وردك النهاردة ✓</p><p class="tb-celebrate-sub">ربنا يتقبّل</p><div class="tb-stars" aria-hidden="true"></div></div></div>
-<div class="tb-khatma" id="khatma-box"><p class="tb-khatma-title">الختمة</p><p class="tb-khatma-line" id="kh-line">…</p><div class="tb-khatma-bar"><i id="kh-bar"></i></div><button type="button" class="tb-khatma-go" id="kh-today">أتممت القراءة اليوم</button><p class="tb-khatma-streak" id="kh-streak"></p><p class="tb-khatma-choice-label">وردي اليومي</p><div class="tb-khatma-choice" id="kh-choices"><button type="button" class="tb-share-btn" data-kh="4">٤ صفحات</button><button type="button" class="tb-share-btn" data-kh="8">٨ صفحات</button><button type="button" class="tb-share-btn" data-kh="20">٢٠ (جزء)</button><button type="button" class="tb-share-btn" data-kh="40">٤٠ صفحة</button></div><div class="tb-khatma-btns"><button type="button" class="tb-share-btn" id="kh-reset">ختمة جديدة</button></div></div>
+<div class="tb-khatma" id="khatma-box"><p class="tb-khatma-title">الختمة</p><p class="tb-khatma-line" id="kh-line">…</p><div class="tb-khatma-bar"><i id="kh-bar"></i></div><button type="button" class="tb-khatma-go" id="kh-today">أتممت القراءة اليوم</button><p class="tb-khatma-streak" id="kh-streak"></p><p class="tb-khatma-choice-label">وردي اليومي</p><div class="tb-khatma-choice" id="kh-choices"><button type="button" class="tb-share-btn" data-kh="4">٤ صفحات</button><button type="button" class="tb-share-btn" data-kh="8">٨ صفحات</button><button type="button" class="tb-share-btn" data-kh="20">٢٠ (جزء)</button><button type="button" class="tb-share-btn" data-kh="40">٤٠ صفحة</button></div><p class="tb-khatma-choice-label">أو اختار تخلص امتى</p><div class="tb-khatma-choice" id="kh-target"><button type="button" class="tb-share-btn" data-kh-t="30">٣٠ يوم</button><button type="button" class="tb-share-btn" data-kh-t="60">٦٠ يوم</button><button type="button" class="tb-share-btn" data-kh-t="ramadan">رمضان</button><button type="button" class="tb-share-btn" data-kh-t="0">إلغاء</button></div><p class="tb-khatma-plan" id="kh-plan"></p><div class="tb-khatma-btns"><button type="button" class="tb-share-btn" id="kh-reset">ختمة جديدة</button></div></div>
 <div class="tb-share" id="share-box"><p class="tb-share-title">شارك الصفحة، كل دعاء من غيرك صدقة جارية</p><div class="tb-sharecard"><img class="tb-shareimg" id="share-img" src="og-1200x630.png" alt="الاستغفار نجاة" loading="lazy"><p class="tb-sharename">الاستغفار نجاة</p><p class="tb-sharelink" id="share-link"></p></div><p class="tb-share-sub">ابعت الرابط على واتساب أو خلّي حد يصوّر الكود</p><div class="tb-share-btns"><button type="button" class="tb-share-btn is-visit" id="share-visit">زيارة الموقع</button><button type="button" class="tb-share-btn is-install" id="share-install">تحميل التطبيق</button></div><div class="tb-share-btns tb-share-btns2"><button type="button" class="tb-share-btn" id="share-more">مشاركة…</button><button type="button" class="tb-share-btn" id="share-copy">نسخ الرابط</button></div><div class="tb-qr" id="qr-box" aria-label="كود QR لرابط التطبيق"></div><p class="tb-share-note" id="share-note" hidden></p></div>
 
 <section class="tb-sec" id="sec-quran" role="tabpanel" aria-labelledby="tab-quran">
@@ -680,6 +682,15 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <button type="button" class="tb-loc-btn" id="nt-ask">تفعيل الإشعارات</button>
 <p class="tb-sheet-note2" id="nt-state">التنبيهات بتشتغل والتطبيق مفتوح أو في الخلفية. على أندرويد لازم تضيف التطبيق للشاشة الرئيسية وتسمح بالإشعارات.</p>
 </div>
+<p class="tb-sheet-label">الأذان</p>
+<div class="tb-seg" data-group="adhan">
+<button type="button" data-val="full">أذان كامل</button>
+<button type="button" data-val="short">الحيعلتان</button>
+<button type="button" data-val="off">بدون صوت</button>
+</div>
+<button type="button" class="tb-loc-btn" id="adhan-test">جرّب الأذان</button>
+<p class="tb-sheet-note2" id="adhan-state">…</p>
+<p class="tb-sheet-note2">الصوت للشيخ نصر الدين طوبار، ومحفوظ على جهازك فيشتغل بدون إنترنت. الأذان بيشتغل والتطبيق مفتوح أو شغّال في الخلفية؛ لو قفلت التطبيق من قائمة التطبيقات أو الموبايل مقفول تمامًا، المتصفح مش هيسمح بالصوت.</p>
 <p class="tb-sheet-label">الموقع ومواقيت الصلاة</p>
 <div class="tb-loc-row">
 <button type="button" class="tb-loc-btn" id="loc-btn2">استخدم موقعي</button>
@@ -1448,7 +1459,42 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(!o.perDay) o.perDay=20;
     if(!o.streak) o.streak=0;
     if(typeof o.lastDay!=="string") o.lastDay="";
+    if(typeof o.target!=="string") o.target="";
+    if(typeof o.targetLabel!=="string") o.targetLabel="";
     return o;
+  }
+  function khUtc(dayStr){ var a=(dayStr||"").split("-").map(Number); if(a.length!==3||!a[0]) return null; return Date.UTC(a[0],a[1]-1,a[2]); }
+  function khTodayStr(){ return (typeof cairoDay==="function")? cairoDay() : stToday(); }
+  function khDaysLeft(o){
+    if(!o.target) return null;
+    var t=khUtc(o.target), n=khUtc(khTodayStr());
+    if(t===null||n===null) return null;
+    return Math.round((t-n)/86400000);
+  }
+  function khPerDay(o){
+    var left=Math.max(0, KH_TOTAL-Math.min(KH_TOTAL,o.done||0));
+    var dl=khDaysLeft(o);
+    if(dl===null) return o.perDay||20;
+    if(dl<=0) return left>0? left : 0;
+    return Math.max(1, Math.ceil(left/dl));
+  }
+  function khSetTarget(kind){
+    var o=khGet();
+    if(!kind || kind==="0"){ o.target=""; o.targetLabel=""; khSet(o); khRender(); return; }
+    var base=khTodayStr(), n=khUtc(base);
+    var days=0, label="";
+    if(kind==="ramadan"){
+      var d=(typeof daysUntilHijri==="function")? daysUntilHijri(9,1) : null;
+      days=(d===null||d===undefined||d<=0)? 60 : d;
+      label="رمضان";
+    } else {
+      days=parseInt(kind,10)||30;
+      label="خطة "+toAr(days)+" يوم";
+    }
+    var t=new Date(n+days*86400000);
+    o.target=t.getUTCFullYear()+"-"+("0"+(t.getUTCMonth()+1)).slice(-2)+"-"+("0"+t.getUTCDate()).slice(-2);
+    o.targetLabel=label;
+    khSet(o); khRender();
   }
   function khSet(o){ setSt(KH_KEY, JSON.stringify(o)); }
   function khDayGap(from,to){
@@ -1461,16 +1507,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function khRender(){
     var line=el("kh-line"), bar=el("kh-bar"), go=el("kh-today"), stk=el("kh-streak");
     if(!line) return;
-    var o=khGet(), done=Math.min(KH_TOTAL, o.done), left=KH_TOTAL-done, days=Math.ceil(left/o.perDay);
-    var today=(typeof cairoDay==="function")? cairoDay() : stToday();
+    var o=khGet(), done=Math.min(KH_TOTAL, o.done), left=KH_TOTAL-done;
+    var per=khPerDay(o), daysLeft=khDaysLeft(o), days=Math.ceil(left/(per||1));
+    var today=khTodayStr();
     var didToday=(o.lastDay===today);
-    if(done===0){ line.textContent="لسه ما بدأتش. اختار وردك اليومي واضغط «أتممت القراءة اليوم» كل يوم."; }
-    else line.textContent="خلّصت "+num(done)+" من "+num(KH_TOTAL)+" صفحة، فاضل "+num(left)+" صفحة"+(left>0? " (حوالي "+num(days)+" يوم بمعدل "+num(o.perDay)+" صفحة)" : "، تمّت الختمة، تقبّل الله");
+    if(done===0){ line.textContent="لسه ما بدأتش. اختار وردك اليومي أو يوم الختام، واضغط «أتممت القراءة اليوم» كل يوم."; }
+    else line.textContent="خلّصت "+num(done)+" من "+num(KH_TOTAL)+" صفحة، فاضل "+num(left)+" صفحة"+(left>0? " (حوالي "+num(days)+" يوم بمعدل "+num(per)+" صفحة)" : "، تمّت الختمة، تقبّل الله");
     bar.style.width=Math.min(100,(done/KH_TOTAL)*100)+"%";
     if(go){ go.classList.toggle("is-done", didToday); go.textContent = didToday? "تم تسجيل ورد النهاردة ✓" : "أتممت القراءة اليوم"; }
-    if(stk) stk.textContent = "وردك اليومي: "+num(o.perDay)+" صفحة · أيام متتابعة: "+num(o.streak||0);
+    if(stk) stk.textContent = "وردك اليومي: "+toAr(per)+" صفحة · أيام متتابعة: "+toAr(o.streak||0);
+    var plan=el("kh-plan");
+    if(plan){
+      if(!o.target){ plan.textContent=""; }
+      else if(left===0){ plan.textContent="الختمة تمّت، تقبّل الله. تقدر تبدأ ختمة جديدة في أي وقت."; }
+      else if(daysLeft===null){ plan.textContent=""; }
+      else if(daysLeft<=0){ plan.textContent="فات الميعاد. اختار خطة جديدة أو اضبط وردك."; }
+      else {
+        plan.innerHTML=o.targetLabel+" · فاضل <b>"+toAr(daysLeft)+"</b> يوم · اقرا <b>"+toAr(per)+"</b> صفحة في اليوم عشان تخلص في الميعاد";
+      }
+    }
     Array.prototype.forEach.call(document.querySelectorAll("#kh-choices [data-kh]"), function(b){
-      b.classList.toggle("is-on", parseInt(b.getAttribute("data-kh"),10)===o.perDay);
+      b.classList.toggle("is-on", !o.target && parseInt(b.getAttribute("data-kh"),10)===o.perDay);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#kh-target [data-kh-t]"), function(b){
+      var v=b.getAttribute("data-kh-t");
+      var on=false;
+      if(v==="0") on=!o.target;
+      else if(o.target){ on=(v==="ramadan")? (o.targetLabel==="رمضان") : (o.targetLabel==="خطة "+toAr(parseInt(v,10))+" يوم"); }
+      b.classList.toggle("is-on", on);
     });
   }
   (function(){
@@ -1479,21 +1543,119 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     go.onclick=function(){
       var o=khGet(), today=(typeof cairoDay==="function")? cairoDay() : stToday();
       if(o.lastDay===today){ toast("سجّلت ورد النهاردة خلاص"); return; }
-      o.done=Math.min(KH_TOTAL, o.done + o.perDay);
+      var portion=khPerDay(o);
+      if(!portion){ toast("الختمة تمّت خلاص"); return; }
+      o.done=Math.min(KH_TOTAL, o.done + portion);
       o.streak=(o.lastDay && khDayGap(o.lastDay, today)===1) ? (o.streak||0)+1 : 1;
       o.lastDay=today;
       khSet(o); khRender();
-      toast("تم تسجيل "+num(o.perDay)+" صفحة النهاردة ✓");
+      toast("تم تسجيل "+num(portion)+" صفحة النهاردة ✓");
       try{ if(navigator.vibrate) navigator.vibrate(15); }catch(e){}
     };
     Array.prototype.forEach.call(document.querySelectorAll("#kh-choices [data-kh]"), function(b){
-      b.onclick=function(){ var o=khGet(); o.perDay=parseInt(b.getAttribute("data-kh"),10)||20; khSet(o); khRender(); };
+      b.onclick=function(){ var o=khGet(); o.perDay=parseInt(b.getAttribute("data-kh"),10)||20; o.target=""; o.targetLabel=""; khSet(o); khRender(); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#kh-target [data-kh-t]"), function(b){
+      b.onclick=function(){ khSetTarget(b.getAttribute("data-kh-t")); };
     });
     if(rst) rst.onclick=function(){
-      if(rst.getAttribute("data-armed")==="1"){ khSet({done:0, perDay:khGet().perDay, lastDay:"", streak:0}); rst.removeAttribute("data-armed"); rst.textContent="ختمة جديدة"; khRender(); }
+      if(rst.getAttribute("data-armed")==="1"){ khSet({done:0, perDay:khGet().perDay, lastDay:"", streak:0, target:"", targetLabel:""}); rst.removeAttribute("data-armed"); rst.textContent="ختمة جديدة"; khRender(); }
       else { rst.setAttribute("data-armed","1"); rst.textContent="اضغط تاني للتأكيد"; setTimeout(function(){ rst.removeAttribute("data-armed"); rst.textContent="ختمة جديدة"; }, 5000); }
     };
     khRender();
+  })();
+
+  /* ---------- الأذان ---------- */
+  var ADH_KEY="najah-adhan", ADH_LAST="najah-adhan-last";
+  var ADH_FILES={full:"./audio/adhan-full.mp3", short:"./audio/adhan-short.mp3"};
+  var ADH_NAMES=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
+  var adhAudio=null, adhTimer=null;
+  function adhMode(){ var m=getSt(ADH_KEY,"full"); return (m==="off"||m==="short")?m:"full"; }
+  function adhAudioEl(){
+    if(adhAudio) return adhAudio;
+    try{
+      adhAudio=new Audio();
+      adhAudio.preload="auto";
+      adhAudio.setAttribute("playsinline","");
+      adhAudio.addEventListener("ended", function(){ try{ if("mediaSession" in navigator) navigator.mediaSession.playbackState="none"; }catch(e){} });
+    }catch(e){ adhAudio=null; }
+    return adhAudio;
+  }
+  function adhNotify(title, body){
+    try{
+      if(!("Notification" in window) || Notification.permission!=="granted") return;
+      if(navigator.serviceWorker && navigator.serviceWorker.ready){
+        navigator.serviceWorker.ready.then(function(reg){
+          reg.showNotification(title,{body:body, icon:"./icon-192.png", badge:"./icon-192.png", tag:"najah-adhan", renotify:true});
+        }).catch(function(){});
+      }
+    }catch(e){}
+  }
+  function adhSession(name){
+    try{
+      if(!("mediaSession" in navigator)) return;
+      if(typeof MediaMetadata==="function"){
+        navigator.mediaSession.metadata=new MediaMetadata({title:"أذان "+name, artist:"الشيخ نصر الدين طوبار", album:"الاستغفار نجاة", artwork:[{src:"./icon-512.png", sizes:"512x512", type:"image/png"}]});
+      }
+      navigator.mediaSession.playbackState="playing";
+    }catch(e){}
+  }
+  function adhPlay(mode, isTest){
+    var m=mode||adhMode();
+    if(m==="off"){ if(isTest) toast("الأذان متوقف من الإعدادات"); return; }
+    var a=adhAudioEl();
+    if(!a){ toast("جهازك مش بيدعم تشغيل الصوت"); return; }
+    var src=ADH_FILES[m];
+    if(a.getAttribute("data-src")!==src){ a.setAttribute("data-src",src); a.src=src; }
+    try{ a.currentTime=0; }catch(e){}
+    var p;
+    try{ p=a.play(); }catch(e){ p=null; }
+    if(p && typeof p.then==="function"){
+      p.then(function(){ if(isTest) toast("الأذان شغّال ✓"); })
+       .catch(function(){
+          if(isTest) toast("المتصفح منع الصوت. جرّب تاني بعد ما تلمس الشاشة.");
+          else adhNotify("حان وقت الصلاة", "افتح التطبيق عشان تسمع الأذان");
+       });
+    } else if(isTest){ toast("الأذان شغّال ✓"); }
+  }
+  function adhTick(){
+    var m=adhMode(); if(m==="off") return;
+    var now=new Date();
+    try{
+      var c=cityNow(), t=prayerTimes(c[1],c[2],now);
+      for(var i=0;i<ADH_NAMES.length;i++){
+        var k=ADH_NAMES[i][0], when=t[k]; if(!when) continue;
+        var diff=(now.getTime()-when.getTime())/60000;
+        if(diff>=0 && diff<=6){
+          var day=(typeof cairoDay==="function")? cairoDay() : stToday();
+          var stamp=day+"|"+k;
+          if(getSt(ADH_LAST,"")!==stamp){
+            setSt(ADH_LAST, stamp);
+            adhSession(ADH_NAMES[i][1]);
+            adhPlay(m);
+          }
+          return;
+        }
+      }
+    }catch(e){}
+  }
+  (function(){
+    var seg=document.querySelector('[data-group="adhan"]'), test=el("adhan-test");
+    function adhPaint(){
+      var m=adhMode();
+      if(seg) Array.prototype.forEach.call(seg.children,function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-val")===m?"true":"false"); });
+      var st=el("adhan-state");
+      if(st) st.textContent = m==="off" ? "الأذان متوقف دلوقتي." :
+        (m==="short" ? "هيشتغل «حي على الصلاة، حي على الفلاح» بس، بصوت الشيخ نصر الدين طوبار." : "هيشتغل الأذان كامل بصوت الشيخ نصر الدين طوبار.");
+    }
+    if(seg) Array.prototype.forEach.call(seg.children,function(b){
+      b.addEventListener("click", function(){ setSt(ADH_KEY, b.getAttribute("data-val")); adhPaint(); });
+    });
+    if(test) test.addEventListener("click", function(){ adhPlay(null, true); });
+    adhPaint();
+    adhTick();
+    if(adhTimer) clearInterval(adhTimer);
+    adhTimer=setInterval(adhTick, 20000);
   })();
 
   /* ---------- التنبيهات ---------- */
