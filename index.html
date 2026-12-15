@@ -155,8 +155,9 @@ body{margin:0;padding:0;background:var(--page);color:var(--ink);-webkit-text-siz
 .tb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
 .tb-brand{font-family:"Amiri",Georgia,serif;font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.02em}
 .tb-top-actions{display:flex;gap:6px}
-.tb-icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;
-  border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:15px;cursor:pointer;padding:0}
+.tb-icon-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:17px;cursor:pointer;padding:0;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tb-icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tb-badge{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin:0 auto 12px;padding:7px 14px;
   border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:11.5px;font-weight:600;letter-spacing:.04em;box-shadow:var(--shadow)}
@@ -470,9 +471,9 @@ body:not(.is-memorial) .tb-share{display:none}
 .tb-update{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));z-index:60;border:1px solid var(--gold);
   background:var(--card);color:var(--gold);font-family:inherit;font-size:12.5px;font-weight:700;border-radius:999px;padding:10px 18px;
   box-shadow:0 10px 26px rgba(0,0,0,.35);cursor:pointer}
-.tb-sheet-wrap{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,16,13,.45);backdrop-filter:blur(2px)}
+.tb-sheet-wrap{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,16,13,.62)}
 .tb-sheet-wrap[hidden]{display:none}
-.tb-sheet{width:100%;max-width:480px;background:var(--page);color:var(--ink);border-radius:22px 22px 0 0;padding:18px 18px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.tb-sheet{width:100%;max-width:480px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;background:var(--page);color:var(--ink);border-radius:22px 22px 0 0;padding:18px 18px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.25);contain:layout paint style}
 .tb-sheet h2{margin:0 0 14px;font-family:"Amiri",Georgia,serif;font-size:20px;font-weight:700}
 .tb-sheet-label{margin:14px 0 7px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--gold)}
 .tb-seg{display:flex;gap:6px}
@@ -692,12 +693,12 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <button type="button" data-val="off">بدون صوت</button>
 </div>
 <div class="tb-seg" data-group="reciter">
-<button type="button" data-val="1">مؤذن ١</button>
-<button type="button" data-val="2">مؤذن ٢</button>
+<button type="button" data-val="mn">المنشاوي</button>
+<button type="button" data-val="tb">طوبار</button>
 </div>
 <button type="button" class="tb-loc-btn" id="adhan-test">جرّب الأذان</button>
 <p class="tb-sheet-note2" id="adhan-state">…</p>
-<p class="tb-sheet-note2">التسجيلات من ويكيميديا كومنز: «مؤذن ١» تسجيل حر بالكامل (CC0)، و«مؤذن ٢» بصوت Jarih برخصة CC BY-SA 3.0. الاتنين محفوظين على جهازك فبيشتغلوا بدون إنترنت.</p>
+<p class="tb-sheet-note2">أذان المنشاوي من أرشيف الإنترنت (archive.org/details/20230209_20230209_1744)، وأذان طوبار من تسجيل متداول. الاتنين محفوظين على جهازك فبيشتغلوا بدون إنترنت.</p>
 <p class="tb-sheet-note2">الأذان بيشتغل والتطبيق مفتوح أو شغّال في الخلفية؛ لو قفلت التطبيق من قائمة التطبيقات أو الموبايل مقفول تمامًا، المتصفح مش هيسمح بالصوت.</p>
 <p class="tb-sheet-label">الموقع ومواقيت الصلاة</p>
 <div class="tb-loc-row">
@@ -820,7 +821,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   Array.prototype.forEach.call(swB.children,function(b){
     b.addEventListener("click", function(){ var v=b.getAttribute("data-val"); setSt(BG_KEY,v); applyBg(v); });
   });
-  el("settings-btn").addEventListener("click", function(){ el("settings").hidden=false; });
+  /* الإعدادات: تفتح على طول، والمحتوى يتظبط بعد أول إطار */
+  function openSettings(){
+    var sh=el("settings");
+    if(!sh || !sh.hidden) return;
+    sh.hidden=false;
+    sh.classList.add("is-open");
+    if(typeof ntState==="function"){ try{ if(Notification && Notification.permission!=="granted"){} }catch(e){} }
+    if(typeof offState==="function"){ try{ offState(); }catch(e){} }
+  }
+  el("settings-btn").addEventListener("click", openSettings);
+  /* تسخين: نجهّز تخطيط الشيت مرة واحدة وقت الفراغ عشان أول فتحة تبقى فورية */
+  (function(){
+    function warm(){
+      var sh=el("settings"); if(!sh || !sh.hidden) return;
+      var prev=sh.style.cssText;
+      sh.hidden=false; sh.style.visibility="hidden"; sh.style.pointerEvents="none";
+      void sh.offsetHeight;
+      sh.hidden=true; sh.style.cssText=prev;
+    }
+    if("requestIdleCallback" in window) requestIdleCallback(warm,{timeout:2500});
+    else setTimeout(warm,1200);
+  })();
   var resetAllArmed=false, resetAllTimer=null;
   el("reset-all").addEventListener("click", function(){
     var b=el("reset-all");
@@ -1622,10 +1644,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ---------- الأذان ---------- */
   var ADH_KEY="najah-adhan", ADH_LAST="najah-adhan-last", ADH_REC_KEY="najah-adhan-reciter";
   var ADH_FILES={
-    "1":{full:"./audio/adhan-1-full.mp3", short:"./audio/adhan-1-short.mp3", name:"مؤذن ١", cred:"تسجيل حر CC0"},
-    "2":{full:"./audio/adhan-2-full.mp3", short:"./audio/adhan-2-short.mp3", name:"مؤذن ٢", cred:"Jarih — CC BY-SA 3.0"}
+    mn:{full:"./audio/adhan-mn-full.mp3", short:"./audio/adhan-mn-short.mp3", name:"الشيخ محمد صديق المنشاوي", cred:"أرشيف الإنترنت"},
+    tb:{full:"./audio/adhan-tb-full.mp3", short:"./audio/adhan-tb-short.mp3", name:"الشيخ نصر الدين طوبار", cred:"تسجيل متداول"}
   };
-  function adhRec(){ var r=getSt(ADH_REC_KEY,"1"); return ADH_FILES[r]? r : "1"; }
+  function adhRec(){ var r=getSt(ADH_REC_KEY,"mn"); return ADH_FILES[r]? r : "mn"; }
   var ADH_NAMES=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
   var adhAudio=null, adhTimer=null;
   function adhMode(){ var m=getSt(ADH_KEY,"full"); return (m==="off"||m==="short")?m:"full"; }
