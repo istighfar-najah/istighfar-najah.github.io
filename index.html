@@ -307,6 +307,11 @@ body:not(.is-home) .tb-name-row{display:none}
 .tb-wird-bar{margin-top:10px;height:5px;border-radius:999px;background:var(--line);overflow:hidden}
 .tb-wird-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width 240ms ease}
 .tb-wird-phrase{margin:8px 0 0;font-family:"Amiri",Georgia,serif;font-size:23px;font-weight:700;line-height:1.5;color:var(--gold)}
+.tb-offgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tb-offgrid label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.tb-offgrid input{width:46px;text-align:center;font-family:inherit;font-size:12px;border:1px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink);padding:4px}
+.tb-bk-row{display:flex;gap:6px}
+.tb-bk-row .tb-loc-btn{flex:1 1 0}
 .tb-chal-tap{display:block;width:100%;margin-top:10px;font-family:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:12px;padding:10px;background:transparent;color:var(--ink);cursor:pointer}
 .tb-chal-tap:active{background:var(--panel-2, rgba(255,255,255,.06))}
 .tb-ch-img{margin-top:8px}
@@ -707,7 +712,23 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 <span class="tb-loc-state" id="loc-state">…</span>
 </div>
 <select class="tb-city-select" id="city-select" aria-label="اختار المدينة"></select>
-<p class="tb-sheet-note2">المواقيت بتتحسب على الجهاز بطريقة المساحة المصرية، فبتشتغل بدون إنترنت. لو الإذن مرفوض، اختار مدينتك من القائمة.</p>
+<p class="tb-sheet-note2">المواقيت بتتحسب على الجهاز بطريقة <b>الهيئة المصرية العامة للمساحة</b> (الفجر ١٩٫٥°، العشاء ١٧٫٥°)، فبتشتغل بدون إنترنت. لو الإذن مرفوض، اختار مدينتك من القائمة.</p>
+<p class="tb-sheet-label">تعديل دقايق كل صلاة</p>
+<div class="tb-offgrid" id="pr-off"></div>
+<button type="button" class="tb-loc-btn" id="pr-off-reset">رجّع كل الدقايق صفر</button>
+<p class="tb-sheet-label">تذكير الورد والختمة</p>
+<div class="tb-notif">
+<div class="tb-notif-row"><label><input type="checkbox" id="rem-wird"> تذكير الورد اليومي</label><input type="time" id="rem-wird-t" value="20:00"></div>
+<div class="tb-notif-row"><label><input type="checkbox" id="rem-khatma"> تذكير الختمة</label><input type="time" id="rem-khatma-t" value="21:00"></div>
+<p class="tb-sheet-note2" id="rem-state">التذكير بيوصل والتطبيق مفتوح أو في الخلفية. لو قفلت التطبيق مش هيوصل، ده حد المتصفح.</p>
+</div>
+<p class="tb-sheet-label">النسخة الاحتياطية</p>
+<div class="tb-bk-row">
+<button type="button" class="tb-loc-btn" id="bk-export">صدّر بياناتي</button>
+<button type="button" class="tb-loc-btn" id="bk-import-btn">استورد ملف</button>
+<input type="file" id="bk-file" accept="application/json,.json" hidden>
+</div>
+<p class="tb-sheet-note2" id="bk-state">التصدير بيجمع الختمة والتحديات والصلوات والإعدادات وموضع القراءة في ملف واحد.</p>
 <p class="tb-sheet-label">هدف التحدي</p>
 <p class="tb-sheet-note2">«تلقائي» يعني التحدي بيتغيّر كل يوم لوحده: الذكر وعدده. لو اخترت رقم، العدد يثبت والذكر يفضل يتغيّر.</p>
 <div class="tb-seg" data-group="goal">
@@ -1180,8 +1201,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function at(h){ if(h===null) return null; var ms=base.getTime()+h*3600*1000; return new Date(ms); }
     t.fajr=at(noon-fajr); t.sunrise=at(noon-rise); t.dhuhr=at(noon+1/60);
     t.asr=at(noon+asr); t.maghrib=at(noon+rise); t.isha=at(noon+isha);
+    try{
+      var off=prOff();
+      ["fajr","dhuhr","asr","maghrib","isha"].forEach(function(k){
+        var m=parseInt(off[k],10);
+        if(t[k] && m) t[k]=new Date(t[k].getTime()+m*60000);
+      });
+    }catch(e){}
     return t;
   }
+  var PR_OFF_KEY="najah-proff";
+  function prOff(){ try{ var o=JSON.parse(getSt(PR_OFF_KEY,"{}")); return (o&&typeof o==="object")?o:{}; }catch(e){ return {}; } }
+  function prOffSet(o){ setSt(PR_OFF_KEY, JSON.stringify(o||{})); }
   var LOC_KEY="najah-loc";
   function locGet(){ try{ var o=JSON.parse(getSt(LOC_KEY,"")); if(o && typeof o.lat==="number" && typeof o.lon==="number") return o; }catch(e){} return null; }
   function locSet(o){ setSt(LOC_KEY, JSON.stringify(o)); }
@@ -1813,6 +1844,154 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     if(ntCan() && (c.sabah||c.masa||c.prayer)) ntState("الإشعارات متاحة ✓، التنبيهات هتشتغل والتطبيق مفتوح أو في الخلفية.");
     setInterval(ntCheck, 30000);
+  })();
+
+  /* ---------- تعديل دقايق المواقيت ---------- */
+  (function(){
+    var box=el("pr-off"), reset=el("pr-off-reset");
+    if(!box) return;
+    var NAMES=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
+    function paint(){
+      var off=prOff();
+      box.innerHTML="";
+      NAMES.forEach(function(nm){
+        var l=document.createElement("label");
+        l.innerHTML='<span>'+nm[1]+'</span>';
+        var i=document.createElement("input");
+        i.type="number"; i.min="-15"; i.max="15"; i.step="1";
+        i.value=String(parseInt(off[nm[0]],10)||0);
+        i.setAttribute("data-pr",nm[0]);
+        i.addEventListener("change", function(){
+          var o=prOff();
+          var v=parseInt(i.value,10)||0;
+          if(v>15) v=15; if(v<-15) v=-15;
+          i.value=String(v);
+          if(v) o[nm[0]]=v; else delete o[nm[0]];
+          prOffSet(o);
+          try{ renderPrayer(); }catch(e){}
+          toast(v? (nm[1]+" اتعدّل "+toAr(v)+" دقيقة") : (nm[1]+" رجع زي الأصل"));
+        });
+        l.appendChild(i);
+        box.appendChild(l);
+      });
+    }
+    paint();
+    if(reset) reset.addEventListener("click", function(){ prOffSet({}); paint(); try{ renderPrayer(); }catch(e){} toast("كل المواقيت رجعت زي الأصل"); });
+  })();
+
+  /* ---------- تذكير الورد والختمة ---------- */
+  var REM_KEY="najah-rem";
+  function remGet(){ try{ return JSON.parse(getSt(REM_KEY,"{}"))||{}; }catch(e){ return {}; } }
+  function remSet(o){ setSt(REM_KEY, JSON.stringify(o)); }
+  function remFire(title, body, tag){
+    try{
+      if(("Notification" in window) && Notification.permission==="granted"){
+        if(navigator.serviceWorker && navigator.serviceWorker.ready){
+          navigator.serviceWorker.ready.then(function(reg){ reg.showNotification(title,{body:body,icon:"./icon-192.png",badge:"./icon-192.png",tag:tag,dir:"rtl",lang:"ar"}); }).catch(function(){});
+        } else {
+          var n=new Notification(title,{body:body,icon:"icon-192.png",tag:tag,dir:"rtl",lang:"ar"});
+          n.onclick=function(){ try{ window.focus(); }catch(e){} n.close(); };
+        }
+      }
+    }catch(e){}
+    toast(title);
+  }
+  function remCheck(){
+    var c=remGet(), now=new Date();
+    var hm=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
+    var day=(typeof cairoDay==="function")? cairoDay() : stToday();
+    if(c.wird && c.wirdT===hm && c.wirdDay!==day){
+      c.wirdDay=day; remSet(c);
+      var left="";
+      try{ var sp=chSpec(), o=chGet(); left=" (فاضل "+toAr(Math.max(0,sp.goal-(o.n||0)))+")"; }catch(e){}
+      remFire("تذكير الورد", "ورد النهاردة: تحدي اليوم لسه ما خلصش"+left+". افتح التطبيق وسبّح.", "najah-wird-rem");
+    }
+    if(c.khatma && c.khatmaT===hm && c.khatmaDay!==day){
+      c.khatmaDay=day; remSet(c);
+      var msg="موعد ورد الختمة. افتح التطبيق واقرأ وردك.";
+      try{ var o2=khGet(); if(o2.lastDay===day) msg="ورد الختمة مسجّل النهاردة ✓"; }catch(e){}
+      remFire("تذكير الختمة", msg, "najah-kh-rem");
+    }
+  }
+  (function(){
+    var w=el("rem-wird"), wt=el("rem-wird-t"), k=el("rem-khatma"), kt=el("rem-khatma-t"), st=el("rem-state");
+    if(!w) return;
+    var c=remGet();
+    w.checked=!!c.wird; if(c.wirdT) wt.value=c.wirdT;
+    k.checked=!!c.khatma; if(c.khatmaT) kt.value=c.khatmaT;
+    function save(){
+      var o=remGet();
+      o.wird=w.checked; o.wirdT=wt.value||"20:00";
+      o.khatma=k.checked; o.khatmaT=kt.value||"21:00";
+      remSet(o);
+      if((o.wird||o.khatma) && !(("Notification" in window) && Notification.permission==="granted") && st){
+        st.textContent="اختارت التذكير، دوس «تفعيل الإشعارات» فوق عشان يوصل.";
+      }
+    }
+    [w,k].forEach(function(x){ x.addEventListener("change", save); });
+    [wt,kt].forEach(function(x){ x.addEventListener("change", save); });
+    remCheck(); setInterval(remCheck, 30000);
+  })();
+
+  /* ---------- النسخة الاحتياطية ---------- */
+  (function(){
+    var ex=el("bk-export"), im=el("bk-import-btn"), fi=el("bk-file"), st=el("bk-state");
+    if(!ex) return;
+    function note(t){ if(st) st.textContent=t; }
+    function collect(){
+      var out={}, n=0;
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i);
+        if(k && k.indexOf("najah-")===0){ out[k]=localStorage.getItem(k); n++; }
+      }
+      return {app:"الاستغفار نجاة", kind:"backup", v:1, at:new Date().toISOString(), count:n, data:out};
+    }
+    ex.addEventListener("click", function(){
+      try{
+        var b=collect();
+        var blob=new Blob([JSON.stringify(b,null,1)],{type:"application/json"});
+        var d=new Date(), nm="istighfar-backup-"+d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)+".json";
+        var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=nm; a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+        note("اتصدّر ملف فيه "+toAr(b.count)+" مجموعة بيانات. احفظه في مكان آمن.");
+      }catch(e){ note("مش قادرين نصدّر، جرّب تاني."); }
+    });
+    var pending=null;
+    if(im) im.addEventListener("click", function(){ if(fi) fi.click(); });
+    if(fi) fi.addEventListener("change", function(){
+      var f=fi.files && fi.files[0]; if(!f) return;
+      var r=new FileReader();
+      r.onload=function(){
+        var o=null;
+        try{ o=JSON.parse(String(r.result)); }catch(e){ note("الملف مش مقروء كـ JSON."); fi.value=""; return; }
+        if(!o || o.app!=="الاستغفار نجاة" || o.kind!=="backup" || !o.data || typeof o.data!=="object"){ note("ده مش ملف نسخة احتياطية من التطبيق."); fi.value=""; return; }
+        var keys=Object.keys(o.data).filter(function(k){ return k.indexOf("najah-")===0; });
+        if(!keys.length){ note("الملف مفيهوش بيانات للتطبيق."); fi.value=""; return; }
+        pending=o;
+        var when=""; try{ when=new Intl.DateTimeFormat("ar-EG",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(o.at)); }catch(e){}
+        note("الملف فيه "+toAr(keys.length)+" مجموعة بيانات"+(when? " بتاريخ "+when:"")+". دوس «استورد ملف» تاني للتأكيد، وده هيستبدل بياناتك الحالية.");
+        im.textContent="أكّد الاستبدال";
+        setTimeout(function(){ if(!pending){ im.textContent="استورد ملف"; } }, 20000);
+      };
+      r.readAsText(f);
+    });
+    function applyBackup(o){
+      var ks=Object.keys(o.data).filter(function(k){ return k.indexOf("najah-")===0; });
+      ks.forEach(function(k){ localStorage.setItem(k, String(o.data[k])); });
+      return ks.length;
+    }
+    if(im) im.addEventListener("click", function(e){
+      if(!pending) return;
+      e.stopPropagation();
+      try{
+        var n=applyBackup(pending);
+        note("تم استرجاع "+toAr(n)+" مجموعة. بنعيد تحميل التطبيق…");
+        setTimeout(function(){ location.reload(); }, 700);
+      }catch(err){ note("الاسترجاع فشل: المساحة على الجهاز ممكن تكون مليانة."); }
+      pending=null;
+    });
+    /* نقطة اختبار داخلية: بتستخدم للاختبار الآلي فقط */
+    window.__najahBackup={collect:collect, apply:applyBackup};
   })();
 
   /* ---------- مشاركة الصفحة + QR ---------- */
