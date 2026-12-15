@@ -1349,8 +1349,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var CH_GOALS=[100,200,300,500,700,1000];
   function chDay(){ return (typeof cairoDay==="function")? cairoDay() : stToday(); }
   function chHash(str){
-    var h=2166136261;
-    for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=(h*16777619)>>>0; }
+    /* FNV-1a بحساب ٣٢ بت صحيح: Math.imul بيمنع فقدان الدقة في الضرب */
+    var h=2166136261, im=(typeof Math.imul==="function");
+    for(var i=0;i<str.length;i++){
+      h^=str.charCodeAt(i);
+      h = im ? Math.imul(h, 16777619)>>>0 : ((h*16777619)>>>0);
+    }
     return h>>>0;
   }
   function chSpec(){
