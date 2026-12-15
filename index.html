@@ -18,6 +18,15 @@
 .tb-pbtn{min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-family:inherit;font-size:12px;
   cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;justify-content:center}
 .tb-player-actions .tb-time{grid-column:1/-1;text-align:center}
+.tb-player{position:relative}
+.tb-more{flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tb-more[aria-expanded="true"]{border-color:var(--gold);color:var(--gold)}
+.tb-reciter{margin:8px 0 0;font-size:11.5px;color:var(--ink-2);text-align:center}
+.tb-pmenu{position:absolute;inset-inline:14px;top:calc(100% - 8px);z-index:41;background:var(--card);border:1px solid var(--gold);border-radius:14px;box-shadow:0 16px 36px -18px rgba(0,0,0,.55);padding:6px;display:flex;flex-direction:column;gap:2px}
+.tb-pmenu[hidden]{display:none!important}
+.tb-pmenu .tb-pbtn{min-height:46px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:start;padding:0 12px;display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.tb-pmenu .tb-pbtn:active{background:var(--panel)}
+.tb-pmenu .tb-pbtn.is-on{color:var(--gold)}
 .tb-pbtn.is-on{border-color:var(--gold);color:var(--gold)}
 .tb-qbar{display:flex;align-items:center;gap:8px;margin:10px auto 0;max-width:560px;flex-wrap:wrap;min-height:44px}
 .tb-qbar-search{margin-top:14px}
@@ -656,6 +665,15 @@ body:not(.is-memorial) .tb-share{display:none}
 .tb-pbtn{min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-family:inherit;font-size:12px;
   cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;justify-content:center}
 .tb-player-actions .tb-time{grid-column:1/-1;text-align:center}
+.tb-player{position:relative}
+.tb-more{flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tb-more[aria-expanded="true"]{border-color:var(--gold);color:var(--gold)}
+.tb-reciter{margin:8px 0 0;font-size:11.5px;color:var(--ink-2);text-align:center}
+.tb-pmenu{position:absolute;inset-inline:14px;top:calc(100% - 8px);z-index:41;background:var(--card);border:1px solid var(--gold);border-radius:14px;box-shadow:0 16px 36px -18px rgba(0,0,0,.55);padding:6px;display:flex;flex-direction:column;gap:2px}
+.tb-pmenu[hidden]{display:none!important}
+.tb-pmenu .tb-pbtn{min-height:46px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:start;padding:0 12px;display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.tb-pmenu .tb-pbtn:active{background:var(--panel)}
+.tb-pmenu .tb-pbtn.is-on{color:var(--gold)}
 .tb-pbtn.is-on{border-color:var(--gold);color:var(--gold)}
 .tb-qbar{display:flex;align-items:center;gap:8px;margin:10px auto 0;max-width:560px;flex-wrap:wrap;min-height:44px}
 .tb-qbar-search{margin-top:14px}
@@ -3053,15 +3071,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var html='<div class="tb-player" id="q-player"><div class="tb-player-row">'
       +'<button type="button" class="tb-play" id="q-play" aria-label="تشغيل">▶</button>'
       +'<input class="tb-seek" id="q-seek" type="range" min="0" max="100" value="0" step="0.1">'
-      +'<span class="tb-time" id="q-time">٠:٠٠ / ٠:٠٠</span></div>'
-      +'<div class="tb-player-actions">'
-      +'<button type="button" class="tb-pbtn" id="q-prev">‹ السابقة</button>'
-      +'<button type="button" class="tb-pbtn" id="q-next">التالية ›</button>'
-      +'<button type="button" class="tb-pbtn" id="q-dl">تحميل الصوت</button>'
-      +'<button type="button" class="tb-pbtn" id="q-dlay">تحميل تلاوة الآيات</button>'
-      +'<button type="button" class="tb-pbtn" id="q-hifz">وضع الحفظ</button>'
-      +'<button type="button" class="tb-pbtn" id="q-sleep">مؤقت نوم</button>'
-      +'<span class="tb-time" id="q-note">المنشاوي — مرتّل</span>'
+      +'<span class="tb-time" id="q-time">٠:٠٠ / ٠:٠٠</span>'
+      +'<button type="button" class="tb-more" id="q-more" aria-label="خيارات التلاوة" aria-haspopup="true" aria-expanded="false" aria-controls="q-menu">⋮</button>'
+      +'</div>'
+      +'<p class="tb-reciter" id="q-note">المنشاوي — مرتّل</p>'
+      +'<div class="tb-pmenu" id="q-menu" role="menu" hidden>'
+      +'<button type="button" class="tb-pbtn" id="q-prev" role="menuitem">‹ السابقة</button>'
+      +'<button type="button" class="tb-pbtn" id="q-next" role="menuitem">التالية ›</button>'
+      +'<button type="button" class="tb-pbtn" id="q-dl" role="menuitem">تحميل الصوت</button>'
+      +'<button type="button" class="tb-pbtn" id="q-dlay" role="menuitem">تحميل تلاوة الآيات</button>'
+      +'<button type="button" class="tb-pbtn" id="q-hifz" role="menuitem">وضع الحفظ</button>'
+      +'<button type="button" class="tb-pbtn" id="q-sleep" role="menuitem">مؤقت نوم</button>'
       +'</div></div>';
     return html;
   }
@@ -3219,6 +3239,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         sleepBtn.textContent="نوم "+toAr(m)+":"+(sec<10?"٠":"")+toAr(sec);
       }, 1000);
     };
+    /* ⋮ خيارات التلاوة: بيفتح فوق المحتوى، بيتقفل بأي لمسة بره أو Esc */
+    (function(){
+      var more=document.getElementById("q-more"), menu=document.getElementById("q-menu");
+      if(!more || !menu) return;
+      function close(){ menu.hidden=true; more.setAttribute("aria-expanded","false"); }
+      more.onclick=function(ev){
+        ev.stopPropagation();
+        var willOpen=menu.hidden;
+        menu.hidden=!willOpen;
+        more.setAttribute("aria-expanded", willOpen?"true":"false");
+      };
+      menu.addEventListener("click", function(ev){
+        if(ev.target.closest(".tb-pbtn")) setTimeout(close, 80);
+      });
+      if(!window.__qMenuBound){
+        window.__qMenuBound=true;
+        document.addEventListener("click", function(e){
+          var m=document.getElementById("q-menu"), b=document.getElementById("q-more");
+          if(!m || m.hidden) return;
+          if(m.contains(e.target) || (b && b.contains(e.target))) return;
+          m.hidden=true; if(b) b.setAttribute("aria-expanded","false");
+        });
+        document.addEventListener("keydown", function(e){
+          if(e.key!=="Escape") return;
+          var m=document.getElementById("q-menu"), b=document.getElementById("q-more");
+          if(m && !m.hidden){ m.hidden=true; if(b) b.setAttribute("aria-expanded","false"); }
+        });
+      }
+    })();
     document.getElementById("q-prev").onclick=function(){
       if(ay.on){ if(ay.i>1) playAyah(n, ay.i-1); } else if(n>1) openSurah(n-1);
     };
