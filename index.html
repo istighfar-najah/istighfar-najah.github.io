@@ -2267,15 +2267,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   (function(){
     var card=el("installcard"), go=el("installcard-go"), steps=el("installcard-steps");
     if(!card) return;
-    var standalone = false;
-    try{
-      standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone===true;
-    }catch(e){}
-    if(standalone) return;               /* متثبت خلاص: الكارت مايظهرش */
+    /* هل التطبيق متثبت خلاص؟ بنغطي كل الحالات */
+    function installed(){
+      try{
+        if(window.matchMedia){
+          if(window.matchMedia("(display-mode: standalone)").matches) return "standalone";
+          if(window.matchMedia("(display-mode: fullscreen)").matches) return "fullscreen";
+          if(window.matchMedia("(display-mode: minimal-ui)").matches) return "minimal-ui";
+        }
+      }catch(e){}
+      try{ if(navigator.standalone===true) return "ios"; }catch(e){}
+      try{ if(window.NajahAndroid && typeof window.NajahAndroid.setSchedule==="function") return "apk"; }catch(e){}
+      try{ if(/IstighfarNajah/i.test(navigator.userAgent||"")) return "apk-ua"; }catch(e){}
+      try{ if(getSt("najah-installed","")==="1") return "remembered"; }catch(e){}
+      return "";
+    }
+    var why=installed();
+    if(why){ card.hidden=true; card.setAttribute("data-installed", why); return; }
     card.hidden=false;
     var promptEvent=null;
     window.addEventListener("beforeinstallprompt", function(ev){ ev.preventDefault(); promptEvent=ev; });
-    window.addEventListener("appinstalled", function(){ card.hidden=true; toast("اتثبّت على شاشتك ✓"); });
+    window.addEventListener("appinstalled", function(){
+      card.hidden=true;
+      try{ setSt("najah-installed","1"); }catch(e){}
+      toast("اتثبّت على شاشتك ✓");
+    });
     function manualSteps(){
       var ua=navigator.userAgent||"";
       var ios=/iPad|iPhone|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);

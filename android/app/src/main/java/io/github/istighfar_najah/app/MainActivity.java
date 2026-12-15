@@ -41,6 +41,7 @@ public class MainActivity extends AppCompatActivity {
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
+        s.setUserAgentString(s.getUserAgentString() + " IstighfarNajah/1.3.2");
 
         web.setWebViewClient(new WebViewClient(){
             @Override
