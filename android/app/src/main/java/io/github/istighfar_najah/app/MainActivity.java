@@ -6,6 +6,7 @@ import android.app.AlarmManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.ActivityNotFoundException;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -43,7 +44,32 @@ public class MainActivity extends AppCompatActivity {
         s.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
         s.setUserAgentString(s.getUserAgentString() + " IstighfarNajah/1.3.2");
 
+        web.setDownloadListener((url, ua, cd, mime, len) -> openExternally(url));
         web.setWebViewClient(new WebViewClient(){
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, android.webkit.WebResourceRequest req) {
+                Uri u = req != null ? req.getUrl() : null;
+                if (u == null) return false;
+                String scheme = u.getScheme() == null ? "" : u.getScheme().toLowerCase();
+                String host = u.getHost() == null ? "" : u.getHost().toLowerCase();
+                boolean ours = host.endsWith("istighfar-najah.github.io");
+                if ("http".equals(scheme) || "https".equals(scheme)) {
+                    boolean isDownloadPage = ours && u.getPath() != null && u.getPath().startsWith("/get.html");
+                    boolean isApk = u.getPath() != null && u.getPath().endsWith(".apk");
+                    if (!ours || isDownloadPage || isApk) { openExternally(u.toString()); return true; }
+                    return false;
+                }
+                /* أي scheme تاني (whatsapp: / intent: / tel: / mailto: / market: / sms:) بيتسلّم للأندرويد */
+                if (openExternally(u.toString())) return true;
+                if (scheme.startsWith("whatsapp")) {
+                    String text = u.getQueryParameter("text");
+                    openExternally("https://wa.me/?text=" + Uri.encode(text == null ? "" : text));
+                    return true;
+                }
+                Toast.makeText(MainActivity.this, "مفيش تطبيق على الموبايل يفتح الرابط ده", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+
             @Override
             public void onReceivedError(WebView view, android.webkit.WebResourceRequest req, android.webkit.WebResourceError err) {
                 if (req != null && req.isForMainFrame()) {
@@ -57,6 +83,20 @@ public class MainActivity extends AppCompatActivity {
 
         askNotifications();
         Scheduler.scheduleAll(this);
+    }
+
+    /** بيفتح الرابط بره الويب فيو (متصفح/واتساب/تليفون)، وبيرجّع false لو مفيش تطبيق */
+    private boolean openExternally(String url) {
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+            return true;
+        } catch (ActivityNotFoundException e) {
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     @Override
@@ -136,6 +176,17 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public boolean getNextNotification() { return Schedule.nextNotification(MainActivity.this); }
+
+        @JavascriptInterface
+        public void share(String text, String url) {
+            String body = (text == null ? "" : text) + "\n" + (url == null ? "" : url);
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("text/plain");
+            i.putExtra(Intent.EXTRA_TEXT, body);
+            Intent chooser = Intent.createChooser(i, "مشاركة");
+            chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            try { startActivity(chooser); } catch (Exception ignored) {}
+        }
 
         @JavascriptInterface
         public void stopAdhan() {

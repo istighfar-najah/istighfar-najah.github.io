@@ -2101,8 +2101,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     };
     var INSTALL_MSG="الاستغفار نجاة\n";
     if(visit) visit.onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent(SHARE_MSG+SHARE_URL), "_blank"); };
-    if(install) install.onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent(INSTALL_MSG+SHARE_URL), "_blank"); };
+    var inApp=false;
+    try{ inApp = !!(window.NajahAndroid && window.NajahAndroid.setSchedule) || /IstighfarNajah/i.test(navigator.userAgent||""); }catch(e){}
+    if(install){
+      if(inApp){ install.hidden=true; }
+      else {
+        install.onclick=function(){ window.open("https://istighfar-najah.github.io/get.html", "_blank"); };
+      }
+    }
     if(more) more.onclick=function(){
+      try{ if(window.NajahAndroid && window.NajahAndroid.share){ window.NajahAndroid.share("الاستغفار نجاة", SHARE_URL); return; } }catch(e){}
       if(navigator.share){ navigator.share({title:"الاستغفار نجاة", text:"الاستغفار نجاة", url:SHARE_URL}).catch(function(){}); }
       else { shareNote("المشاركة مش متاحة على المتصفح ده، استخدم واتساب أو انسخ الرابط"); }
     };
