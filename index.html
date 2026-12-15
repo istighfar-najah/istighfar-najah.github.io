@@ -2285,6 +2285,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var why=installed();
     if(why){ card.hidden=true; card.setAttribute("data-installed", why); return; }
     card.hidden=false;
+    /* إعادة الفحص بعد التحميل: الجسر الأصلي أو علامة الـ UA ممكن تبان متأخرة */
+    function recheck(){
+      var w=installed();
+      if(w){ card.hidden=true; card.setAttribute("data-installed", w); }
+    }
+    window.addEventListener("load", recheck);
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) recheck(); });
+    setTimeout(recheck, 800);
     var promptEvent=null;
     window.addEventListener("beforeinstallprompt", function(ev){ ev.preventDefault(); promptEvent=ev; });
     window.addEventListener("appinstalled", function(){
