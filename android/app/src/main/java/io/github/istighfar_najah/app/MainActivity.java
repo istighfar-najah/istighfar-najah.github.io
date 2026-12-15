@@ -82,6 +82,24 @@ public class MainActivity extends AppCompatActivity {
             }
         });
         web.setWebChromeClient(new WebChromeClient(){
+            /** منتقي الملفات (استيراد النسخة الاحتياطية) — من غيره زرار الاستيراد مش بيعمل حاجة جوه التطبيق */
+            @Override
+            public boolean onShowFileChooser(WebView view, android.webkit.ValueCallback<Uri[]> cb,
+                                             android.webkit.WebChromeClient.FileChooserParams params) {
+                if (filePathCallback != null) { try { filePathCallback.onReceiveValue(null); } catch (Exception ignored) {} }
+                filePathCallback = cb;
+                try {
+                    Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("*/*");
+                    startActivityForResult(Intent.createChooser(i, "اختار ملف النسخة الاحتياطية"), REQ_FILE);
+                    return true;
+                } catch (Exception e) {
+                    filePathCallback = null;
+                    return false;
+                }
+            }
+
             /** window.open / target=_blank: بنفتح اللينك بره الويب فيو بدل ما يضيع */
             @Override
             public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, android.os.Message resultMsg) {
@@ -149,6 +167,28 @@ public class MainActivity extends AppCompatActivity {
 
     private final UpdateChecker.DownloadDone dlDone = new UpdateChecker.DownloadDone();
 
+    private static final int REQ_FILE = 501;
+    private android.webkit.ValueCallback<Uri[]> filePathCallback;
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQ_FILE) {
+            Uri[] res = null;
+            if (resultCode == RESULT_OK && data != null) {
+                if (data.getData() != null) res = new Uri[]{ data.getData() };
+                else if (data.getClipData() != null) {
+                    int n = data.getClipData().getItemCount();
+                    res = new Uri[n];
+                    for (int i = 0; i < n; i++) res[i] = data.getClipData().getItemAt(i).getUri();
+                }
+            }
+            if (filePathCallback != null) { try { filePathCallback.onReceiveValue(res); } catch (Exception ignored) {} }
+            filePathCallback = null;
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -161,6 +201,22 @@ public class MainActivity extends AppCompatActivity {
     protected void onDestroy() {
         try { unregisterReceiver(dlDone); } catch (Exception ignored) {}
         super.onDestroy();
+    }
+
+    /** والتطبيق مفتوح: خفض الصوت بيوقف الأذان على طول */
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        if (e != null && e.getKeyCode() == android.view.KeyEvent.KEYCODE_VOLUME_DOWN
+                && e.getAction() == android.view.KeyEvent.ACTION_DOWN && AdhanService.playing) {
+            try {
+                Intent svc = new Intent(this, AdhanService.class);
+                svc.setAction("stop");
+                startService(svc);
+                Toast.makeText(this, "اتوقف الأذان", Toast.LENGTH_SHORT).show();
+            } catch (Exception ignored) {}
+            return true;
+        }
+        return super.dispatchKeyEvent(e);
     }
 
     @Override
@@ -235,15 +291,21 @@ public class MainActivity extends AppCompatActivity {
         @JavascriptInterface
         public boolean getNextNotification() { return Schedule.nextNotification(MainActivity.this); }
 
+        /** بيرجّع true لو قائمة المشاركة اتفتحت فعلاً، عشان الصفحة تعرف تعمل بديل لو فشلت */
         @JavascriptInterface
-        public void share(String text, String url) {
+        public boolean share(String text, String url) {
             String body = (text == null ? "" : text) + "\n" + (url == null ? "" : url);
-            Intent i = new Intent(Intent.ACTION_SEND);
-            i.setType("text/plain");
-            i.putExtra(Intent.EXTRA_TEXT, body);
-            Intent chooser = Intent.createChooser(i, "مشاركة");
-            chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            try { startActivity(chooser); } catch (Exception ignored) {}
+            try {
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType("text/plain");
+                i.putExtra(Intent.EXTRA_TEXT, body);
+                Intent chooser = Intent.createChooser(i, "مشاركة");
+                chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(chooser);
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
         }
 
         @JavascriptInterface

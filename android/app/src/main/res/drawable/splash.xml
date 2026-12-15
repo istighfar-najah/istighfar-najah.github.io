@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- شاشة البداية: أخضر التطبيق + الأيقونة كاملة (مساحة آمنة) + الاسم الذهبي تحتها -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/brand" />
-    <item>
-        <bitmap android:gravity="center" android:src="@drawable/splash_logo" />
+    <item
+        android:bottom="140dp"
+        android:gravity="center">
+        <bitmap android:gravity="center" android:src="@drawable/splash_icon_padded" />
+    </item>
+    <item
+        android:gravity="center"
+        android:top="140dp">
+        <bitmap android:gravity="center" android:src="@drawable/splash_name" />
     </item>
 </layer-list>

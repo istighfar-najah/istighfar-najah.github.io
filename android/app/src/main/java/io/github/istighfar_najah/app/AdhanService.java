@@ -10,14 +10,30 @@ import android.app.NotificationManager;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
+import android.content.BroadcastReceiver;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.database.ContentObserver;
 import android.os.Build;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
+import android.provider.Settings;
 
 /** خدمة أمامية بتشغّل الأذان بصوت عالي (ستريم المنبّه) وبتقفل لوحدها لما يخلص */
 public class AdhanService extends Service {
 
     private MediaPlayer player;
     private static final String CHANNEL = "adhan";
+
+    /** بتقول للأكتيفيتي إن فيه أذان شغال دلوقتي (عشان زرار خفض الصوت) */
+    public static volatile boolean playing = false;
+
+    private ContentObserver volObserver;
+    private BroadcastReceiver volReceiver;
+    private int startVolume = -1;
+    private long lastSelfChange = 0L;
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
@@ -45,6 +61,8 @@ public class AdhanService extends Service {
                 float vol = Schedule.volume(this);
                 player.setVolume(vol, vol);
                 player.start();
+                playing = true;
+                watchVolume();
             } else {
                 stopSelf();
             }
@@ -52,6 +70,56 @@ public class AdhanService extends Service {
             stopSelf();
         }
         return START_NOT_STICKY;
+    }
+
+    /**
+     * الأذان بيتشغّل على ستريم المنبّه (USAGE_ALARM)، فمفتاح الصوت بيتحكم في STREAM_ALARM.
+     * بنراقب الستريم ده، وأول ما ينزل عن مستواه وقت بدء التشغيل بنقفل الأذان.
+     * لو كان على الصفر أصلاً مفيش تغيير يحصل، وساعتها زرار الإيقاف في الإشعار هو البديل.
+     */
+    private void watchVolume() {
+        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+        if (am == null) return;
+        try { startVolume = am.getStreamVolume(AudioManager.STREAM_ALARM); } catch (Exception e) { startVolume = -1; }
+        if (startVolume <= 0) return;
+        try {
+            volObserver = new ContentObserver(new Handler(Looper.getMainLooper())) {
+                @Override public void onChange(boolean selfChange) { checkVolume(); }
+            };
+            ContentResolver cr = getContentResolver();
+            cr.registerContentObserver(Settings.System.CONTENT_URI, true, volObserver);
+        } catch (Exception ignored) {}
+        try {
+            volReceiver = new BroadcastReceiver() {
+                @Override public void onReceive(Context ctx, Intent it) {
+                    int stream = it.getIntExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", -1);
+                    if (stream == AudioManager.STREAM_ALARM) checkVolume();
+                }
+            };
+            IntentFilter f = new IntentFilter("android.media.VOLUME_CHANGED_ACTION");
+            if (Build.VERSION.SDK_INT >= 33) registerReceiver(volReceiver, f, Context.RECEIVER_EXPORTED);
+            else registerReceiver(volReceiver, f);
+        } catch (Exception ignored) {}
+    }
+
+    private void checkVolume() {
+        if (System.currentTimeMillis() - lastSelfChange < 700) return;   /* تغيير جاي من عندنا */
+        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+        if (am == null || startVolume < 0) return;
+        try {
+            int now = am.getStreamVolume(AudioManager.STREAM_ALARM);
+            if (now < startVolume) {
+                lastSelfChange = System.currentTimeMillis();
+                stopSelf();
+            }
+        } catch (Exception ignored) {}
+    }
+
+    private void unwatchVolume() {
+        try { if (volObserver != null) getContentResolver().unregisterContentObserver(volObserver); } catch (Exception ignored) {}
+        volObserver = null;
+        try { if (volReceiver != null) unregisterReceiver(volReceiver); } catch (Exception ignored) {}
+        volReceiver = null;
     }
 
     /** لو الموبايل صامت أو في وضع عدم الإزعاج، والاختيار إننا نحترم ده، يبقى إشعار بس */
@@ -127,6 +195,8 @@ public class AdhanService extends Service {
 
     @Override
     public void onDestroy() {
+        playing = false;
+        unwatchVolume();
         if (player != null) {
             try { if (player.isPlaying()) player.stop(); } catch (Exception ignored) {}
             player.release();
