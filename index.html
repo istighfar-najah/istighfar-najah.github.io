@@ -1194,11 +1194,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var jd=julian(date.getFullYear(),date.getMonth()+1,date.getDate())-lng/(15*24);
     var sp=sunPos(jd), dec=sp.dec, eqt=sp.eqt, tz=-date.getTimezoneOffset()/60;
     function T(a){ var c=(-snd(a)-snd(dec)*snd(lat))/(csd(dec)*csd(lat)); if(c>1||c<-1) return null; return Math.acos(c)*R2D/15; }
-    function asrT(f){ var ang=Math.atan(1/(f+tnd(Math.abs(lat-dec))))*R2D; return T(ang); }
+    /* العصر: ارتفاع الشمس موجب، فبنستخدم sin(الارتفاع) مش سالبها */
+    function asrT(f){
+      var alt=Math.atan(1/(f+tnd(Math.abs(lat-dec))));
+      var c=(Math.sin(alt)-snd(dec)*snd(lat))/(csd(dec)*csd(lat));
+      if(c>1||c<-1) return null;
+      return Math.acos(c)*R2D/15;
+    }
     var noon=12+tz-lng/15-eqt;
     var t={}; var fajr=T(19.5), rise=T(0.833), asr=asrT(1), isha=T(17.5);
     var base=new Date(date.getFullYear(),date.getMonth(),date.getDate());
-    function at(h){ if(h===null) return null; var ms=base.getTime()+h*3600*1000; return new Date(ms); }
+    /* بنقرّب لفوق للدقيقة اللي بعدها: الأذان مايصحّش قبل الوقت الحقيقي */
+    function at(h){ if(h===null) return null; var ms=base.getTime()+h*3600*1000; return new Date(Math.ceil(ms/60000)*60000); }
     t.fajr=at(noon-fajr); t.sunrise=at(noon-rise); t.dhuhr=at(noon+1/60);
     t.asr=at(noon+asr); t.maghrib=at(noon+rise); t.isha=at(noon+isha);
     try{
