@@ -3781,6 +3781,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         progSet(cur.b.id, parseInt(pn,10)||1);
       },700);
     },{passive:true});
+    try{ window.__bkRoot=function(){ backToGrid(); }; }catch(e){}
     function backToGrid(){
       cur=null;
       var gv=document.getElementById("hd-gridview"), rv=document.getElementById("bk-view");
@@ -4408,6 +4409,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         updState("new","في نسخة جديدة من الموقع، بنثبّتها دلوقتي…");
         try{ sessionStorage.setItem("najah-updating","1"); sessionStorage.setItem(UPD_DONE_KEY,"1"); }catch(e){}
         updFlush();
+        /* نحفظ مكان المستخدم قبل الريلود عشان مايرجعش للرئيسية */
+        try{
+          var act=document.querySelector(".tb-sec.is-active");
+          sessionStorage.setItem("najah-reload-sec", act? act.id.replace(/^sec-/,"") : "home");
+          sessionStorage.setItem("najah-reload-y", String(Math.round(window.scrollY||0)));
+        }catch(e){}
         setTimeout(function(){
           try{ web.w.postMessage({type:"skip-waiting"}); }catch(e){ location.reload(); }
           setTimeout(function(){ location.reload(); }, 2500);
@@ -4433,6 +4440,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       updState("err","حصلت مشكلة في المراجعة، حاول تاني.");
     });
   }
+  /* رجوع لنفس التبويب والموضع بعد ريلود التحديث */
+  (function(){
+    try{
+      var sec=sessionStorage.getItem("najah-reload-sec");
+      if(sec){
+        sessionStorage.removeItem("najah-reload-sec");
+        var y=parseInt(sessionStorage.getItem("najah-reload-y")||"0",10);
+        sessionStorage.removeItem("najah-reload-y");
+        setTimeout(function(){ try{ showSec(sec); }catch(e){} setTimeout(function(){ try{ window.scrollTo(0,y||0); }catch(e){} }, 120); }, 350);
+      }
+    }catch(e){}
+  })();
   (function updInit(){
     var btn=updEl("upd-btn"); if(!btn) return;
     UPD.nat=updNat();
@@ -5745,6 +5764,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(sec==="hadith"){
       var rv=document.getElementById("hd-readview");
       if(rv && !rv.hidden && window.__hdCurBook){ var id=null; try{ id=window.__hdCurBook(); }catch(e){} if(id) o.b=id; }
+      var bv=document.getElementById("bk-view");
+      if(bv && !bv.hidden){ var bt=document.getElementById("bk-title"); o.m=(bt && bt.textContent.trim())? bt.textContent.trim() : "bk"; }
     }
     var ac=null; try{ ac=window.__acatState? window.__acatState() : null; }catch(e){}
     if(ac && ac.sec && sec===ac.sec) o.a={s:ac.sec, i:ac.i};
@@ -5753,7 +5774,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function key(o){
     if(!o) return "";
     var q=o.q? (o.q.k+":"+(o.q.p||"")+":"+(o.q.q||"")) : "";
-    return o.s+"|"+q+"|"+(o.b||"")+"|"+(o.a? o.a.s+":"+o.a.i : "");
+    return o.s+"|"+q+"|"+(o.b||"")+"|"+(o.m||"")+"|"+(o.a? o.a.s+":"+o.a.i : "");
   }
   function save(){ try{ sessionStorage.setItem(KEY, JSON.stringify(HIST.slice(-20))); }catch(e){} }
 
@@ -5772,8 +5793,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(o.a && window.__openDhikr){ showSec(o.a.s); window.__openDhikr(o.a.s, o.a.i); }
       else if(o.s==="hadith"){
         showSec("hadith");
-        if(o.b && window.__hdOpenBook){ window.__hdOpenBook(o.b); }
-        else if(window.__ilmRoot){ window.__ilmRoot(); }
+        if(o.m && window.__najahBooks){ try{ window.__bkRoot(); }catch(e){} window.__najahBooks.open(o.m); }
+        else if(o.b && window.__hdOpenBook){ window.__hdOpenBook(o.b); }
+        else {
+          /* الخروج من أي كتاب (كتب الحديث أو المتون) لازم يرجع لفهرس الكتب */
+          try{ if(window.__bkRoot) window.__bkRoot(); }catch(e){}
+          try{ if(window.__ilmRoot) window.__ilmRoot(); }catch(e){}
+        }
       }
       else if(o.q && o.s==="quran" && window.__qNav){ showSec("quran"); window.__qNav.go(o.q); }
       else { try{ if(window.__closeDhikr) window.__closeDhikr(); }catch(e){} showSec(o.s); }
@@ -5900,7 +5926,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if(!on) return; on=false;
         var t2=e.changedTouches[0], dx=t2.clientX-x0, dy=t2.clientY-y0;
         if(Math.abs(dx)<45 || Math.abs(dx)<Math.abs(dy)*1.3) return;
-        go(idx + (dx<0? 1 : -1));
+        go(idx + (dx>0? 1 : -1));   /* سحب لليمين = الصفحة اللي بعدها، زي المصحف */
       }, {passive:true});
       wrap.addEventListener("click", function(e){
         if(e.target.closest && e.target.closest("button,a,h4")) return;
