@@ -5515,6 +5515,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     });
     var s2=q.surahs[first.n-1];
+    /* لو فيه سورة بتتقرأ دلوقتي وهي على نفس الصفحة، المشغّل يتمركز عليها بدل أول سورة في الصفحة */
+    try{
+      if(ay && ay.on && ay.s){
+        var gs=gIndexOf(ay.s,1), gEnd=(p<604)?PAGES.starts[String(p+1)]:6236;
+        if(gs>=PAGES.starts[String(p)] && gs<gEnd) s2=q.surahs[ay.s-1];
+      }
+    }catch(e){}
     var old=document.getElementById("q-player"); if(old) old.remove();
     /* في عرض صفحة المصحف منسيبش المشغّل فوق الصفحة: الصفحة لازم تبان كاملة */
     var isMp=!!(MFL && MFL[String(p)]);
