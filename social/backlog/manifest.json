@@ -10,7 +10,7 @@
     "audio_codec": "AAC 160k",
     "vertical": "9:16"
   },
-  "count": 31,
+  "count": 32,
   "videos": [
     {
       "file": "social/backlog/01-ayah-ar-rad-28.mp4",
@@ -426,6 +426,18 @@
       "duration_seconds": 28.49,
       "size_bytes": 1458527,
       "caption": "ذكر: أمسينا على فطرة الإسلام\nحصن المسلم (القحطاني) — الذكر ٩٠، ص٦٥ · أحمد 3/ 406 و 407 وابن السني في عمل اليوم والليلة برقم 34 وانظر: صحيح الجامع 4/ 209.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+      "published": false
+    },
+    {
+      "file": "social/long/ruqyah-full.mp4",
+      "filename": "ruqyah-full.mp4",
+      "type": "long",
+      "title": "الرقية الشرعية كاملة",
+      "reference": "الفاتحة ١-٧ · البقرة ٢٥٥ · البقرة ٢٨٥-٢٨٦ · الإخلاص · الفلق · الناس · من أذكار الصباح والمساء",
+      "text": "",
+      "duration_seconds": 343.47,
+      "size_bytes": 11104988,
+      "caption": "الرقية الشرعية كاملة، من داخل تطبيق «الاستغفار نجاة».",
       "published": false
     }
   ]
