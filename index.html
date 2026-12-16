@@ -361,6 +361,8 @@ body.is-adhkar #adhkar-top{display:none!important}
 [data-bg="charcoal"]{--zk-bg:#1b1f1d;--zk-ink:#ece7da;--zk-ink-2:#a8b0aa;--zk-line:rgba(236,231,218,.16)}
 *{box-sizing:border-box}
 html{margin:0;padding:0;background:#0f2018;min-height:100%}
+html[data-fs="s"] body{zoom:.93}
+html[data-fs="l"] body{zoom:1.08}
 body{margin:0;padding:0;background:var(--page);color:var(--ink);-webkit-text-size-adjust:100%;
   font-family:var(--ui);line-height:1.85;overflow-x:hidden;
   transition:background 200ms ease,color 200ms ease}
@@ -420,6 +422,7 @@ body.is-memorial .tb-shared,body.is-memorial .tb-name-row{display:none}
 body:not(.is-home) .tb-shared{display:none}
 body:not(.is-home) .tb-name-row{display:none}
 #sec-memorial{padding-top:8px}
+.tb-time-ar{font-family:inherit;font-size:12.5px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);direction:rtl}
 .tb-social{max-width:520px;margin:18px auto 0;padding:14px 14px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
 .tb-social-h{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--ink-2);text-align:center}
 .tb-social-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 10px}
@@ -1315,9 +1318,9 @@ body.is-adhkar #adhkar-top{display:none!important}
 <p class="tb-sheet-note2" id="off-state">بيتحضّر للعمل بدون إنترنت…</p>
 <p class="tb-sheet-label">التنبيهات</p>
 <div class="tb-notif" id="notif-box">
-<div class="tb-notif-row"><label><input type="checkbox" id="nt-sabah"> أذكار الصباح</label><input type="time" id="nt-sabah-t" value="06:30"></div>
-<div class="tb-notif-row"><label><input type="checkbox" id="nt-masa"> أذكار المساء</label><input type="time" id="nt-masa-t" value="17:30"></div>
-<div class="tb-notif-row"><label><input type="checkbox" id="nt-daily"> حديث اليوم</label><input type="time" id="nt-daily-t" value="09:00"></div>
+<div class="tb-notif-row"><label><input type="checkbox" id="nt-sabah"> أذكار الصباح</label><select class="tb-time-ar" id="nt-sabah-t"><option value="00:00">١٢:٠٠ ص</option><option value="00:30">١٢:٣٠ ص</option><option value="01:00">١:٠٠ ص</option><option value="01:30">١:٣٠ ص</option><option value="02:00">٢:٠٠ ص</option><option value="02:30">٢:٣٠ ص</option><option value="03:00">٣:٠٠ ص</option><option value="03:30">٣:٣٠ ص</option><option value="04:00">٤:٠٠ ص</option><option value="04:30">٤:٣٠ ص</option><option value="05:00">٥:٠٠ ص</option><option value="05:30">٥:٣٠ ص</option><option value="06:00">٦:٠٠ ص</option><option value="06:30" selected>٦:٣٠ ص</option><option value="07:00">٧:٠٠ ص</option><option value="07:30">٧:٣٠ ص</option><option value="08:00">٨:٠٠ ص</option><option value="08:30">٨:٣٠ ص</option><option value="09:00">٩:٠٠ ص</option><option value="09:30">٩:٣٠ ص</option><option value="10:00">١٠:٠٠ ص</option><option value="10:30">١٠:٣٠ ص</option><option value="11:00">١١:٠٠ ص</option><option value="11:30">١١:٣٠ ص</option><option value="12:00">١٢:٠٠ م</option><option value="12:30">١٢:٣٠ م</option><option value="13:00">١:٠٠ م</option><option value="13:30">١:٣٠ م</option><option value="14:00">٢:٠٠ م</option><option value="14:30">٢:٣٠ م</option><option value="15:00">٣:٠٠ م</option><option value="15:30">٣:٣٠ م</option><option value="16:00">٤:٠٠ م</option><option value="16:30">٤:٣٠ م</option><option value="17:00">٥:٠٠ م</option><option value="17:30">٥:٣٠ م</option><option value="18:00">٦:٠٠ م</option><option value="18:30">٦:٣٠ م</option><option value="19:00">٧:٠٠ م</option><option value="19:30">٧:٣٠ م</option><option value="20:00">٨:٠٠ م</option><option value="20:30">٨:٣٠ م</option><option value="21:00">٩:٠٠ م</option><option value="21:30">٩:٣٠ م</option><option value="22:00">١٠:٠٠ م</option><option value="22:30">١٠:٣٠ م</option><option value="23:00">١١:٠٠ م</option><option value="23:30">١١:٣٠ م</option></select></div>
+<div class="tb-notif-row"><label><input type="checkbox" id="nt-masa"> أذكار المساء</label><select class="tb-time-ar" id="nt-masa-t"><option value="00:00">١٢:٠٠ ص</option><option value="00:30">١٢:٣٠ ص</option><option value="01:00">١:٠٠ ص</option><option value="01:30">١:٣٠ ص</option><option value="02:00">٢:٠٠ ص</option><option value="02:30">٢:٣٠ ص</option><option value="03:00">٣:٠٠ ص</option><option value="03:30">٣:٣٠ ص</option><option value="04:00">٤:٠٠ ص</option><option value="04:30">٤:٣٠ ص</option><option value="05:00">٥:٠٠ ص</option><option value="05:30">٥:٣٠ ص</option><option value="06:00">٦:٠٠ ص</option><option value="06:30">٦:٣٠ ص</option><option value="07:00">٧:٠٠ ص</option><option value="07:30">٧:٣٠ ص</option><option value="08:00">٨:٠٠ ص</option><option value="08:30">٨:٣٠ ص</option><option value="09:00">٩:٠٠ ص</option><option value="09:30">٩:٣٠ ص</option><option value="10:00">١٠:٠٠ ص</option><option value="10:30">١٠:٣٠ ص</option><option value="11:00">١١:٠٠ ص</option><option value="11:30">١١:٣٠ ص</option><option value="12:00">١٢:٠٠ م</option><option value="12:30">١٢:٣٠ م</option><option value="13:00">١:٠٠ م</option><option value="13:30">١:٣٠ م</option><option value="14:00">٢:٠٠ م</option><option value="14:30">٢:٣٠ م</option><option value="15:00">٣:٠٠ م</option><option value="15:30">٣:٣٠ م</option><option value="16:00">٤:٠٠ م</option><option value="16:30">٤:٣٠ م</option><option value="17:00">٥:٠٠ م</option><option value="17:30" selected>٥:٣٠ م</option><option value="18:00">٦:٠٠ م</option><option value="18:30">٦:٣٠ م</option><option value="19:00">٧:٠٠ م</option><option value="19:30">٧:٣٠ م</option><option value="20:00">٨:٠٠ م</option><option value="20:30">٨:٣٠ م</option><option value="21:00">٩:٠٠ م</option><option value="21:30">٩:٣٠ م</option><option value="22:00">١٠:٠٠ م</option><option value="22:30">١٠:٣٠ م</option><option value="23:00">١١:٠٠ م</option><option value="23:30">١١:٣٠ م</option></select></div>
+<div class="tb-notif-row"><label><input type="checkbox" id="nt-daily"> حديث اليوم</label><select class="tb-time-ar" id="nt-daily-t"><option value="00:00">١٢:٠٠ ص</option><option value="00:30">١٢:٣٠ ص</option><option value="01:00">١:٠٠ ص</option><option value="01:30">١:٣٠ ص</option><option value="02:00">٢:٠٠ ص</option><option value="02:30">٢:٣٠ ص</option><option value="03:00">٣:٠٠ ص</option><option value="03:30">٣:٣٠ ص</option><option value="04:00">٤:٠٠ ص</option><option value="04:30">٤:٣٠ ص</option><option value="05:00">٥:٠٠ ص</option><option value="05:30">٥:٣٠ ص</option><option value="06:00">٦:٠٠ ص</option><option value="06:30">٦:٣٠ ص</option><option value="07:00">٧:٠٠ ص</option><option value="07:30">٧:٣٠ ص</option><option value="08:00">٨:٠٠ ص</option><option value="08:30">٨:٣٠ ص</option><option value="09:00" selected>٩:٠٠ ص</option><option value="09:30">٩:٣٠ ص</option><option value="10:00">١٠:٠٠ ص</option><option value="10:30">١٠:٣٠ ص</option><option value="11:00">١١:٠٠ ص</option><option value="11:30">١١:٣٠ ص</option><option value="12:00">١٢:٠٠ م</option><option value="12:30">١٢:٣٠ م</option><option value="13:00">١:٠٠ م</option><option value="13:30">١:٣٠ م</option><option value="14:00">٢:٠٠ م</option><option value="14:30">٢:٣٠ م</option><option value="15:00">٣:٠٠ م</option><option value="15:30">٣:٣٠ م</option><option value="16:00">٤:٠٠ م</option><option value="16:30">٤:٣٠ م</option><option value="17:00">٥:٠٠ م</option><option value="17:30">٥:٣٠ م</option><option value="18:00">٦:٠٠ م</option><option value="18:30">٦:٣٠ م</option><option value="19:00">٧:٠٠ م</option><option value="19:30">٧:٣٠ م</option><option value="20:00">٨:٠٠ م</option><option value="20:30">٨:٣٠ م</option><option value="21:00">٩:٠٠ م</option><option value="21:30">٩:٣٠ م</option><option value="22:00">١٠:٠٠ م</option><option value="22:30">١٠:٣٠ م</option><option value="23:00">١١:٠٠ م</option><option value="23:30">١١:٣٠ م</option></select></div>
 <div class="tb-notif-row"><label><input type="checkbox" id="nt-prayer"> تنبيه قبل الصلاة</label><select id="nt-before"><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option></select></div>
 <button type="button" class="tb-loc-btn" id="nt-ask">تفعيل الإشعارات</button>
 <p class="tb-sheet-note2" id="nt-state">التنبيهات بتشتغل والتطبيق مفتوح أو في الخلفية. على أندرويد لازم تضيف التطبيق للشاشة الرئيسية وتسمح بالإشعارات.</p>
@@ -1360,8 +1363,8 @@ body.is-adhkar #adhkar-top{display:none!important}
 <button type="button" class="tb-loc-btn" id="pr-off-reset">رجّع كل الدقايق صفر</button>
 <p class="tb-sheet-label">تذكير الورد والختمة</p>
 <div class="tb-notif">
-<div class="tb-notif-row"><label><input type="checkbox" id="rem-wird"> تذكير الورد اليومي</label><input type="time" id="rem-wird-t" value="20:00"></div>
-<div class="tb-notif-row"><label><input type="checkbox" id="rem-khatma"> تذكير الختمة</label><input type="time" id="rem-khatma-t" value="21:00"></div>
+<div class="tb-notif-row"><label><input type="checkbox" id="rem-wird"> تذكير الورد اليومي</label><select class="tb-time-ar" id="rem-wird-t"><option value="00:00">١٢:٠٠ ص</option><option value="00:30">١٢:٣٠ ص</option><option value="01:00">١:٠٠ ص</option><option value="01:30">١:٣٠ ص</option><option value="02:00">٢:٠٠ ص</option><option value="02:30">٢:٣٠ ص</option><option value="03:00">٣:٠٠ ص</option><option value="03:30">٣:٣٠ ص</option><option value="04:00">٤:٠٠ ص</option><option value="04:30">٤:٣٠ ص</option><option value="05:00">٥:٠٠ ص</option><option value="05:30">٥:٣٠ ص</option><option value="06:00">٦:٠٠ ص</option><option value="06:30">٦:٣٠ ص</option><option value="07:00">٧:٠٠ ص</option><option value="07:30">٧:٣٠ ص</option><option value="08:00">٨:٠٠ ص</option><option value="08:30">٨:٣٠ ص</option><option value="09:00">٩:٠٠ ص</option><option value="09:30">٩:٣٠ ص</option><option value="10:00">١٠:٠٠ ص</option><option value="10:30">١٠:٣٠ ص</option><option value="11:00">١١:٠٠ ص</option><option value="11:30">١١:٣٠ ص</option><option value="12:00">١٢:٠٠ م</option><option value="12:30">١٢:٣٠ م</option><option value="13:00">١:٠٠ م</option><option value="13:30">١:٣٠ م</option><option value="14:00">٢:٠٠ م</option><option value="14:30">٢:٣٠ م</option><option value="15:00">٣:٠٠ م</option><option value="15:30">٣:٣٠ م</option><option value="16:00">٤:٠٠ م</option><option value="16:30">٤:٣٠ م</option><option value="17:00">٥:٠٠ م</option><option value="17:30">٥:٣٠ م</option><option value="18:00">٦:٠٠ م</option><option value="18:30">٦:٣٠ م</option><option value="19:00">٧:٠٠ م</option><option value="19:30">٧:٣٠ م</option><option value="20:00" selected>٨:٠٠ م</option><option value="20:30">٨:٣٠ م</option><option value="21:00">٩:٠٠ م</option><option value="21:30">٩:٣٠ م</option><option value="22:00">١٠:٠٠ م</option><option value="22:30">١٠:٣٠ م</option><option value="23:00">١١:٠٠ م</option><option value="23:30">١١:٣٠ م</option></select></div>
+<div class="tb-notif-row"><label><input type="checkbox" id="rem-khatma"> تذكير الختمة</label><select class="tb-time-ar" id="rem-khatma-t"><option value="00:00">١٢:٠٠ ص</option><option value="00:30">١٢:٣٠ ص</option><option value="01:00">١:٠٠ ص</option><option value="01:30">١:٣٠ ص</option><option value="02:00">٢:٠٠ ص</option><option value="02:30">٢:٣٠ ص</option><option value="03:00">٣:٠٠ ص</option><option value="03:30">٣:٣٠ ص</option><option value="04:00">٤:٠٠ ص</option><option value="04:30">٤:٣٠ ص</option><option value="05:00">٥:٠٠ ص</option><option value="05:30">٥:٣٠ ص</option><option value="06:00">٦:٠٠ ص</option><option value="06:30">٦:٣٠ ص</option><option value="07:00">٧:٠٠ ص</option><option value="07:30">٧:٣٠ ص</option><option value="08:00">٨:٠٠ ص</option><option value="08:30">٨:٣٠ ص</option><option value="09:00">٩:٠٠ ص</option><option value="09:30">٩:٣٠ ص</option><option value="10:00">١٠:٠٠ ص</option><option value="10:30">١٠:٣٠ ص</option><option value="11:00">١١:٠٠ ص</option><option value="11:30">١١:٣٠ ص</option><option value="12:00">١٢:٠٠ م</option><option value="12:30">١٢:٣٠ م</option><option value="13:00">١:٠٠ م</option><option value="13:30">١:٣٠ م</option><option value="14:00">٢:٠٠ م</option><option value="14:30">٢:٣٠ م</option><option value="15:00">٣:٠٠ م</option><option value="15:30">٣:٣٠ م</option><option value="16:00">٤:٠٠ م</option><option value="16:30">٤:٣٠ م</option><option value="17:00">٥:٠٠ م</option><option value="17:30">٥:٣٠ م</option><option value="18:00">٦:٠٠ م</option><option value="18:30">٦:٣٠ م</option><option value="19:00">٧:٠٠ م</option><option value="19:30">٧:٣٠ م</option><option value="20:00">٨:٠٠ م</option><option value="20:30">٨:٣٠ م</option><option value="21:00" selected>٩:٠٠ م</option><option value="21:30">٩:٣٠ م</option><option value="22:00">١٠:٠٠ م</option><option value="22:30">١٠:٣٠ م</option><option value="23:00">١١:٠٠ م</option><option value="23:30">١١:٣٠ م</option></select></div>
 <div class="tb-notif-row"><label><input type="checkbox" id="rem-sabah"> أذكار الصباح</label><input type="time" id="rem-sabah-t" value="06:30"></div>
 <div class="tb-notif-row"><label><input type="checkbox" id="rem-masa"> أذكار المساء</label><input type="time" id="rem-masa-t" value="17:30"></div>
 <p class="tb-sheet-note2" id="rem-state">التذكير بيوصل والتطبيق مفتوح أو في الخلفية. لو قفلت التطبيق مش هيوصل، ده حد المتصفح.</p>
@@ -1436,6 +1439,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function el(id){ return document.getElementById(id); }
   function num(n){ return toAr(n); }
   function toAr(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  function arDigits(s){ return String(s).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   /* تنسيق عرض لنصوص الأذكار: بنصلّح علامات الترقيم الناتجة عن المصدر من غير ما نلمس أي كلمة */
   function zkFmt(s){
@@ -1575,7 +1579,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         + '<span class="tb-zk-text">'+zkFmt(esc(it.text))+'</span>'
         + (it.note ? '<span class="tb-zk-note">'+esc(it.note)+'</span>' : '')
         + (it.repNote ? '<span class="tb-zk-repn">'+esc(it.repNote)+'</span>' : '')
-        + (it.ref ? '<span class="tb-zk-ref">'+esc(it.ref)+'</span>' : '')
+        + (it.ref ? '<span class="tb-zk-ref">'+esc(arDigits(String(it.ref).replace(/\s*\/\s*/g,'/').replace(/(\d)\s+(?=\d)/g,'$1 ')))+'</span>' : '')
         + '</button>'
         + '<div class="tb-zk-foot">'
         + '<span class="tb-zk-prog">'+num(0)+"/"+num(it.repeat)+'</span>'
@@ -1727,7 +1731,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     queue({s:meta.sec, i:key, n:1, l:meta.label});
     saveCounts(); bumpWird(1);
     renderCard(key); renderSession();
-    try{ if(navigator.vibrate) navigator.vibrate(10); }catch(e){}
+    try{ haptic(10); }catch(e){}
     if(itemCount[key] >= meta.rep){ try{ autoAdvance(key); }catch(e){} }
   }
   /* أول ما عدّاد الذكر يخلص، نروح للذكر اللي بعده لوحده — مرة واحدة بس */
@@ -1918,7 +1922,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var b=e.target.closest?e.target.closest("[data-p]"):null;
       if(!b) return;
       slToggle(b.getAttribute("data-p"));
-      try{ if(navigator.vibrate) navigator.vibrate(8); }catch(err){}
+      try{ haptic(8); }catch(e){}
     });
     slRender();
     setInterval(slRender, 60000);
@@ -2144,7 +2148,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var b=el("salah-btn"); if(!b) return;
     b.addEventListener("click", function(){
       var n=salahN()+1; setSt(SALAH_KEY, String(n)); renderSalah();
-      if(navigator.vibrate){ try{ navigator.vibrate(8); }catch(e){} }
+      haptic(8)
       queue({s:"tasbih", i:"salahn", n:1, l:"صلّ على النبي"});
       flush(false);
     });
@@ -2212,6 +2216,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------- الاهتزاز وحجم الخط ---------- */
   var HAP_KEY="najah-haptics", FS_KEY="najah-fs";
+  /* حجم الخط بقى عام: zoom على body بيأثر على كل النصوص المقروءة */
   function haptic(ms){ try{ if(getSt(HAP_KEY,"1")==="1" && navigator.vibrate) navigator.vibrate(ms||8); }catch(e){} }
   function applyFs(v){ document.documentElement.setAttribute("data-fs", v||"m");
     var seg=document.querySelector('[data-group="fs"]');
@@ -2279,7 +2284,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var sp=chSpec();
     if(k!=="*" && k!==sp.key) return;
     var o=chGet(); o.n=(o.n||0)+1; setSt(CH_KEY, JSON.stringify(o)); chRender();
-    try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){}
+    try{ haptic(8); }catch(e){}
   }
   function chRender(){
     var sp=chSpec(), o=chGet(), n=(o.n||0);
@@ -2585,7 +2590,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       o.lastDay=today;
       khSet(o); khRender();
       toast("تم تسجيل "+num(portion)+" صفحة النهاردة ✓");
-      try{ if(navigator.vibrate) navigator.vibrate(15); }catch(e){}
+      try{ haptic(15); }catch(e){}
     };
     Array.prototype.forEach.call(document.querySelectorAll("#kh-choices [data-kh]"), function(b){
       b.onclick=function(){ var o=khGet(); o.perDay=parseInt(b.getAttribute("data-kh"),10)||20; o.target=""; o.targetLabel=""; khSet(o); khRender(); };
@@ -4148,7 +4153,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       queue({s:"tasbih", i:k, n:1, l:TASBIH[k]});
       saveCounts(); bumpWird(k);
       renderTasbih(true); renderSession();
-      try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+      try{ haptic(12); }catch(e){}
     });
   });
   el("reset").addEventListener("click", function(){
