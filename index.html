@@ -7,6 +7,17 @@
 <meta name="description" content="الاستغفار نجاة: أذكار وقرآن ومواقيت صلاة تعمل بدون إنترنت.">
 <meta name="theme-color" content="#0f2018">
 <style>html,body{background:#0f2018;color-scheme:dark}
+#sec-ruqya{padding-top:8px}
+.tb-playall{display:block;width:100%;max-width:520px;margin:6px auto 4px;min-height:48px;border-radius:16px;border:0;background:var(--gold);color:#12261f;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.tb-rq-note{max-width:520px;margin:6px auto 10px;font-size:11.5px;line-height:1.7;color:var(--ink-2);text-align:center;min-height:18px}
+#rq-list{max-width:520px;margin:0 auto}
+.rq-card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.rq-hd{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.rq-n{width:22px;height:22px;border-radius:50%;background:rgba(201,162,39,.16);color:var(--gold);font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.rq-t{font-weight:700;font-size:13.5px;color:var(--ink)}
+.rq-r{font-size:10.5px;color:var(--ink-2);margin-inline-start:auto}
+.rq-x{font-family:"Amiri",serif;font-size:17px;line-height:2.05;margin:2px 0 0;color:var(--ink);text-align:justify}
+
 #sec-quran.is-active ~ .tb-shared{display:none}
 .tb-player{margin:8px 0 12px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
 .tb-player-row{display:flex;align-items:center;gap:10px}
@@ -422,6 +433,11 @@ body.is-memorial .tb-shared,body.is-memorial .tb-name-row{display:none}
 body:not(.is-home) .tb-shared{display:none}
 body:not(.is-home) .tb-name-row{display:none}
 #sec-memorial{padding-top:8px}
+.tb-ruqya-box{max-width:520px;margin:16px auto 0;padding:13px 14px;border-radius:18px;border:1px solid rgba(201,162,39,.35);background:var(--card);display:flex;align-items:center;gap:12px}
+.tb-ruqya-txt{display:flex;flex-direction:column;gap:3px}
+.tb-ruqya-txt b{font-size:14px;color:var(--ink)}
+.tb-ruqya-txt span{font-size:11px;color:var(--ink-2)}
+.tb-ruqya-go{margin-inline-start:auto;min-height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--gold);color:#12261f;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
 .tb-time-ar{font-family:inherit;font-size:12.5px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);direction:rtl}
 .tb-social{max-width:520px;margin:18px auto 0;padding:14px 14px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
 .tb-social-h{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--ink-2);text-align:center}
@@ -881,6 +897,17 @@ body:not(.is-memorial) .tb-share{display:none}
   .tb-tap{width:min(52vw,236px)}.tb-tab{flex:1 1 0;font-size:13.5px;padding:7px 13px}.tb-zk-text{font-size:18px}}
 @media (min-width:768px){.tb-lead{font-size:15.5px;max-width:36ch}.tb-dua{font-size:18.5px}.tb-names{font-size:36px}}
 
+#sec-ruqya{padding-top:8px}
+.tb-playall{display:block;width:100%;max-width:520px;margin:6px auto 4px;min-height:48px;border-radius:16px;border:0;background:var(--gold);color:#12261f;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.tb-rq-note{max-width:520px;margin:6px auto 10px;font-size:11.5px;line-height:1.7;color:var(--ink-2);text-align:center;min-height:18px}
+#rq-list{max-width:520px;margin:0 auto}
+.rq-card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.rq-hd{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.rq-n{width:22px;height:22px;border-radius:50%;background:rgba(201,162,39,.16);color:var(--gold);font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.rq-t{font-weight:700;font-size:13.5px;color:var(--ink)}
+.rq-r{font-size:10.5px;color:var(--ink-2);margin-inline-start:auto}
+.rq-x{font-family:"Amiri",serif;font-size:17px;line-height:2.05;margin:2px 0 0;color:var(--ink);text-align:justify}
+
 #sec-quran.is-active ~ .tb-shared{display:none}
 .tb-player{margin:8px 0 12px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
 .tb-player-row{display:flex;align-items:center;gap:10px}
@@ -1246,6 +1273,13 @@ body.is-adhkar #adhkar-top{display:none!important}
 <div class="tb-hd-search"><input id="us-q" type="search" placeholder="ابحث في القرآن والحديث والأذكار…" aria-label="بحث موحّد"><button type="button" class="tb-loc-btn" id="us-go" style="flex:0 0 auto;padding:0 14px">بحث</button></div>
 <p class="tb-hd-note" id="us-status"></p><div id="us-results"></div></section>
 
+<section class="tb-sec" id="sec-ruqya" role="tabpanel" aria-labelledby="tab-ruqya">
+<div class="tb-qhead"><button type="button" class="tb-qback" id="rq-back">→ رجوع للأذكار</button><span class="tb-qtitle">الرقية الشرعية</span></div>
+<p class="tb-sec-intro">عشرة أجزاء بالترتيب — من القرآن ومن السنة. المرجع مكتوب تحت كل جزء.</p>
+<button type="button" class="tb-playall" id="rq-play">▶ شغّل الكل</button>
+<p class="tb-rq-note" id="rq-note"></p>
+<div id="rq-list"></div>
+</section>
 <section class="tb-sec" id="sec-quran" role="tabpanel" aria-labelledby="tab-quran">
 <div class="tb-qbar tb-qbar-search"><input class="tb-name-input" id="q-search" type="search" placeholder="ابحث في القرآن…"></div>
 <div class="tb-qbar tb-qbar-tools"><button type="button" class="tb-qresume" id="q-resume" hidden>متابعة القراءة</button><button type="button" class="tb-qresume" id="q-dlall">تحميل صوت السور المشهورة</button><span class="tb-time" id="q-dlstatus"></span></div>
@@ -1272,6 +1306,8 @@ body.is-adhkar #adhkar-top{display:none!important}
 <p class="tb-dua">اللهم اغفر لهم وارحمهم، وعافهم واعف عنهم، وأكرم نزلهم، ووسّع مدخلهم، واغسلهم بالماء والثلج والبرد، ونقّهم من الخطايا كما ينقّى الثوب الأبيض من الدنس، وأبدلهم دارًا خيرًا من دارهم، وأهلًا خيرًا من أهلهم، وأدخلهم الجنة، وأعذهم من عذاب القبر وعذاب النار.</p>
 <p class="tb-source">من دعاء النبي ﷺ في صلاة الجنازة، رواه مسلم</p>
 </section>
+<div class="tb-ruqya-box"><div class="tb-ruqya-txt"><b>الرقية الشرعية</b><span>١٠ أجزاء · من القرآن ومن السنة · بالصوت</span></div><button type="button" class="tb-ruqya-go" id="go-ruqya">افتح</button></div>
+<script>window.RQ_ZIKR=[{"t": "التعوّذ بكلمات الله التامات", "text": "((أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ))", "ref": "أذكار الصباح والمساء ٢٧-٢٢ · من قالها حين يمسي ثلاث مرات لم تضره حمة تلك الليلة أخرجه أحمد 2/ 290 والنسائي في "}, {"t": "بسم الله الذي لا يضر مع اسمه شيء", "text": "((بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ))", "ref": "أذكار الصباح والمساء ٢٧-١١ · من قالها ثلاثاً إذا أصبح وثلاثاً إذا أمسى لم يضره شيء أخرجه أبو داود 4/ 323 والتر"}, {"t": "حسبي الله لا إله إلا هو", "text": "((حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ))", "ref": "أذكار الصباح والمساء ٢٧-٨ · من قالها حين يصبح ويمسي سبع مرات كفاه الله ما أهمه من أمر الدنيا والآخرة. أخرجه اب"}];</script>
 <div class="tb-util-row"><button type="button" class="tb-util" id="go-favs">★ المفضلة</button><button type="button" class="tb-util" id="go-search">بحث موحّد</button></div>
 <div class="tb-util-row"><button type="button" class="tb-util" id="bk-export">صدّر نسخة احتياطية</button><button type="button" class="tb-util" id="bk-import">رجّع من نسخة</button></div>
 <input type="file" id="bk-file" accept="application/json,.json" hidden>
@@ -3632,6 +3668,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }catch(e){ opened=false; }
       setTimeout(function(){ if(!document.hidden){ window.open(web,"_blank","noopener"); } }, 1200);
     });
+    var rq=document.getElementById("go-ruqya");
+    if(rq) rq.addEventListener("click", function(){ showSec("ruqya"); });
     var sb=document.getElementById("share-app");
     if(sb) sb.addEventListener("click", function(){
       var url="https://istighfar-najah.github.io/get.html";
@@ -4672,6 +4710,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       html+='<button type="button" class="tb-qsurah" data-open="'+s.n+'"><span><b>'+esc(bareName(s.name))+'</b><br><small>'+toAr(s.ayahs.length)+' آية · '+(s.type==="Meccan"?"مكية":"مدنية")+'</small></span><span class="tb-qnum">'+toAr(s.n)+'</span><span class="tb-qplay" role="button" aria-label="تشغيل التلاوة" data-play="'+s.n+'">▶</span></button>';
     });
     list.innerHTML=html; list.hidden=false; read.hidden=true;
+    try{ rqBuild(); }catch(e){}
     document.body.classList.remove("q-fullscreen");
   }
 
@@ -5639,6 +5678,48 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     pg.style.overflowY="hidden";
     while(pg.scrollHeight > avail+1 && fs>11 && guard++<80){ fs-=0.5; read.style.setProperty("--qfs", fs+"px"); }
   }
+  /* ---------- الرقية الشرعية ---------- */
+  var RQ_PARTS=[{s:1,a1:1,a2:7,t:"الفاتحة"},{s:2,a1:255,a2:255,t:"آية الكرسي"},
+    {s:2,a1:285,a2:286,t:"خواتيم سورة البقرة"},{s:112,a1:1,a2:4,t:"سورة الإخلاص"},
+    {s:113,a1:1,a2:5,t:"سورة الفلق"},{s:114,a1:1,a2:6,t:"سورة الناس"}];
+  var RQ_LAST={s:21,a1:87,a2:87,t:"دعاء ذي النون"};
+  function rqBuild(){
+    var host=document.getElementById("rq-list"); if(!host||!q) return;
+    var out="", n=0;
+    function qCard(p){
+      var su=q.surahs[p.s-1]; if(!su) return;
+      var txt=su.ayahs.slice(p.a1-1,p.a2).join(" ");
+      n++;
+      out+='<div class="rq-card"><div class="rq-hd"><span class="rq-n">'+toAr(n)+'</span><span class="rq-t">'+esc(p.t)+'</span><span class="rq-r">سورة '+esc(bareName(su.name))+' '+toAr(p.a1)+(p.a2>p.a1?"–"+toAr(p.a2):"")+'</span></div><p class="rq-x">'+esc(txt)+'</p></div>';
+    }
+    RQ_PARTS.forEach(qCard);
+    (window.RQ_ZIKR||[]).forEach(function(z){
+      n++;
+      out+='<div class="rq-card"><div class="rq-hd"><span class="rq-n">'+toAr(n)+'</span><span class="rq-t">'+esc(z.t)+'</span><span class="rq-r">'+esc(z.ref)+'</span></div><p class="rq-x">'+esc(z.text)+'</p></div>';
+    });
+    qCard(RQ_LAST);
+    host.innerHTML=out;
+  }
+  function rqPlayAll(){
+    var note=document.getElementById("rq-note");
+    var seq=[]; RQ_PARTS.forEach(function(p){ for(var a=p.a1;a<=p.a2;a++) seq.push([p.s,a]); });
+    seq.push([RQ_LAST.s,RQ_LAST.a1]);
+    var au=window.__rqAudio||(window.__rqAudio=new Audio());
+    var i=0;
+    if(note) note.textContent="بنشغّل "+toAr(seq.length)+" آية بالصوت. الأجزاء ٧ و٨ و٩ أذكار ملهاش صوت في التطبيق — مكتوبة تحت بالنص.";
+    function next(){
+      if(i>=seq.length){ if(note) note.textContent="خلصت الرقية الشرعية ✓"; return; }
+      var pr=seq[i++];
+      au.src=AYAH_BASE+globalAyah(pr[0],pr[1])+".mp3";
+      au.play().catch(function(){});
+    }
+    au.onended=next; next();
+  }
+  window.__rqBuild=rqBuild;
+  (function(){
+    var b=document.getElementById("rq-play"); if(b) b.addEventListener("click", rqPlayAll);
+    var bk=document.getElementById("rq-back"); if(bk) bk.addEventListener("click", function(){ try{ window.__navSec("adhkar"); }catch(e){} });
+  })();
   function openSurah(n, ayahNo){
     var s=null; q.surahs.forEach(function(x){ if(x.n===n) s=x; });
     if(!s) return;
