@@ -8,8 +8,8 @@ android {
         applicationId "io.github.istighfar_najah.app"
         minSdk 23
         targetSdk 34
-        versionCode 12
-        versionName "1.4.4"
+        versionCode 13
+        versionName "1.4.5"
     }
 
     signingConfigs {
