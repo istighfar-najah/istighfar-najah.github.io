@@ -85,6 +85,7 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 #q-read.q-mpage .tb-qhead{margin-bottom:4px}
 #q-read.q-mpage .tb-twbar{display:none}
 #q-read.q-mpage .tb-pagenav{margin-top:6px}
+
 .tb-mline .tb-msurah{color:#7a6330;font-weight:400;font-size:.62em;border-top:1px solid rgba(122,99,48,.45);border-bottom:1px solid rgba(122,99,48,.45);padding:1px 14px}
 .tb-mw{display:inline}
 .tb-mnum{display:inline-block;display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;margin:0 2px;border:1px solid #b8933a;border-radius:50%;font-size:.6em;color:#8a6a2f;background:radial-gradient(circle,#f7efd6 60%,#efe2bd 100%)}
@@ -921,6 +922,7 @@ html[data-theme="dark"] body:not(.is-quran) .tb-tafsir::before{color:#e8c964}
 #q-read.q-mpage .tb-qhead{margin-bottom:4px}
 #q-read.q-mpage .tb-twbar{display:none}
 #q-read.q-mpage .tb-pagenav{margin-top:6px}
+
 .tb-mline .tb-msurah{color:#7a6330;font-weight:400;font-size:.62em;border-top:1px solid rgba(122,99,48,.45);border-bottom:1px solid rgba(122,99,48,.45);padding:1px 14px}
 .tb-mw{display:inline}
 .tb-mnum{display:inline-block;display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;margin:0 2px;border:1px solid #b8933a;border-radius:50%;font-size:.6em;color:#8a6a2f;background:radial-gradient(circle,#f7efd6 60%,#efe2bd 100%)}
@@ -4436,7 +4438,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       search=document.getElementById("q-search"), resume=document.getElementById("q-resume");
   var q=null, cur=null, curName="";
 
-  var INTEGRITY = {"quran.json": "f41223f276f9d843b38a3f5b850d9732ddcd436c11afe734819e92bf5a0773ca", "amiri-400.woff2": "9abf8a10b4a2f27b698740522c9beec9ded7728aeef0738ac0d6e175bf6249d7", "amiri-700.woff2": "c775d9f8c3a7cf0d0c2bb5246dd699e8c09bf6f8758e1be0b98939331b18bcce", "reem-kufi-700.woff2": "9eccd028ae6abe71116f7ae42cb227bc64e465d56099ffd1275f12fdce597486"};
+  var INTEGRITY = {"quran.json": "411ca868310d65f6eba1c63685f4922776265298020bc2e8340b09e2d2ba2708", "amiri-400.woff2": "9abf8a10b4a2f27b698740522c9beec9ded7728aeef0738ac0d6e175bf6249d7", "amiri-700.woff2": "c775d9f8c3a7cf0d0c2bb5246dd699e8c09bf6f8758e1be0b98939331b18bcce", "reem-kufi-700.woff2": "9eccd028ae6abe71116f7ae42cb227bc64e465d56099ffd1275f12fdce597486"};
   function sha256(buf){
     if(!(window.crypto && crypto.subtle)) return Promise.resolve(null);
     return crypto.subtle.digest("SHA-256", buf).then(function(h){
@@ -5240,6 +5242,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(rows.length<=10 && rows.length*lh < boxH*0.9) box.classList.add("is-tight");
   }
   function mfBody(p){
+    /* رجعنا لرسم صفحة المصحف القديم (قبل تعديلات النهاردة) — بنقفل شبكة السطور */
+    if(true) return null;
     if(!MFL) return null;
     var rows=MFL[String(p)]; if(!rows) return null;
     var cur=(mfStarts()[String(p)])||0;
@@ -5401,6 +5405,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     };
     var bk=document.getElementById("q-back");
     if(bk) bk.onclick=function(){ savePos(); setSt("najah-qview","list"); if(audio) audio.pause(); renderList(); showResume(); };
+
     Array.prototype.forEach.call(read.querySelectorAll(".tb-ayah"), function(el){
       el.addEventListener("click", function(ev){
         if(ev.target && ev.target.closest && ev.target.closest(".tb-tafsir")) return;
