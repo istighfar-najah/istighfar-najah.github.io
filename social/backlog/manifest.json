@@ -10,7 +10,7 @@
   "audio_codec": "AAC 160k",
   "vertical": "9:16"
  },
- "count": 10,
+ "count": 20,
  "videos": [
   {
    "file": "social/backlog/01-ayah-ar-rad-28.mp4",
@@ -130,6 +130,126 @@
    "duration_seconds": 16.1,
    "size_bytes": 1177826,
    "caption": "«اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ»\nمن أذكار التطبيق\nوفي التطبيق زرار «صلّ على النبي» جوه التسبيح.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/11-ayah-al-baqarah-152.mp4",
+   "filename": "11-ayah-al-baqarah-152.mp4",
+   "type": "ayah",
+   "title": "آية اليوم",
+   "reference": "سورة البقرة، الآية ١٥٢",
+   "text": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ",
+   "duration_seconds": 13.47,
+   "size_bytes": 608682,
+   "caption": "﴿فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ﴾ — سورة البقرة، الآية ١٥٢\nبتلاوة الشيخ محمد صديق المنشاوي.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/12-dhikr-hasbiyallah.mp4",
+   "filename": "12-dhikr-hasbiyallah.mp4",
+   "type": "dhikr",
+   "title": "ذكر اليوم",
+   "reference": "من أذكار الصباح والمساء",
+   "text": "حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+   "duration_seconds": 16.65,
+   "size_bytes": 832323,
+   "caption": "«حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ»\nمن أذكار الصباح والمساء\nذكر تقوله سبع مرات في الصباح والمساء، ومعاه في التطبيق عدّاد بيحفظ لك ذكرك.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/13-ayah-al-ahzab-41.mp4",
+   "filename": "13-ayah-al-ahzab-41.mp4",
+   "type": "ayah",
+   "title": "آية اليوم",
+   "reference": "سورة الأحزاب، الآية ٤١",
+   "text": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًۭا كَثِيرًۭا",
+   "duration_seconds": 12.81,
+   "size_bytes": 566743,
+   "caption": "﴿يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًۭا كَثِيرًۭا﴾ — سورة الأحزاب، الآية ٤١\nبتلاوة الشيخ محمد صديق المنشاوي.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/14-hadith-nawawi-18.mp4",
+   "filename": "14-hadith-nawawi-18.mp4",
+   "type": "hadith",
+   "title": "حديث اليوم",
+   "reference": "الأربعون النووية، الحديث ١٨",
+   "text": "اتَّقِ اللَّهَ حَيْثُمَا كُنْت، وَأَتْبِعْ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقْ النَّاسَ بِخُلُقٍ حَسَنٍ",
+   "duration_seconds": 12.97,
+   "size_bytes": 660889,
+   "caption": "«اتَّقِ اللَّهَ حَيْثُمَا كُنْت، وَأَتْبِعْ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقْ النَّاسَ بِخُلُقٍ حَسَنٍ»\nالأربعون النووية، الحديث ١٨\nمن الأربعين النووية، رواه الترمذي، وقال: حديث حسن.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/15-ayah-al-imran-139.mp4",
+   "filename": "15-ayah-al-imran-139.mp4",
+   "type": "ayah",
+   "title": "آية اليوم",
+   "reference": "سورة آل عمران، الآية ١٣٩",
+   "text": "وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",
+   "duration_seconds": 17.93,
+   "size_bytes": 850938,
+   "caption": "﴿وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ﴾ — سورة آل عمران، الآية ١٣٩\nبتلاوة الشيخ محمد صديق المنشاوي.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/16-dhikr-sayyid-istighfar.mp4",
+   "filename": "16-dhikr-sayyid-istighfar.mp4",
+   "type": "dhikr",
+   "title": "سيد الاستغفار",
+   "reference": "من أذكار الصباح والمساء",
+   "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ",
+   "duration_seconds": 29.89,
+   "size_bytes": 1899209,
+   "caption": "«اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ»\nمن أذكار الصباح والمساء\nسيد الاستغفار، تقوله في الصباح والمساء، ومعاه في التطبيق عدّاد بيحفظ لك ذكرك.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/17-ayah-adh-dhariyat-56.mp4",
+   "filename": "17-ayah-adh-dhariyat-56.mp4",
+   "type": "ayah",
+   "title": "آية اليوم",
+   "reference": "سورة الذاريات، الآية ٥٦",
+   "text": "وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ",
+   "duration_seconds": 10.97,
+   "size_bytes": 454829,
+   "caption": "﴿وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ﴾ — سورة الذاريات، الآية ٥٦\nبتلاوة الشيخ محمد صديق المنشاوي.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/18-hadith-nawawi-11.mp4",
+   "filename": "18-hadith-nawawi-11.mp4",
+   "type": "hadith",
+   "title": "حديث اليوم",
+   "reference": "الأربعون النووية، الحديث ١١",
+   "text": "دَعْ مَا يُرِيبُك إلَى مَا لَا يُرِيبُك",
+   "duration_seconds": 7.97,
+   "size_bytes": 341316,
+   "caption": "«دَعْ مَا يُرِيبُك إلَى مَا لَا يُرِيبُك»\nالأربعون النووية، الحديث ١١\nمن الأربعين النووية، رواه الترمذي والنسائي، وقال الترمذي: حديث حسن صحيح.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/19-ayah-ad-duha-5.mp4",
+   "filename": "19-ayah-ad-duha-5.mp4",
+   "type": "ayah",
+   "title": "آية اليوم",
+   "reference": "سورة الضحى، الآية ٥",
+   "text": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
+   "duration_seconds": 9.93,
+   "size_bytes": 409294,
+   "caption": "﴿وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ﴾ — سورة الضحى، الآية ٥\nبتلاوة الشيخ محمد صديق المنشاوي.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/20-ayah-ghafir-60.mp4",
+   "filename": "20-ayah-ghafir-60.mp4",
+   "type": "ayah",
+   "title": "آية اليوم",
+   "reference": "سورة غافر، الآية ٦٠",
+   "text": "وَقَالَ رَبُّكُمُ ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ ۚ إِنَّ ٱلَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِى سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ",
+   "duration_seconds": 20.05,
+   "size_bytes": 1073028,
+   "caption": "﴿وَقَالَ رَبُّكُمُ ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ ۚ إِنَّ ٱلَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِى سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ﴾ — سورة غافر، الآية ٦٠\nبتلاوة الشيخ محمد صديق المنشاوي.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
    "published": false
   }
  ]
