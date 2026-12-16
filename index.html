@@ -4753,17 +4753,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         timeEl=document.getElementById("q-time"), dlBtn=document.getElementById("q-dl"),
         dlAyahBtn=document.getElementById("q-dlay");
     if(!audio){ audio=new Audio(); audio.preload="none"; }
-    audio.pause();
+    /* لو نفس السورة شغّالة دلوقتي: ما نوقفش الصوت ولا نصفّره — نربط الواجهة بس */
+    var keepPlaying = !!(audio && ay.on && ay.s===s.n && !audio.paused && audio.currentTime>0);
+    if(!keepPlaying){ audio.pause(); }
     var n=s.n, total=s.ayahs.length;
     audioState.n=n;
-    ay={on:true, s:n, i:1, total:total};
-    seek.min=1; seek.max=total; seek.step=1; seek.value=1;
-    timeEl.textContent="آية ١ / "+toAr(total);
-    try{ audio.removeAttribute("src"); audio.load(); }catch(e){}
+    if(!keepPlaying){ ay={on:true, s:n, i:1, total:total}; }
+    seek.min=1; seek.max=total; seek.step=1; seek.value=keepPlaying?ay.i:1;
+    timeEl.textContent=keepPlaying ? ("آية "+toAr(ay.i)+" / "+toAr(total)) : ("آية ١ / "+toAr(total));
+    if(!keepPlaying){ try{ audio.removeAttribute("src"); audio.load(); }catch(e){} }
     playBtn.onclick=function(){
       if(!audio.paused){ audio.pause(); return; }
       if(!audio.src || ay.i<1){ playAyah(n, 1); } else { audio.play().catch(function(){ playAyah(n, ay.i); }); }
     };
+    if(keepPlaying) playBtn.textContent="❚❚";
     audio.onplay=function(){ playBtn.textContent="❚❚"; };
     audio.onpause=function(){ playBtn.textContent="▶"; };
     audio.onended=function(){
