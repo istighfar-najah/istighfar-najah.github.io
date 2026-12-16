@@ -211,8 +211,11 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        /* زرار/إيماءة الرجوع تتنفذ زي سهم الرجوع جوه التطبيق، ولو مفيش صفحة قبلها يخرج */
+        if (web == null) { super.onBackPressed(); return; }
+        web.evaluateJavascript("(window.__navBack? window.__navBack() : false)", value -> {
+            if (!"true".equals(value)) finish();
+        });
     }
 
     private void askNotifications() {
