@@ -4527,7 +4527,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     .replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064a").replace(/\u0629/g,"\u0647"); }
 
   var AUDIO_BASE="https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/";
-  var ACACHE="najah-audio-v3";
+  var ACACHE="najah-audio-v4";
   var audio=null, audioState={n:0, playing:false};
   var list=document.getElementById("q-list"), read=document.getElementById("q-read"),
       search=document.getElementById("q-search"), resume=document.getElementById("q-resume");
@@ -4549,7 +4549,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function startAudioPreload(){
     if(!BUNDLED || !window.caches) return;
-    if(st("najah-audio-bundled-v3","")==="1") return;
+    if(st("najah-audio-bundled-v4","")==="1") return;
     var list=[];
     BUNDLED.surahs.forEach(function(s){ for(var a=1;a<=s.count;a++) list.push(bundledPath(s.n,a)); });
     if(!list.length) return;
@@ -4561,7 +4561,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     caches.open(ACACHE).then(function(c){
       function finish(){
         bar.textContent="الصوت جاهز للعمل بدون إنترنت ✓";
-        setSt("najah-audio-bundled-v3","1");
+        setSt("najah-audio-bundled-v4","1");
         setTimeout(function(){ if(bar.parentNode) bar.parentNode.removeChild(bar); }, 4000);
       }
       function tick(){
@@ -4703,7 +4703,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         caches.open(ACACHE).then(function(c){
           return c.match(url).then(function(hit){
             if(hit) return null;
-            return fetch(url,{mode:"no-cors"}).then(function(res){ if(res) return c.put(url,res); }).catch(function(){});
+            return fetch(url,{mode:"cors"}).then(function(res){ if(!res || !res.ok || res.type==="opaque" || !res.headers.get("content-type")) return null; return c.put(url,res.clone()); }).catch(function(){});
           });
         }).catch(function(){});
       })(k);
@@ -4768,18 +4768,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     audio.onpause=function(){ playBtn.textContent="▶"; };
     audio.onended=function(){
       if(istPending){ istPending=false; playAyah(ay.s, ay.i, true); return; }
-      if(ay.on && ay.i < ay.total){ playAyah(ay.s, ay.i+1); }
+      if(ay.on && ay.i < ay.total){ playAyah(ay.s, ay.i+1, true); }
       else { playBtn.textContent="▶"; }
     };
     audio.onerror=function(){
       if(istPending){ istPending=false; playAyah(ay.s, ay.i, true); return; }
       if(!ay.on) return;
       ay.on=false; markAyah(0,false);
+      var fs=(ay.s||n);
       var note=document.getElementById("q-note");
       if(note) note.textContent="بنشغّل السورة كاملة — ملفات الآيات مش متاحة أوفلاين";
-      cachedAudio(n).then(function(res){
+      cachedAudio(fs).then(function(res){
         if(res){ res.blob().then(function(b){ audio.src=URL.createObjectURL(b); audio.load(); audio.play().catch(function(){}); }); }
-        else { audio.src=audioUrl(n); audio.load(); audio.play().catch(function(){}); }
+        else { audio.src=audioUrl(fs); audio.load(); audio.play().catch(function(){}); }
       });
     };
     audio.ontimeupdate=function(){
