@@ -1,0 +1,136 @@
+{
+ "app": "الاستغفار نجاة",
+ "purpose": "Daily short-video backlog for YouTube Shorts / Instagram Reels. Pull the first entry with published=false, post it, then set published=true and bump published_at.",
+ "apk_direct_url": "https://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+ "spec": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "video_codec": "H.264 yuv420p",
+  "audio_codec": "AAC 160k",
+  "vertical": "9:16"
+ },
+ "count": 10,
+ "videos": [
+  {
+   "file": "social/backlog/01-ayah-ar-rad-28.mp4",
+   "filename": "01-ayah-ar-rad-28.mp4",
+   "type": "ayah",
+   "title": "آية اليوم",
+   "reference": "سورة الرعد، الآية ٢٨",
+   "text": "ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ",
+   "duration_seconds": 19.65,
+   "size_bytes": 1268710,
+   "caption": "﴿ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ﴾ — سورة الرعد، الآية ٢٨\nبتلاوة الشيخ محمد صديق المنشاوي.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/02-dhikr-subhan.mp4",
+   "filename": "02-dhikr-subhan.mp4",
+   "type": "dhikr",
+   "title": "ذكر اليوم",
+   "reference": "من أذكار الصباح والمساء",
+   "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
+   "duration_seconds": 15.77,
+   "size_bytes": 1121761,
+   "caption": "«سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ»\nمن أذكار الصباح والمساء\nذكر تقوله في الصباح والمساء، ومعاه في التطبيق عدّاد بيحفظ لك ذكرك.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/03-ayah-ash-sharh-5.mp4",
+   "filename": "03-ayah-ash-sharh-5.mp4",
+   "type": "ayah",
+   "title": "آية اليوم",
+   "reference": "سورة الشرح، الآية ٥",
+   "text": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+   "duration_seconds": 9.44,
+   "size_bytes": 734558,
+   "caption": "﴿فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا﴾ — سورة الشرح، الآية ٥\nبتلاوة الشيخ محمد صديق المنشاوي.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/04-hadith-nawawi-13.mp4",
+   "filename": "04-hadith-nawawi-13.mp4",
+   "type": "hadith",
+   "title": "حديث اليوم",
+   "reference": "الأربعون النووية، الحديث ١٣",
+   "text": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+   "duration_seconds": 10.28,
+   "size_bytes": 869531,
+   "caption": "«لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»\nالأربعون النووية، الحديث ١٣\nمن الأربعين النووية، رواه البخاري ومسلم.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/05-ayah-ibrahim-7.mp4",
+   "filename": "05-ayah-ibrahim-7.mp4",
+   "type": "ayah",
+   "title": "آية اليوم",
+   "reference": "سورة إبراهيم، الآية ٧",
+   "text": "وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِى لَشَدِيدٌۭ",
+   "duration_seconds": 18.93,
+   "size_bytes": 1242887,
+   "caption": "﴿وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِى لَشَدِيدٌۭ﴾ — سورة إبراهيم، الآية ٧\nبتلاوة الشيخ محمد صديق المنشاوي.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/06-dhikr-hawla.mp4",
+   "filename": "06-dhikr-hawla.mp4",
+   "type": "dhikr",
+   "title": "تسبيح",
+   "reference": "من أذكار التطبيق",
+   "text": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+   "duration_seconds": 8.71,
+   "size_bytes": 716036,
+   "caption": "«لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ»\nمن أذكار التطبيق\nمن أذكار التطبيق، وبتلاقيها جوه التسبيح مع عدّاد بيجمع مع عدّاد الجميع.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/07-ayah-al-ahzab-3.mp4",
+   "filename": "07-ayah-al-ahzab-3.mp4",
+   "type": "ayah",
+   "title": "آية اليوم",
+   "reference": "سورة الأحزاب، الآية ٣",
+   "text": "وَتَوَكَّلْ عَلَى ٱللَّهِ ۚ وَكَفَىٰ بِٱللَّهِ وَكِيلًۭا",
+   "duration_seconds": 10.75,
+   "size_bytes": 821236,
+   "caption": "﴿وَتَوَكَّلْ عَلَى ٱللَّهِ ۚ وَكَفَىٰ بِٱللَّهِ وَكِيلًۭا﴾ — سورة الأحزاب، الآية ٣\nبتلاوة الشيخ محمد صديق المنشاوي.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/08-hadith-nawawi-12.mp4",
+   "filename": "08-hadith-nawawi-12.mp4",
+   "type": "hadith",
+   "title": "حديث اليوم",
+   "reference": "الأربعون النووية، الحديث ١٢",
+   "text": "مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ",
+   "duration_seconds": 9.61,
+   "size_bytes": 779276,
+   "caption": "«مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ»\nالأربعون النووية، الحديث ١٢\nمن الأربعين النووية، حديث حسن رواه الترمذي وابن ماجه.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/09-ayah-al-fajr-28.mp4",
+   "filename": "09-ayah-al-fajr-28.mp4",
+   "type": "ayah",
+   "title": "آية اليوم",
+   "reference": "سورة الفجر، الآية ٢٨",
+   "text": "ٱرْجِعِىٓ إِلَىٰ رَبِّكِ رَاضِيَةًۭ مَّرْضِيَّةًۭ",
+   "duration_seconds": 13.4,
+   "size_bytes": 852001,
+   "caption": "﴿ٱرْجِعِىٓ إِلَىٰ رَبِّكِ رَاضِيَةًۭ مَّرْضِيَّةًۭ﴾ — سورة الفجر، الآية ٢٨\nبتلاوة الشيخ محمد صديق المنشاوي.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  },
+  {
+   "file": "social/backlog/10-dhikr-salawat.mp4",
+   "filename": "10-dhikr-salawat.mp4",
+   "type": "dhikr",
+   "title": "الصلاة على النبي",
+   "reference": "من أذكار التطبيق",
+   "text": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+   "duration_seconds": 16.1,
+   "size_bytes": 1177826,
+   "caption": "«اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ»\nمن أذكار التطبيق\nوفي التطبيق زرار «صلّ على النبي» جوه التسبيح.\n\n«الاستغفار نجاة»: مصحف كامل بتفسير، وأذكار الصباح والمساء والنوم، وتسبيح بعدّاد واحد للجميع، ومواقيت صلاة.\n\nنزّل التطبيق 👇\nhttps://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+   "published": false
+  }
+ ]
+}
