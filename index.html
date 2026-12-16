@@ -38,6 +38,9 @@
 .tb-qsurah{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;margin:6px 0 0;padding:10px 14px;border-radius:14px;border:1px solid var(--zk-line);background:var(--zk-bg);color:var(--zk-ink);font-family:inherit;cursor:pointer;text-align:start}
 .tb-qsurah b{font-family:"Amiri",Georgia,serif;font-size:17px;font-weight:700}
 .tb-qsurah small{font-size:11px;color:var(--zk-ink-2);line-height:1.5}
+.tb-qplay{flex:0 0 auto;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
+  border:1px solid var(--gold);color:var(--gold);font-size:13px;margin-inline-start:6px}
+.tb-qplay:active{transform:scale(.94)}
 .tb-qnum{flex:0 0 auto;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:11px;padding:0 4px}
 .tb-qread{margin:10px auto 0;max-width:520px}
 .tb-qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px}
@@ -875,6 +878,9 @@ body:not(.is-memorial) .tb-share{display:none}
 .tb-qsurah{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;margin:6px 0 0;padding:10px 14px;border-radius:14px;border:1px solid var(--zk-line);background:var(--zk-bg);color:var(--zk-ink);font-family:inherit;cursor:pointer;text-align:start}
 .tb-qsurah b{font-family:"Amiri",Georgia,serif;font-size:17px;font-weight:700}
 .tb-qsurah small{font-size:11px;color:var(--zk-ink-2);line-height:1.5}
+.tb-qplay{flex:0 0 auto;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
+  border:1px solid var(--gold);color:var(--gold);font-size:13px;margin-inline-start:6px}
+.tb-qplay:active{transform:scale(.94)}
 .tb-qnum{flex:0 0 auto;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:11px;padding:0 4px}
 .tb-qread{margin:10px auto 0;max-width:520px}
 .tb-qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px}
@@ -4531,7 +4537,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function renderList(){
     var html="";
     q.surahs.forEach(function(s){
-      html+='<button type="button" class="tb-qsurah" data-open="'+s.n+'"><span><b>'+esc(s.name)+'</b><br><small>'+toAr(s.ayahs.length)+' آية · '+(s.type==="Meccan"?"مكية":"مدنية")+'</small></span><span class="tb-qnum">'+toAr(s.n)+'</span></button>';
+      html+='<button type="button" class="tb-qsurah" data-open="'+s.n+'"><span><b>'+esc(s.name)+'</b><br><small>'+toAr(s.ayahs.length)+' آية · '+(s.type==="Meccan"?"مكية":"مدنية")+'</small></span><span class="tb-qnum">'+toAr(s.n)+'</span><span class="tb-qplay" role="button" aria-label="تشغيل التلاوة" data-play="'+s.n+'">▶</span></button>';
     });
     list.innerHTML=html; list.hidden=false; read.hidden=true;
   }
@@ -5419,7 +5425,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     /* في عرض صفحة المصحف منسيبش المشغّل فوق الصفحة: الصفحة لازم تبان كاملة */
     var isMp=!!(MFL && MFL[String(p)]);
     read.classList.toggle("q-mpage", isMp);
-    if(!isMp){ read.insertAdjacentHTML("afterbegin", buildPlayer(s2)); wirePlayer(s2); }
+    /* المشغّل لازم يبان في وضع المصحف كمان — من غيره التلاوة مش متاحة من الواجهة */
+    read.insertAdjacentHTML("afterbegin", buildPlayer(s2)); wirePlayer(s2);
     try{ prefetchAyah(first.n, first.a, 2); }catch(e){}
     posTops=null;
     try{ mfFit(); }catch(e){}
@@ -5563,6 +5570,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     openSurah(parseInt(b.getAttribute("data-open"),10), parseInt(b.getAttribute("data-ayah")||"0",10));
   });
+  /* زرار التشغيل في قائمة السور: يبدأ التلاوة على طول من غير ما يفتح الصفحة */
+  list.addEventListener("click", function(ev){
+    var pl=ev.target && ev.target.closest ? ev.target.closest("[data-play]") : null;
+    if(!pl) return;
+    ev.preventDefault(); ev.stopPropagation();
+    var n=parseInt(pl.getAttribute("data-play"),10);
+    if(!n) return;
+    function go(){
+      if(!audio){ openSurah(n,1); setTimeout(function(){ try{ playAyah(n,1); }catch(e){} }, 800); }
+      else { playAyah(n,1); }
+    }
+    if(PAGES){ go(); } else { loadPages().then(go); }
+  }, true);
 
   /* استرجاع الموضع عند الريفريش: نفس السورة ونفس مكان التمرير */
   function restorePos(){
