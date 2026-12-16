@@ -4292,14 +4292,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     }).catch(function(){ return {offline:true}; });
   }
+  function updVerCmp(a, b){
+    function parts(v){ return String(v||"").split(".").map(function(x){ return parseInt(x,10)||0; }); }
+    var x=parts(a), y=parts(b);
+    for(var i=0;i<3;i++){ var p=x[i]||0, q=y[i]||0; if(p!==q) return p>q? 1 : -1; }
+    return 0;
+  }
   function updCheckNative(){
     var n=UPD.nat; if(!n) return Promise.resolve({skip:true});
     var cur=0; try{ cur=n.appVersionCode?n.appVersionCode():0; }catch(e){}
+    /* الجسر في النسخ القديمة مفيهوش appVersionCode، فبنقرا رقم النسخة من الـUser-Agent
+       اللي التطبيق بيحطه بنفسه — من غيره كل فحص كان بيقول «في تحديث» ويوديه صفحة التنزيل */
+    var curName=""; try{ curName=n.appVersionName?n.appVersionName():""; }catch(e){}
+    if(!curName){ var ua=String(navigator.userAgent||""); var mm=/IstighfarNajah\/([0-9][0-9.]*)/.exec(ua); if(mm) curName=mm[1]; }
     return fetch("version.json?t="+Date.now(), {cache:"no-store"}).then(function(r){
       if(!r.ok) throw new Error("http "+r.status);
       return r.json();
     }).then(function(j){
-      if(j && j.versionCode && j.versionCode>cur){
+      var newer = j && (cur ? (j.versionCode && j.versionCode>cur) : (updVerCmp(j.versionName||"", curName)>0));
+      if(newer){
         var started=false;
         try{
           if(n.openUpdatePage){ n.openUpdatePage(j.apk||""); started=true; }        /* النسخة الجديدة: المتصفح هو اللي بينزّل ويثبّت */
