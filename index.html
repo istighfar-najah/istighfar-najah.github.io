@@ -5210,8 +5210,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     setSt(QFS_KEY, String(i));
     qfsApply();
   };
+  var USER_ZOOM=false;
   function qfsStep(d){
     var i=Math.max(0,Math.min(QFS.length-1, qfsIndex()+d));
+    USER_ZOOM=true;
     setSt(QFS_KEY, String(i));
     /* نخلّي إعداد التطبيق العام متوافق مع الدرجة، عشان مايبقاش فيه زرارين متضاربين */
     var bucket = i<=2 ? "s" : (i>=6 ? "l" : "m");
@@ -5570,6 +5572,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     read.insertAdjacentHTML("afterbegin", buildPlayer(s2)); wirePlayer(s2);
     try{ prefetchAyah(first.n, first.a, 2); }catch(e){}
     posTops=null;
+    try{ qfsApply(); }catch(e){}
     try{ mfFit(); }catch(e){}
     swBind();
     if(isMp){ setTimeout(fitMp, 60); setTimeout(fitMp, 350); }
@@ -5620,6 +5623,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var avail=pg.clientHeight; if(!avail) return;
     var fs=base, guard=0;
     read.style.setProperty("--qfs", fs+"px");
+    if(USER_ZOOM){ pg.style.overflowY="auto"; pg.style.webkitOverflowScrolling="touch"; return; }
+    pg.style.overflowY="hidden";
     while(pg.scrollHeight > avail+1 && fs>11 && guard++<80){ fs-=0.5; read.style.setProperty("--qfs", fs+"px"); }
   }
   function openSurah(n, ayahNo){
