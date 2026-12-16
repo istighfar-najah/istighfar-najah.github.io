@@ -240,10 +240,15 @@ body.has-navback .tb-qhead{padding-left:58px}
 body.has-navback .tb-mhead{padding-left:58px}
 body.has-navback #q-read.q-mpage .tb-mhead{padding-left:58px}
 body.has-navback #sec-quran .tb-qbar{padding-left:58px}
+/* «تحدي النهاردة» و«صلّ على النبي» مكانهم تبويب التسبيح مش الأذكار */
+body.is-adhkar #adhkar-top{display:none!important}
+#sec-tasbih.is-active #adhkar-top{display:block}
 /* قارئ الكتب بالصفحات */
-.pg-wrap{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.pg-wrap{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card);
+  padding:14px 16px;box-sizing:border-box}
+.pg-clip{overflow:hidden;height:100%;position:relative}
 .pg-flow{column-fill:auto;column-gap:0;transition:transform .22s cubic-bezier(.2,.7,.3,1);will-change:transform;
-  padding:14px 16px;box-sizing:border-box;font-size:15.5px;line-height:1.95;text-align:justify;color:var(--ink)}
+  padding:0;box-sizing:border-box;font-size:15.5px;line-height:1.95;text-align:justify;color:var(--ink)}
 .pg-flow h4{margin:0 0 10px;font-family:"Amiri",serif;font-size:17px;color:var(--gold)}
 .pg-flow p{margin:0 0 12px}
 .pg-ind{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 4px;font-size:11.5px;color:var(--ink-2)}
@@ -1070,10 +1075,15 @@ body.has-navback .tb-qhead{padding-left:58px}
 body.has-navback .tb-mhead{padding-left:58px}
 body.has-navback #q-read.q-mpage .tb-mhead{padding-left:58px}
 body.has-navback #sec-quran .tb-qbar{padding-left:58px}
+/* «تحدي النهاردة» و«صلّ على النبي» مكانهم تبويب التسبيح مش الأذكار */
+body.is-adhkar #adhkar-top{display:none!important}
+#sec-tasbih.is-active #adhkar-top{display:block}
 /* قارئ الكتب بالصفحات */
-.pg-wrap{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.pg-wrap{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card);
+  padding:14px 16px;box-sizing:border-box}
+.pg-clip{overflow:hidden;height:100%;position:relative}
 .pg-flow{column-fill:auto;column-gap:0;transition:transform .22s cubic-bezier(.2,.7,.3,1);will-change:transform;
-  padding:14px 16px;box-sizing:border-box;font-size:15.5px;line-height:1.95;text-align:justify;color:var(--ink)}
+  padding:0;box-sizing:border-box;font-size:15.5px;line-height:1.95;text-align:justify;color:var(--ink)}
 .pg-flow h4{margin:0 0 10px;font-family:"Amiri",serif;font-size:17px;color:var(--gold)}
 .pg-flow p{margin:0 0 12px}
 .pg-ind{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 4px;font-size:11.5px;color:var(--ink-2)}
@@ -5633,6 +5643,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   window.__navDebug=function(){ return {hist:HIST, cur:cur, busy:busy}; };
   window.__navBack=function(){ if(!HIST.length) return false; back(); return true; };
+  /* نقل كارت التحدي وصلّ على النبي لتبويب التسبيح */
+  (function(){
+    function place(){
+      var at=document.getElementById("adhkar-top"), tas=document.getElementById("sec-tasbih");
+      if(at && tas && at.parentNode!==tas){ tas.insertBefore(at, tas.firstChild); }
+    }
+    window.__najahPlaceCard=function(){ place(); };
+    place(); setTimeout(place, 500); setTimeout(place, 2000);
+  })();
   /* ===== قارئ الكتب بالصفحات: نص حقيقي في أعمدة بمقاس الشاشة، والتقليب بالسحب ===== */
   (function(){
     var KEY="najah-pg-pos";
@@ -5643,8 +5662,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function Reader(flowId, moreId, titleFn){
       var flow=document.getElementById(flowId); if(!flow) return null;
       var wrap=document.createElement("div"); wrap.className="pg-wrap";
+      var clip=document.createElement("div"); clip.className="pg-clip";
       flow.parentNode.insertBefore(wrap, flow);
-      wrap.appendChild(flow);
+      wrap.appendChild(clip); clip.appendChild(flow);
       flow.classList.add("pg-flow");
       var ind=document.createElement("div"); ind.className="pg-ind";
       ind.innerHTML='<span class="pg-num"></span><span class="pg-hint">اسحب لجنب لتقليب الصفحة</span>';
@@ -5660,7 +5680,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       function measure(){
         var hh=h();
         wrap.style.height=hh+"px";
-        flow.style.height=hh+"px";
+        clip.style.height=Math.max(120, hh-28)+"px";
+        flow.style.height="100%";
         flow.style.columnWidth="auto";
         width=flow.clientWidth || (wrap.clientWidth-32) || 300;
         flow.style.columnWidth=width+"px";
