@@ -1280,7 +1280,7 @@ body.is-adhkar #adhkar-top{display:none!important}
 <p class="tb-social-h">تابع التطبيق وشاركه</p>
 <div class="tb-social-row">
 <a class="tb-soc" href="https://www.youtube.com/@istighfar-najah" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.4" y="5.4" width="19.2" height="13.2" rx="4.2"/><path d="M10.3 9.4l4.9 2.6-4.9 2.6z" fill="currentColor" stroke="none"/></svg><span>يوتيوب</span></a>
-<a class="tb-soc" href="https://www.instagram.com/istighfarnajah/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.2" fill="currentColor" stroke="none"/></svg><span>إنستجرام</span></a>
+<a class="tb-soc" href="https://www.instagram.com/istighfarnajah/" data-ig="1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.2" fill="currentColor" stroke="none"/></svg><span>إنستجرام</span></a>
 <a class="tb-soc" href="https://www.facebook.com/profile.php?id=61597299705162" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M15.4 8.3h2.2V5.2h-2.6c-2.4 0-3.7 1.4-3.7 3.8v1.9H9v3.1h2.3V21h3.4v-7h2.4l.4-3.1h-2.8V9.3c0-.7.3-1 .7-1z"/></svg><span>فيسبوك</span></a>
 </div>
 <button type="button" class="tb-util" id="share-app">شارك التطبيق</button>
@@ -3620,6 +3620,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   (function initExtras(){
     var back=document.getElementById("fav-back"); if(back) back.addEventListener("click", function(){ showSec("memorial"); });
     var ub=document.getElementById("us-back"); if(ub) ub.addEventListener("click", function(){ showSec("memorial"); });
+    var ig=document.querySelector('a.tb-soc[data-ig]');
+    if(ig) ig.addEventListener("click", function(ev){
+      var web="https://www.instagram.com/istighfarnajah/";
+      if(!/Android/i.test(navigator.userAgent)) return;   /* غير أندرويد: المتصفح بيفتحه عادي */
+      ev.preventDefault();
+      var opened=false;
+      try{
+        location.href="intent://instagram.com/_u/istighfarnajah/#Intent;package=com.instagram.android;scheme=https;end";
+        opened=true;
+      }catch(e){ opened=false; }
+      setTimeout(function(){ if(!document.hidden){ window.open(web,"_blank","noopener"); } }, 1200);
+    });
     var sb=document.getElementById("share-app");
     if(sb) sb.addEventListener("click", function(){
       var url="https://istighfar-najah.github.io/get.html";
