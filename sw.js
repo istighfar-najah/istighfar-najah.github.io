@@ -1,7 +1,7 @@
 /* خدمة العمل بدون إنترنت — نسخة التطبيق تتغير مع كل نشر */
-const VERSION = "v72";
+const VERSION = "v69";
 const APP_CACHE = "najah-app-" + VERSION;
-const DATA_CACHE = "najah-data";     /* quran.json — ما يتنزّلش تاني مع كل تحديث */
+const DATA_CACHE = "najah-data-v2";     /* quran.json — ما يتنزّلش تاني مع كل تحديث */
 const AUDIO_CACHE = "najah-audio";   /* صوت السور اللي المستخدم نزّله — ما يتمسحش أبدًا */
 
 const SHELL = [
@@ -27,7 +27,10 @@ const SHELL = [
 const DATA = [
   "./qpages.json",
   "./quran.json",
-  "./tajweed.json"
+  "./tajweed.json",
+  "./mushaf-counts.json",
+  "./books/nawawi.json",
+  "./books/fusul.json"
 ];
 
 function postAll(msg){
@@ -87,11 +90,16 @@ self.addEventListener("fetch", function(e){
   if (url.origin !== location.origin) return;
 
   /* بيانات القرآن: كاش منفصل، ما بيتنزّلش مع كل تحديث */
-  if (url.pathname.endsWith("/quran.json")) {
+  /* ملفات البيانات: من الشبكة الأول، والكاش احتياطي — عشان أي نشر جديد يوصل
+     ومايفضلش المستخدم على ملف قديم (ده اللي كان بيكسر فحص السلامة) */
+  const DATA_FILES = ["/quran.json", "/tajweed.json", "/mushaf-counts.json", "/books/nawawi.json", "/books/fusul.json"];
+  if (DATA_FILES.indexOf(url.pathname) >= 0) {
     e.respondWith(caches.open(DATA_CACHE).then(function(c){
-      return c.match(req).then(function(hit){
-        if (hit) return hit;
-        return fetch(req).then(function(res){ c.put(req, res.clone()); return res; });
+      return fetch(new Request(req.url, {cache:"no-store"})).then(function(res){
+        if (res && res.ok) { try{ c.put(req, res.clone()); }catch(err){} }
+        return res;
+      }).catch(function(){
+        return c.match(req).then(function(hit){ return hit || new Response("", {status:504}); });
       });
     }));
     return;

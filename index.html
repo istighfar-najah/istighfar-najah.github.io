@@ -4473,15 +4473,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       tick();
     }).catch(function(){});
   }
-  function load(){
-    fetch("quran.json").then(function(r){ return r.text(); }).then(function(txt){
-      return sha256(new TextEncoder().encode(txt)).then(function(h){
-        if(h && INTEGRITY["quran.json"] && h !== INTEGRITY["quran.json"]){
-          list.innerHTML='<p class="tb-sec-intro" style="color:#c0392b">ملف القرآن اتغيّر أو تلف (فحص السلامة فشل). امسح بيانات الموقع وأعد التحميل — مش هنعرض نص مش متحقق منه.</p>';
-          return null;
-        }
-        return JSON.parse(txt);
+  function verifyQ(txt){
+    return sha256(new TextEncoder().encode(txt)).then(function(h){
+      return (!h || !INTEGRITY["quran.json"] || h === INTEGRITY["quran.json"]) ? txt : null;
+    });
+  }
+  function healQuran(){
+    /* النسخة المتخزنة قديمة أو تالفة: ننزّل الملف من جديد بكسر كاش ونحدّث الكاش نفسه */
+    return fetch("quran.json?t=" + Date.now(), {cache:"reload"}).then(function(r){ return r.text(); }).then(function(txt){
+      return verifyQ(txt).then(function(ok){
+        if(!ok) return null;
+        try{
+          var u = new URL("quran.json", location.href).href;
+          caches.keys().then(function(ks){
+            ks.forEach(function(k){
+              if(k.indexOf("najah") !== 0) return;
+              caches.open(k).then(function(c){ try{ c.put(u, new Response(txt, {headers:{"Content-Type":"application/json"}})); }catch(e){} });
+            });
+          });
+        }catch(e){}
+        return txt;
       });
+    }).catch(function(){ return null; });
+  }
+  function load(){
+    fetch("quran.json").then(function(r){ return r.text(); }).then(verifyQ).then(function(txt){
+      return txt || healQuran();
+    }).then(function(txt){
+      if(!txt){
+        list.innerHTML='<p class="tb-sec-intro" style="color:#c0392b">مش قادرين نتحقق من ملف القرآن دلوقتي. اتأكد من الاتصال وافتح تبويب القرآن تاني — مش هنعرض نص مش متحقق منه.</p>';
+        return null;
+      }
+      return JSON.parse(txt);
     }).then(function(d){
       if(!d) return;
       q=d; return Promise.all([loadPages(),mfLoad()]).then(function(){ renderList(); showResume(); restorePos(); }); loadBundled().then(function(){ startAudioPreload(); });
