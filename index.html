@@ -3659,8 +3659,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if(/^قال وقال|^قال وقالت|سمعت أبي يقول/.test(t)) return false;
         return t.indexOf("رسول الله")>=0 || t.indexOf("النبي")>=0;
       }
-      var pick=-1;
-      for(var k=0;k<n0;k++){ var idx=(start+k)%n0; if(complete(hs[idx].t)){ pick=idx; break; } }
+      /* لازم حديث يبان كامل في الكارت: نختار أقصر حديث كامل بادئين من موضع اليوم */
+      var pick=-1, best=-1, bestLen=1e9;
+      for(var k=0;k<n0;k++){
+        var idx=(start+k)%n0, tt=hs[idx].t;
+        if(!complete(tt)) continue;
+        var L=String(tt).length;
+        if(L<bestLen){ bestLen=L; best=idx; }
+        if(pick<0 && L<=300){ pick=idx; break; }
+      }
+      if(pick<0) pick=best;
       if(pick<0){ cb(null); return; }
       cb({book:b.name, id:b.id, i:pick, n:hs[pick].n, t:hs[pick].t});
     }).catch(function(){ cb(null); });
@@ -3670,7 +3678,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     dailyHadith(function(x){
       if(!x){ card.hidden=true; return; }
       card.hidden=false;
-      document.getElementById("hd-daily-t").textContent=x.t.length>260? x.t.slice(0,260)+"…" : x.t;
+      document.getElementById("hd-daily-t").textContent=x.t;
       document.getElementById("hd-daily-r").textContent=x.book+" · حديث "+toAr(x.n);
       var go=document.getElementById("hd-daily-go");
       go.onclick=function(){ if(window.__najahHd){ window.__najahHd.openBook(x.id); } };
