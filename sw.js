@@ -1,5 +1,5 @@
 /* خدمة العمل بدون إنترنت — نسخة التطبيق تتغير مع كل نشر */
-const VERSION = "v117";
+const VERSION = "v118";
 const APP_CACHE = "najah-app-" + VERSION;
 const DATA_CACHE = "najah-data-v2";     /* quran.json — ما يتنزّلش تاني مع كل تحديث */
 const AUDIO_CACHE = "najah-audio-v3";   /* صوت السور اللي المستخدم نزّله — ما يتمسحش أبدًا */

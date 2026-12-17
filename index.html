@@ -284,6 +284,7 @@ body.has-navback #sec-quran .tb-qbar{padding-left:58px}
 body.is-adhkar #adhkar-top{display:none!important}
 #sec-tasbih.is-active #adhkar-top{display:block}
 /* قارئ الكتب بالصفحات */
+.rq-p{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin:6px 0 0;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:13px;cursor:pointer}
 .pg-wrap{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card);
   padding:14px 16px;box-sizing:border-box}
 .pg-clip{overflow:hidden;height:100%;position:relative}
@@ -1179,6 +1180,7 @@ body.has-navback #sec-quran .tb-qbar{padding-left:58px}
 body.is-adhkar #adhkar-top{display:none!important}
 #sec-tasbih.is-active #adhkar-top{display:block}
 /* قارئ الكتب بالصفحات */
+.rq-p{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin:6px 0 0;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:13px;cursor:pointer}
 .pg-wrap{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card);
   padding:14px 16px;box-sizing:border-box}
 .pg-clip{overflow:hidden;height:100%;position:relative}
@@ -1225,7 +1227,7 @@ body.is-adhkar #adhkar-top{display:none!important}
 <button type="button" class="tb-reset" id="reset">تصفير الذكر الأخير</button>
 </div></section>
 <div id="adhkar-top" hidden><button type="button" class="tb-salah-btn" id="salah-btn"><span class="tb-salah-t">صلّ على النبي</span><span class="tb-salah-n" id="salah-count">٠</span><span class="tb-salah-s">دوسة واحدة = مرة</span></button><div class="tb-wird tb-chal" id="challenge-box"><p class="tb-wird-label">تحدي النهاردة</p><p class="tb-wird-phrase" id="ch-phrase">…</p><p class="tb-wird-value"><span id="wird-n">٠</span><span class="tb-wird-goal">/ <span id="wird-goal">١٠٠</span></span></p><div class="tb-wird-bar"><i id="wird-bar"></i></div><p class="tb-wird-note" id="wird-note">…</p><button type="button" class="tb-chal-tap" id="ch-tap">اضغط هنا مع كل مرة</button><button type="button" class="tb-share-btn tb-ch-img" id="ch-img">صورة إنجازي</button></div></div>
-<section class="tb-sec" id="sec-adhkar" role="tabpanel" aria-labelledby="tab-adhkar"><p class="tb-sec-intro">اختار نوع الأذكار. كل مربع فيه عدده، وقد إيه خلصت منه.</p><div class="tb-tiles" id="adhkar-cards"></div><div class="tb-ruqya-box"><div class="tb-ruqya-txt"><b>الرقية الشرعية</b><span>١٠ أجزاء · ٧ بالصوت · من القرآن والسنة</span></div><button type="button" class="tb-ruqya-go" id="go-ruqya">افتح</button></div></section>
+<section class="tb-sec" id="sec-adhkar" role="tabpanel" aria-labelledby="tab-adhkar"><p class="tb-sec-intro">اختار نوع الأذكار. كل مربع فيه عدده، وقد إيه خلصت منه.</p><div class="tb-tiles" id="adhkar-cards"></div><div class="tb-ruqya-box"><div class="tb-ruqya-txt"><b>الرقية الشرعية</b><span>١٠ أجزاء · ٩ بالصوت · من القرآن والسنة</span></div><button type="button" class="tb-ruqya-go" id="go-ruqya">افتح</button></div></section>
 <section class="tb-sec" id="sec-sabah" role="tabpanel" aria-labelledby="tab-sabah">
 <div class="tb-qhead"><button type="button" class="tb-qback" data-adhkar-back="1">→ الأذكار</button><span class="tb-qtitle">الصباح</span></div>
 <p class="tb-sec-intro">أذكار الصباح من «حصن المسلم». واللفظ اللي بين [ ] هو اللي يُقال في المساء.</p>
@@ -5754,6 +5756,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     {s:2,a1:285,a2:286,t:"خواتيم سورة البقرة"},{s:112,a1:1,a2:4,t:"سورة الإخلاص"},
     {s:113,a1:1,a2:5,t:"سورة الفلق"},{s:114,a1:1,a2:6,t:"سورة الناس"}];
   var RQ_LAST={s:21,a1:87,a2:87,t:"دعاء ذي النون"};
+  /* أجزاء ٧ و٨: صوت مقطوع من تسجيل الرقية الكامل ومتطابق مع النص كلمة بكلمة. الجزء ٩ مفيش له صوت مطابق */
+  var RQ_AUD={0:"audio/ruqya-7.mp3",1:"audio/ruqya-8.mp3"};
   function rqBuild(){
     var host=document.getElementById("rq-list"); if(!host||!q) return;
     var out="", n=0;
@@ -5764,9 +5768,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       out+='<div class="rq-card"><div class="rq-hd"><span class="rq-n">'+toAr(n)+'</span><span class="rq-t">'+esc(p.t)+'</span><span class="rq-r">سورة '+esc(bareName(su.name))+' '+toAr(p.a1)+(p.a2>p.a1?"–"+toAr(p.a2):"")+'</span></div><p class="rq-x">'+esc(txt)+'</p></div>';
     }
     RQ_PARTS.forEach(qCard);
-    (window.RQ_ZIKR||[]).forEach(function(z){
+    (window.RQ_ZIKR||[]).forEach(function(z,zi){
       n++;
-      out+='<div class="rq-card"><div class="rq-hd"><span class="rq-n">'+toAr(n)+'</span><span class="rq-t">'+esc(z.t)+'</span><span class="rq-r">'+esc(z.ref)+'</span></div><p class="rq-x">'+esc(z.text)+'</p></div>';
+      var a=RQ_AUD[zi];
+      out+='<div class="rq-card"><div class="rq-hd"><span class="rq-n">'+toAr(n)+'</span><span class="rq-t">'+esc(z.t)+'</span><span class="rq-r">'+esc(z.ref)+'</span></div>'
+        +(a? '<button type="button" class="rq-p" data-rqa="'+a+'" aria-label="تشغيل">▶</button>' : '')
+        +'<p class="rq-x">'+esc(z.text)+'</p></div>';
     });
     qCard(RQ_LAST);
     host.innerHTML=out;
@@ -5776,19 +5783,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var seq=[]; RQ_PARTS.forEach(function(p){ for(var a=p.a1;a<=p.a2;a++) seq.push([p.s,a]); });
     seq.push([RQ_LAST.s,RQ_LAST.a1]);
     var au=window.__rqAudio||(window.__rqAudio=new Audio());
-    var i=0;
-    if(note) note.textContent="بنشغّل "+toAr(seq.length)+" آية بالصوت. الأجزاء ٧ و٨ و٩ أذكار ملهاش صوت في التطبيق — مكتوبة تحت بالنص.";
+    var i=0, zk=Object.keys(RQ_AUD).map(function(k){ return RQ_AUD[k]; }), zi=0, lastDone=false;
+    if(note) note.textContent="بنشغّل "+toAr(seq.length)+" آية بالصوت، وبعدها الأجزاء ٧ و٨. الجزء ٩ مكتوب بالنص بدون صوت.";
     function next(){
-      if(i>=seq.length){ if(note) note.textContent="خلصت الرقية الشرعية ✓"; return; }
-      var pr=seq[i++];
-      au.src=AYAH_BASE+globalAyah(pr[0],pr[1])+".mp3";
-      au.play().catch(function(){});
+      if(i<seq.length){
+        var pr=seq[i++];
+        au.src=AYAH_BASE+globalAyah(pr[0],pr[1])+".mp3";
+        au.play().catch(function(){});
+        return;
+      }
+      if(zi<zk.length){ au.src=zk[zi++]; au.play().catch(function(){}); return; }
+      if(!lastDone){ lastDone=true; au.src=AYAH_BASE+globalAyah(RQ_LAST.s,RQ_LAST.a1)+".mp3"; au.play().catch(function(){}); return; }
+      if(note) note.textContent="خلصت الرقية الشرعية ✓";
     }
     au.onended=next; next();
   }
   window.__rqBuild=rqBuild;
   (function(){
     var b=document.getElementById("rq-play"); if(b) b.addEventListener("click", rqPlayAll);
+    var host=document.getElementById("rq-list");
+    if(host) host.addEventListener("click", function(ev){
+      var t=ev.target; var btn=(t&&t.closest)? t.closest("[data-rqa]") : null; if(!btn) return;
+      ev.preventDefault(); ev.stopPropagation();
+      var au=window.__rqAudio||(window.__rqAudio=new Audio());
+      au.pause(); au.src=btn.getAttribute("data-rqa"); au.play().catch(function(){});
+    });
     var bk=document.getElementById("rq-back"); if(bk) bk.addEventListener("click", function(){ try{ window.__navSec("adhkar"); }catch(e){} });
   })();
   function openSurah(n, ayahNo){
