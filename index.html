@@ -3653,10 +3653,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(!o.hadiths || !o.hadiths.length){ cb(null); return; }
       var hs=o.hadiths, n0=hs.length, start=(seed*2654435761 >>> 0) % n0;
       function complete(t){
-        t=String(t||"").replace(/\s+/g," ").trim();
+        /* نجرّد التشكيل الأول: النص في الكتب مشكّل بأشكال مختلفة فالمطابقة الحرفية بتفشل */
+        t=String(t||"").replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,"").replace(/\s+/g," ").trim();
         if(t.length<90) return false;
-        if(/^قَالَ وَقَالَ|^قَالَ وَقَالَتْ|سَمِعْتُ أَبِي يَقُولُ/.test(t)) return false;
-        return /رَسُولُ اللَّهِ|رَسُولَ اللَّهِ|رَسُولِ اللَّهِ|النَّبِيِّ|النَّبِيَّ/.test(t);
+        if(/^قال وقال|^قال وقالت|سمعت أبي يقول/.test(t)) return false;
+        return t.indexOf("رسول الله")>=0 || t.indexOf("النبي")>=0;
       }
       var pick=-1;
       for(var k=0;k<n0;k++){ var idx=(start+k)%n0; if(complete(hs[idx].t)){ pick=idx; break; } }
