@@ -1408,9 +1408,9 @@ body.is-adhkar #adhkar-top{display:none!important}
 </div>
 <p class="tb-sheet-label">النسخة الاحتياطية</p>
 <div class="tb-bk-row">
-<button type="button" class="tb-loc-btn" id="bk-export">صدّر بياناتي</button>
-<button type="button" class="tb-loc-btn" id="bk-import-btn">استورد ملف</button>
-<input type="file" id="bk-file" accept="application/json,.json" hidden>
+<button type="button" class="tb-loc-btn" id="bk-export-set">صدّر بياناتي</button>
+<button type="button" class="tb-loc-btn" id="bk-import-set">استورد ملف</button>
+<input type="file" id="bk-file-set" accept="application/json,.json" hidden>
 </div>
 <div class="tb-bk-confirm" id="bk-confirm" hidden>
 <p class="tb-sheet-note2" id="bk-summary">…</p>
@@ -2940,7 +2940,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------- النسخة الاحتياطية ---------- */
   (function(){
-    var ex=el("bk-export"), im=el("bk-import-btn"), fi=el("bk-file"), st=el("bk-state");
+    var ex=el("bk-export"), im=el("bk-import"), fi=el("bk-file"), st=el("bk-state");
     if(!ex) return;
     function note(t){ if(st) st.textContent=t; }
     function collect(){
@@ -3684,7 +3684,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var uq=document.getElementById("us-q"), ug=document.getElementById("us-go");
     if(ug) ug.addEventListener("click", function(){ usSearch(uq?uq.value:""); });
     if(uq) uq.addEventListener("keydown", function(e){ if(e.key==="Enter") usSearch(uq.value); });
-    var ex=document.getElementById("bk-export");
+    var ex=document.getElementById("bk-export-set");
     if(ex) ex.addEventListener("click", function(){
       var payload={app:"الاستغفار نجاة", v:1, at:new Date().toISOString(), data:bkKeys()};
       var txt=JSON.stringify(payload);
@@ -3701,7 +3701,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         bkState("مش قادرين نصدّر ملف هنا. جرّب من المتصفح.");
       }
     });
-    var im=document.getElementById("bk-import"), fi=document.getElementById("bk-file");
+    var im=document.getElementById("bk-import-set"), fi=document.getElementById("bk-file-set");
     if(im && fi){
       im.addEventListener("click", function(){ fi.click(); });
       fi.addEventListener("change", function(){
@@ -4363,7 +4363,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ---------- مراجعة التحديث: صف واحد للويب وللتطبيق ---------- */
   var UPD={busy:false, web:"", nat:null};
   var UPD_AT_KEY="najah-upd-at", UPD_DONE_KEY="najah-upd-done", UPD_MANUAL_KEY="najah-manual";
-  (function(){ var v=document.getElementById("app-ver"); if(v) v.textContent="النسخة ١٫٤٫٥ · v69"; })();
+  (function(){
+    var v=document.getElementById("app-ver");
+    if(!v) return;
+    function paint(ver, sw){
+      var t="النسخة "+(ver? ver.versionName : "—");
+      if(sw) t+=" · "+sw;
+      v.textContent=t;
+    }
+    paint(null,null);
+    fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
+      var sw=null;
+      try{ if(navigator.serviceWorker && navigator.serviceWorker.controller){ var m=/najah-sw\/([^\s]+)/.exec(navigator.serviceWorker.controller.scriptURL||""); } }catch(e){}
+      paint(j, window.__swVer||null);
+    }).catch(function(){});
+  })();
   function updEl(id){ return document.getElementById(id); }
   function updEsc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   function updNat(){ try{ var n=window.NajahAndroid; return (n && typeof n.nextAlarm==="function")?n:null; }catch(e){ return null; } }
@@ -6005,6 +6019,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   })();
   /* ===== قارئ الكتب بالصفحات: نص حقيقي في أعمدة بمقاس الشاشة، والتقليب بالسحب ===== */
   (function(){
+    /* toAr محلية: الكود ده في IIFE مستقل فمش شايف toAr بتاعة السكربت الكبير */
+    function toAr(x){ return String(x).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
     var KEY="najah-pg-pos";
     function posAll(){ try{ return JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ return {}; } }
     function posGet(k){ var p=posAll(); return parseInt(p[k],10)||0; }
