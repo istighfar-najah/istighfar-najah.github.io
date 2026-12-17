@@ -22,7 +22,7 @@ a.alt{display:block;text-align:center;color:var(--gold);font-size:12.5px;margin-
 <p class="sub">نفس التطبيق اللي بتستخدمه، بس بيفضل شغّال في الخلفية عشان الأذان يضرب في معاده حتى والشاشة مقفولة.</p>
 
 <a class="go" id="dl" href="https://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk">نزّل الملف (APK)</a>
-<p class="meta" id="meta">بيتحمّل آخر إصدار…</p>
+<p class="meta" id="meta">٥٫٥ ميجا · الإصدار ١.٣٫٢</p>
 
 <div class="step"><b>١. افتح الصفحة دي في Chrome</b><span>لو فتحتها من واتساب أو فيسبوك، اضغط القائمة (⋮) واختار «فتح في المتصفح»، لأن المتصفحات اللي جوه التطبيقات بتمنع تنزيل ملفات APK.</span></div>
 <div class="step"><b>٢. اسمح بالتثبيت</b><span>لما ينزل الملف، اضغط عليه واختار «تثبيت». لو ظهرت رسالة «التثبيت من مصادر غير معروفة»، اسمح للمتصفح بالتثبيت مرة واحدة.</span></div>
@@ -30,25 +30,29 @@ a.alt{display:block;text-align:center;color:var(--gold);font-size:12.5px;margin-
 
 <a class="alt" href="https://github.com/istighfar-najah/istighfar-najah.github.io/releases/tag/android-latest">لو زرار التنزيل ماشتغلش، افتح صفحة الإصدار</a>
 <script>
-fetch("https://api.github.com/repos/istighfar-najah/istighfar-najah.github.io/releases/tags/android-latest",{headers:{"Accept":"application/vnd.github+json"}})
- .then(function(r){ return r.ok? r.json():null; }).then(function(j){
-   if(!j || !j.assets || !j.assets.length) return;
-   var a=j.assets[0], mb=(a.size/1048576).toFixed(1);
-   document.getElementById("dl").href=a.browser_download_url;
-   document.getElementById("meta").textContent=mb+" ميجا · "+a.name+" · آخر تحديث "+new Date(a.updated_at).toLocaleDateString("ar-EG");
- }).catch(function(){});
-</script>
-<script>
-/* رقم الإصدار والحجم بيتقروا من version.json مش مكتوبين بالإيد */
 (function(){
-  var el=document.getElementById("meta");
-  function ar(t){ return String(t).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
-  fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(v){
-    if(!el) return;
-    el.textContent="الإصدار "+ar(v.versionName||"")+(v.versionCode? " · بناء "+ar(v.versionCode) : "");
-    var a=document.querySelector('a[href$=".apk"], a[download]');
-    if(a && v.apk) a.href=v.apk;
-  }).catch(function(){ if(el) el.textContent=""; });
+  var st={size:null,ver:null}, done=false;
+  function ar(x){ return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];}); }
+  function paint(){
+    if(done) return;
+    var el=document.getElementById("meta"); if(!el) return;
+    if(st.size===null || st.ver===null) return;
+    el.textContent=st.size+" ميجا · الإصدار "+st.ver;
+    done=true;
+  }
+  fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok? r.json():null; }).then(function(j){
+    if(j && j.versionName) st.ver=ar(j.versionName);
+    paint();
+  }).catch(function(){});
+  fetch("https://api.github.com/repos/istighfar-najah/istighfar-najah.github.io/releases/tags/android-latest",{headers:{"Accept":"application/vnd.github+json"}})
+   .then(function(r){ return r.ok? r.json():null; }).then(function(j){
+     if(j && j.assets && j.assets.length){
+       var a=j.assets[0];
+       st.size=(a.size/1048576).toFixed(1);
+       var dl=document.getElementById("dl"); if(dl) dl.href=a.browser_download_url;
+     }
+     paint();
+   }).catch(function(){});
 })();
 </script>
 </body></html>
