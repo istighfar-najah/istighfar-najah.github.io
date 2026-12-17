@@ -3659,18 +3659,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if(/^قال وقال|^قال وقالت|سمعت أبي يقول/.test(t)) return false;
         return t.indexOf("رسول الله")>=0 || t.indexOf("النبي")>=0;
       }
-      /* لازم حديث يبان كامل في الكارت: نختار أقصر حديث كامل بادئين من موضع اليوم */
-      var pick=-1, best=-1, bestLen=1e9;
+      var DIA=/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640\u200f]/;
+      var MK=["قال رسول الله","قال النبي","أن رسول الله","أن النبي","عن النبي","سمعت رسول الله"];
+      /* المتن بس: بنقطع سلسلة الإسناد عند أول علامة متن، والنص المتبقي حرفي من المصدر */
+      function matn(t){
+        var p="", map=[];
+        for(var i=0;i<t.length;i++){ var ch=t.charAt(i); if(DIA.test(ch)) continue; p+=ch; map.push(i); }
+        var bestS=-1;
+        for(var m=0;m<MK.length;m++){
+          var j=p.indexOf(MK[m]);
+          if(j>0){ var s=map[j]; if(s>0 && (t.length-s)>=80 && (bestS<0 || s<bestS)) bestS=s; }
+        }
+        return bestS>0? t.slice(bestS) : "";
+      }
+      var pick=-1, pickT="", best=-1, bestT="", bestLen=1e9;
       for(var k=0;k<n0;k++){
         var idx=(start+k)%n0, tt=hs[idx].t;
         if(!complete(tt)) continue;
-        var L=String(tt).length;
-        if(L<bestLen){ bestLen=L; best=idx; }
-        if(pick<0 && L<=300){ pick=idx; break; }
+        var mm=matn(tt);
+        if(!mm) continue;
+        if(mm.length<bestLen){ bestLen=mm.length; best=idx; bestT=mm; }
+        if(mm.length>=80 && mm.length<=320){ pick=idx; pickT=mm; break; }
       }
-      if(pick<0) pick=best;
+      if(pick<0){ pick=best; pickT=bestT; }
       if(pick<0){ cb(null); return; }
-      cb({book:b.name, id:b.id, i:pick, n:hs[pick].n, t:hs[pick].t});
+      cb({book:b.name, id:b.id, i:pick, n:hs[pick].n, t:pickT});
     }).catch(function(){ cb(null); });
   }
   function paintDaily(){
