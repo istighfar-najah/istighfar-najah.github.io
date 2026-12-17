@@ -35,11 +35,11 @@ public class AdhanService extends Service {
     private int startVolume = -1;
     private long lastSelfChange = 0L;
 
-    @Override
     /** يمنع الأذان مرتين: نفس الصلاة في أقل من ١٢٠ ثانية تتجاهل */
     private static String lastLabel = null;
     private static long lastAt = 0L;
 
+    @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent != null && "stop".equals(intent.getAction())) { stopSelf(); return START_NOT_STICKY; }
         String dupLabel = intent != null ? intent.getStringExtra("label") : null;
