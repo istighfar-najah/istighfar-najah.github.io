@@ -1,1 +1,6 @@
-{"versionCode": 15, "versionName": "1.4.7", "apk": "https://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk", "notes": "سهم رجوع ثابت في كل صفحة يرجعك للمكان اللي جيت منه، والكتب بقت صفحات بتتقلب بالسحب برقم صفحة، وتصحيحات في نص الأذكار ورياض الصالحين، وتحسينات في صفحة المصحف."}
+{
+  "versionCode": 16,
+  "versionName": "1.4.8",
+  "apk": "https://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk",
+  "notes": "إصلاح الأذان اللي كان بيأذن مرتين، ولينك إنستجرام بقى يفتح في تطبيق إنستجرام، وصفحة الرقية الشرعية جوه الأذكار، وإصلاحات في النسخ الاحتياطي ورقم صفحة الكتب."
+}
