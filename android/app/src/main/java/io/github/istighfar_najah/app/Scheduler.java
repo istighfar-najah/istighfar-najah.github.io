@@ -27,9 +27,12 @@ public class Scheduler {
         long now = System.currentTimeMillis();
         Schedule.Item[] items = Schedule.items(ctx);
         boolean exact = canExact(ctx);
+        java.util.HashSet<String> seen = new java.util.HashSet<>();
         for (int i = 0; i < items.length; i++) {
             Schedule.Item it = items[i];
             if (it.at <= now + 2000L) continue;
+            /* نفس الصلاة بنفس الوقت ما تتجدولش مرتين */
+            if (!seen.add(it.key + "@" + it.at)) continue;
             PendingIntent pi = pending(ctx, it, i);
             try {
                 if (exact) {

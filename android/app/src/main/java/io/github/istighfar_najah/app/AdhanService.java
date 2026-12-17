@@ -36,8 +36,20 @@ public class AdhanService extends Service {
     private long lastSelfChange = 0L;
 
     @Override
+    /** يمنع الأذان مرتين: نفس الصلاة في أقل من ١٢٠ ثانية تتجاهل */
+    private static String lastLabel = null;
+    private static long lastAt = 0L;
+
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent != null && "stop".equals(intent.getAction())) { stopSelf(); return START_NOT_STICKY; }
+        String dupLabel = intent != null ? intent.getStringExtra("label") : null;
+        long nowMs = System.currentTimeMillis();
+        if (dupLabel != null && dupLabel.equals(lastLabel) && (nowMs - lastAt) < 120000L) {
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        lastLabel = dupLabel;
+        lastAt = nowMs;
         String label = intent != null ? intent.getStringExtra("label") : null;
         if (label == null) label = "الصلاة";
         createChannel();
