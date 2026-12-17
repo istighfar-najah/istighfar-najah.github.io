@@ -3347,8 +3347,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var on=(typeof window.najahFavHas==="function" && window.najahFavHas("hadith", ref))? " on":"";
       var l1="حديث "+toAr(h.n)+(h.c? " · "+esc2(h.c) : "");
       var l2=h.g? esc2(h.g) : "";
-      return '<div class="tb-hd-item"><button type="button" class="tb-hd-body"><span class="tb-hd-n">'+toAr(h.n)+'</span>'
-        +'<p>'+esc2(h.t)+'</p></button>'
+      /* div مش button: الزرار مابيتقسمش بين صفحات قارئ الكتب فبيسيب الصفحة فاضية */
+      return '<div class="tb-hd-item"><div class="tb-hd-body" role="button" tabindex="0"><span class="tb-hd-n">'+toAr(h.n)+'</span>'
+        +'<p>'+esc2(h.t)+'</p></div>'
         +'<div class="tb-hd-info" hidden><span>'+l1+'</span>'+(l2? '<span>'+l2+'</span>':'')+'</div>'
         +'<div class="tb-fav-row"><button type="button" class="tb-fav'+on+'" data-fav="'+esc2(ref)+'" aria-label="أضف للمفضلة">★</button></div></div>';
     }
@@ -3367,10 +3368,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       Array.prototype.forEach.call(l.querySelectorAll(".tb-hd-body"), function(b){
         if(b.getAttribute("data-bound")) return;
         b.setAttribute("data-bound","1");
-        b.addEventListener("click", function(){
-          var pnl=b.parentNode.querySelector(".tb-hd-info");
-          if(pnl) pnl.hidden=!pnl.hidden;
-        });
+        function tog(){ var pnl=b.parentNode.querySelector(".tb-hd-info"); if(pnl) pnl.hidden=!pnl.hidden; }
+        b.addEventListener("click", tog);
+        b.addEventListener("keydown", function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); tog(); } });
       });
       Array.prototype.forEach.call(l.querySelectorAll("[data-fav]"), function(b){
         if(b.getAttribute("data-bound")) return;
@@ -5025,6 +5025,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------- تفسير ابن كثير: تنزيل عند أول فتح للسورة، وتخزين مضغوط دايم ---------- */
   var TAF_URL="https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/ar-tafsir-ibn-kathir/";
+  /* نفس المستودع ونفس الملفات: بعض السور بترجع 403 من jsDelivr، فبنجيبها من raw.github */
+  var TAF_URL2="https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/ar-tafsir-ibn-kathir/";
   var TAF_CREDIT="تفسير القرآن العظيم — الحافظ ابن كثير";
 
   var TDB=null, TAFC={}, CAN_GZ=(typeof CompressionStream==="function" && typeof DecompressionStream==="function");
@@ -5062,9 +5064,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(rec && rec.gz) return ungzBytes(rec.gz).then(function(b){ var a=parseArr(b); TAFC[n]=a; return a; });
       if(rec && rec.text){ var a2=JSON.parse(rec.text); TAFC[n]=a2; return a2; }
       return fetch(TAF_URL+n+".json",{cache:"no-store"}).then(function(r){
-        if(!r.ok) throw new Error("http "+r.status);
-        return r.arrayBuffer();
-      }).then(function(buf){
+        if(r.ok) return r;
+        return fetch(TAF_URL2+n+".json",{cache:"no-store"}).then(function(r2){
+          if(!r2.ok) throw new Error("http "+r2.status);
+          return r2;
+        });
+      }).then(function(r){ return r.arrayBuffer(); }).then(function(buf){
         var arr=parseArr(buf);
         var need=(q && q.surahs[n-1]) ? q.surahs[n-1].ayahs.length : 0;
         var bad=(!Array.isArray(arr) || !arr.length || (need && arr.length!==need) || arr.some(function(x){ return !x || !String(x.text||"").trim(); }));
