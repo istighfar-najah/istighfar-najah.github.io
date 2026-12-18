@@ -90,8 +90,8 @@ jobs:
       - name: Publish review build
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-review
-          name: "تطبيق أندرويد — نسخة مراجعة"
+          tag_name: android-review-2
+          name: "تطبيق أندرويد — نسخة مراجعة ٢"
           body: |
             بناء مراجعة للاستغفار نجاة. مش منشور للمستخدمين، ومش مربوط بـ version.json.
           files: out/istighfar-najah.apk
