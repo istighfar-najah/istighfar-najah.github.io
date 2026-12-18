@@ -8,9 +8,16 @@ android {
         applicationId "io.github.istighfar_najah.app"
         minSdk 23
         targetSdk 34
-        versionCode 17
-        versionName "1.5.0"
+        versionCode 18
+        versionName "1.5.1"
+
+        /* الصفحة اللي الويب فيو بيفتحها. الافتراضي هو الموقع الرسمي،
+           والبناء التجريبي بيغيّرها بـ -PstartUrl=... من غير ما نلمس الافتراضي */
+        def startUrl = (project.findProperty("startUrl") ?: "https://istighfar-najah.github.io/").toString()
+        buildConfigField "String", "START_URL", "\"${startUrl}\""
     }
+
+    buildFeatures { buildConfig true }
 
     signingConfigs {
         release {
