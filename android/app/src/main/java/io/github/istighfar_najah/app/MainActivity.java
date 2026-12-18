@@ -26,7 +26,8 @@ import androidx.core.content.ContextCompat;
 /** غلاف بسيط حوالين الموقع، ومعاه جسر بياخد مواقيت الصلاة من الصفحة نفسها */
 public class MainActivity extends AppCompatActivity {
 
-    private static final String START_URL = "https://istighfar-najah.github.io/";
+    /* الصفحة بتيجي من build.gradle: الموقع الرسمي افتراضيًا، وصفحة الاختبار في بناء المراجعة */
+    private static final String START_URL = BuildConfig.START_URL;
     private WebView web;
 
     @SuppressLint("SetJavaScriptEnabled")
