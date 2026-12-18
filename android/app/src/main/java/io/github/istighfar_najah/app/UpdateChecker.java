@@ -33,6 +33,9 @@ import java.util.concurrent.Executors;
 public class UpdateChecker {
 
     public static final String VERSION_URL = "https://istighfar-najah.github.io/version.json";
+    /** آخر رابط نسخة أحدث اتلقى في الفحص، الصفحة بتستخدمه في زر التحديث */
+    public static volatile String latestApk = null;
+
     public static final String APK_URL =
             "https://github.com/istighfar-najah/istighfar-najah.github.io/releases/download/android-latest/istighfar-najah.apk";
 
@@ -120,6 +123,7 @@ public class UpdateChecker {
                     if (manual) toastOn(a, "التطبيق على آخر نسخة (" + currentName(a) + ")");
                     return;
                 }
+                latestApk = i.apk;      /* زر التحديث في الصفحة بيستخدم الرابط ده */
                 if (!manual) {
                     long shown = a.getSharedPreferences(PREFS, 0).getLong("shown_" + i.code, 0);
                     if (now - shown < DIALOG_EVERY) return;
@@ -147,6 +151,18 @@ public class UpdateChecker {
         });
     }
 
+    /** التحديث من جوه التطبيق: تنزيل بتقدّم، وبعدين مثبّت أندرويد */
+    public static void startUpdate(final Activity a, final String url) {
+        latestApk = url;
+        toastOn(a, "بننزّل النسخة الجديدة…");
+        Updater.start(a, url, new Updater.Cb() {
+            @Override public void progress(int pct, long done, long total) {
+                if (pct >= 0 && pct % 20 == 0) toastOn(a, "التنزيل " + pct + "%");
+            }
+            @Override public void done(boolean ok, String msg) { toastOn(a, msg); }
+        });
+    }
+
     /* ---------- الرسالة ---------- */
 
     private static void showDialog(final Activity a, final Info i) {
@@ -157,7 +173,7 @@ public class UpdateChecker {
         new AlertDialog.Builder(a)
                 .setTitle("في نسخة جديدة")
                 .setMessage(msg)
-                .setPositiveButton("حدّث", (d, w) -> openInBrowser(a, i.apk))
+                .setPositiveButton("حدّث", (d, w) -> startUpdate(a, i.apk))
                 .setNegativeButton("بعدين", (d, w) -> { })
                 .setCancelable(true)
                 .show();

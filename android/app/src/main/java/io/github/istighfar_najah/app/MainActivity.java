@@ -144,6 +144,17 @@ public class MainActivity extends AppCompatActivity {
         }, 2500);
     }
 
+
+    private void js(final String code) {
+        runOnUiThread(new Runnable() { @Override public void run() {
+            try { if (web != null) web.evaluateJavascript(code, null); } catch (Exception ignored) { }
+        }});
+    }
+    private static String jsStr(String t) {
+        if (t == null) return "''";
+        return "'" + t.replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ") + "'";
+    }
+
     /** بيفتح الرابط بره الويب فيو (متصفح/واتساب/تليفون)، وبيرجّع false لو مفيش تطبيق */
     private boolean openExternally(String url) {
         try {
@@ -252,6 +263,33 @@ public class MainActivity extends AppCompatActivity {
 
     /** الجسر اللي الصفحة بتنادي عليه */
     private class Bridge {
+        /** الصفحة بتطلب تحديث النسخة: ننزّل ونسلّم للمثبّت، وبنبلّغ التقدّم للصفحة */
+        @JavascriptInterface
+        public void updateApp(final String url) {
+            runOnUiThread(new Runnable() { @Override public void run() {
+                if (UpdateChecker.latestApk == null || UpdateChecker.latestApk.isEmpty()) {
+                    js("window.__upd && window.__upd({ok:false,msg:'مفيش رابط تحديث معروف دلوقتي. اضغط «مراجعة التحديث» الأول.'})");
+                    return;
+                }
+                final String link = (url != null && url.startsWith("https://")) ? url : UpdateChecker.latestApk;
+                js("window.__upd && window.__upd({start:true})");
+                Updater.start(MainActivity.this, link, new Updater.Cb() {
+                    @Override public void progress(int pct, long done, long total) {
+                        js("window.__upd && window.__upd({pct:" + pct + ",done:" + done + ",total:" + total + "})");
+                    }
+                    @Override public void done(boolean ok, String msg) {
+                        js("window.__upd && window.__upd({ok:" + ok + ",msg:" + jsStr(msg) + "})");
+                    }
+                });
+            }});
+        }
+
+        @JavascriptInterface
+        public String appVersion() { return UpdateChecker.currentName(MainActivity.this); }
+
+        @JavascriptInterface
+        public boolean canInstallApps() { return Updater.canInstall(MainActivity.this); }
+
         @JavascriptInterface
         public void setSchedule(String json) {
             Schedule.save(MainActivity.this, json);
