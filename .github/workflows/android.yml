@@ -6,6 +6,11 @@ on:
       - "android/**"
       - ".github/workflows/android.yml"
   workflow_dispatch:
+    inputs:
+      release:
+        description: "انشر للمستخدمين (android-latest) بالصفحة الرسمية"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -53,7 +58,13 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           set -o pipefail
-          gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/build.log"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.release }}" = "true" ]; then
+            URL="https://istighfar-najah.github.io/"
+          else
+            URL="https://istighfar-najah.github.io/preview3.html"
+          fi
+          echo "WebView start URL: $URL"
+          gradle assembleRelease --no-daemon --stacktrace -PstartUrl="$URL" 2>&1 | tee "$RUNNER_TEMP/build.log"
 
       - name: Show build errors in the run summary
         if: steps.build.outcome != 'success'
