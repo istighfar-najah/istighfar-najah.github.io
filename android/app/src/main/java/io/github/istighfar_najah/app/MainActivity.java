@@ -280,11 +280,12 @@ public class MainActivity extends AppCompatActivity {
         @JavascriptInterface
         public void updateApp(final String url) {
             runOnUiThread(new Runnable() { @Override public void run() {
-                if (UpdateChecker.latestApk == null || UpdateChecker.latestApk.isEmpty()) {
+                /* الرابط اللي الصفحة بعتته هو الأساس — مش شرط إن التطبيق يكون سجّل رابط بنفسه */
+                final String link = (url != null && url.startsWith("https://")) ? url : UpdateChecker.latestApk;
+                if (link == null || link.isEmpty()) {
                     js("window.__upd && window.__upd({ok:false,msg:'مفيش رابط تحديث معروف دلوقتي. اضغط «مراجعة التحديث» الأول.'})");
                     return;
                 }
-                final String link = (url != null && url.startsWith("https://")) ? url : UpdateChecker.latestApk;
                 js("window.__upd && window.__upd({start:true})");
                 Updater.start(MainActivity.this, link, new Updater.Cb() {
                     @Override public void progress(int pct, long done, long total) {
