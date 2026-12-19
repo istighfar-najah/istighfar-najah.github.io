@@ -12,13 +12,13 @@ on:
         type: boolean
         default: false
       version_code:
-        description: "versionCode للإنتاج (لازم أعلى من آخر نسخة مراجعة)"
+        description: "versionCode للإنتاج (لازم أعلى من آخر نسخة مراجعة ١٩)"
         type: string
-        default: "19"
+        default: "20"
       version_name:
         description: "versionName للإنتاج"
         type: string
-        default: "1.5.2"
+        default: "1.5.3"
 
 permissions:
   contents: write
@@ -70,12 +70,12 @@ jobs:
             URL="https://istighfar-najah.github.io/"
             VC="${{ inputs.version_code }}"
             VN="${{ inputs.version_name }}"
-            if [ -z "$VC" ]; then VC=19; fi
-            if [ -z "$VN" ]; then VN="1.5.2"; fi
+            if [ -z "$VC" ]; then VC=20; fi
+            if [ -z "$VN" ]; then VN="1.5.3"; fi
           else
             URL="https://istighfar-najah.github.io/preview3.html"
-            VC="18"
-            VN="1.5.1"
+            VC="19"
+            VN="1.5.2-review1"
           fi
           echo "WebView start URL: $URL — version $VN ($VC)"
           gradle assembleRelease --no-daemon --stacktrace -PstartUrl="$URL" -PversionCode="$VC" -PversionName="$VN" 2>&1 | tee "$RUNNER_TEMP/build.log"
@@ -116,10 +116,11 @@ jobs:
         if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-review-${{ github.run_number }}
-          name: "تطبيق أندرويد — نسخة مراجعة ٢"
+          tag_name: android-review-latest
+          name: "تطبيق أندرويد — نسخة المراجعة"
           body: |
             بناء مراجعة للاستغفار نجاة. مش منشور للمستخدمين، ومش مربوط بـ version.json.
+            الرابط ثابت (نفس التاج كل بناء) عشان زر «تحديث» جوه نسخة المراجعة يلاقي النسخة الجديدة.
           files: out/istighfar-najah.apk
           make_latest: false
 
