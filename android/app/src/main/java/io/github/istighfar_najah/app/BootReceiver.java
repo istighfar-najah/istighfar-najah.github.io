@@ -8,6 +8,9 @@ import android.content.Intent;
 public class BootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context ctx, Intent intent) {
+        /* بنعيد الجدولة، وبعدها بنرجّع الإشعار الدائم والودجت من غير ما التطبيق يتفتح */
         Scheduler.scheduleAll(ctx);
+        try { Notifier.updateNextPrayer(ctx); } catch (Exception ignored) { }
+        try { PrayerWidget.update(ctx); } catch (Exception ignored) { }
     }
 }

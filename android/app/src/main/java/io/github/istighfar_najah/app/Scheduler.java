@@ -54,6 +54,8 @@ public class Scheduler {
                 Log.w(TAG, "schedule failed for " + it.label, e);
             }
         }
+        /* الودجت بيتحدّث مع كل جدولة: بعد أذان، بعد ريستارت، وأول ما المواقيت تتغير */
+        try { PrayerWidget.update(ctx); } catch (Exception ignored) { }
     }
 
     /** أقرب أذان جاي، بصيغة JSON للصفحة */

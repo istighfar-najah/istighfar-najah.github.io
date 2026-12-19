@@ -22,18 +22,17 @@ public class Notifier {
         String json = Scheduler.nextAlarmJson(ctx);
         String title = "الصلاة الجاية";
         String body = "مفيش أذان متظبط";
+        long at = 0L;
         try {
             JSONObject o = new JSONObject(json);
             if (o.has("at")) {
-                long at = o.getLong("at");
-                long mins = Math.max(0, (at - System.currentTimeMillis()) / 60000L);
+                at = o.getLong("at");
                 java.util.Calendar c = java.util.Calendar.getInstance();
                 c.setTimeInMillis(at);
                 int h = c.get(java.util.Calendar.HOUR_OF_DAY), m = c.get(java.util.Calendar.MINUTE);
                 int h12 = h % 12; if (h12 == 0) h12 = 12;
                 String ap = h < 12 ? "ص" : "م";
-                body = o.optString("label", "") + " " + h12 + ":" + (m < 10 ? "0" + m : m) + " " + ap
-                        + " · فاضل " + (mins / 60 > 0 ? (mins / 60) + " س " : "") + (mins % 60) + " د";
+                body = o.optString("label", "") + " " + h12 + ":" + (m < 10 ? "0" + m : m) + " " + ap;
             }
         } catch (Exception ignored) {}
 
@@ -54,6 +53,13 @@ public class Notifier {
                 .setContentIntent(pi)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true);
+        /* العدّاد التنازلي بيتحرك في الإشعار نفسه من غير ما التطبيق يشتغل،
+           فمابيقفش على رقم قديم والتطبيق مقفول. */
+        if (at > System.currentTimeMillis()) {
+            b.setUsesChronometer(true);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) b.setChronometerCountDown(true);
+            b.setWhen(at);
+        }
         nm.notify(ID, b.build());
     }
 

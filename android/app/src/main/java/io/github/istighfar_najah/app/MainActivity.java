@@ -437,6 +437,10 @@ public class MainActivity extends AppCompatActivity {
             else startService(svc);
         }
 
+        /** الصفحة بتطلب إضافة ودجت الصلاة الجاية للشاشة الرئيسية */
+        @JavascriptInterface
+        public boolean addWidget() { return PrayerWidget.requestPin(MainActivity.this); }
+
         @JavascriptInterface
         public String nextAlarm() {
             return Scheduler.nextAlarmJson(MainActivity.this);
