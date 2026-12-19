@@ -8,9 +8,9 @@ android {
         applicationId "io.github.istighfar_najah.app"
         minSdk 23
         targetSdk 34
-        /* نسخة المراجعة 18، ونسخة الإنتاج لازم تبقى أعلى (19) عشان فحص التحديث يلاقيها */
-        versionCode ((project.findProperty("versionCode") ?: "18") as Integer)
-        versionName (project.findProperty("versionName") ?: "1.5.1").toString()
+        /* نسخة المراجعة 19، ونسخة الإنتاج لازم تبقى أعلى (20) عشان فحص التحديث يلاقيها */
+        versionCode ((project.findProperty("versionCode") ?: "19") as Integer)
+        versionName (project.findProperty("versionName") ?: "1.5.2-review1").toString()
 
         /* الصفحة اللي الويب فيو بيفتحها. الافتراضي هو الموقع الرسمي،
            والبناء التجريبي بيغيّرها بـ -PstartUrl=... من غير ما نلمس الافتراضي */
