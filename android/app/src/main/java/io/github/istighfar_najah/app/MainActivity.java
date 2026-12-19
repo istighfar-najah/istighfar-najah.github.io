@@ -140,9 +140,21 @@ public class MainActivity extends AppCompatActivity {
         /* فحص النسخة الجديدة بعد ما الصفحة تظهر، ولو المستخدم جه من إشعار التحديث نكمّل على طول */
         web.postDelayed(() -> {
             String apk = getIntent() == null ? null : getIntent().getStringExtra("update");
-            if (apk != null && apk.startsWith("https://")) UpdateChecker.openInBrowser(this, apk);
+            /* المستخدم داس على إشعار التحديث: بننزّل جوه التطبيق على طول، مش في المتصفح */
+            if (apk != null && apk.startsWith("https://")) UpdateChecker.startInApp(this, apk);
             else UpdateChecker.check(this, false);
         }, 2500);
+
+        /* أول تشغيل: نطلب صلاحية المنبهات الدقيقة وتوفير البطارية مرة واحدة،
+           من غيرها أندرويد بيمدّد وقت الأذان. */
+        try {
+            boolean asked = getSharedPreferences("najah_native", 0).getBoolean("perms_asked", false);
+            if (!asked) {
+                getSharedPreferences("najah_native", 0).edit().putBoolean("perms_asked", true).apply();
+                web.postDelayed(() -> { askExactAlarm(); }, 6000);
+                web.postDelayed(() -> { askBattery(); }, 9000);
+            }
+        } catch (Exception ignored) {}
     }
 
 
@@ -380,13 +392,18 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public void downloadUpdate() {
-            runOnUiThread(() -> UpdateChecker.openInBrowser(MainActivity.this, UpdateChecker.APK_URL));
+            runOnUiThread(() -> UpdateChecker.startInApp(MainActivity.this, UpdateChecker.APK_URL));
         }
+
+        /** نسخة المراجعة ولا نسخة الناس؟ الصفحة بتختار ملف النسخ على أساسها */
+        @JavascriptInterface
+        public boolean isReview() { return UpdateChecker.isReview(); }
 
         /** صف «مراجعة التحديث» بينادي الدالة دي بالرابط اللي في version.json */
         @JavascriptInterface
         public void openUpdatePage(String url) {
-            runOnUiThread(() -> UpdateChecker.openInBrowser(MainActivity.this, url));
+            /* نفس المسار الجديد: تنزيل وتثبيت جوه التطبيق. المتصفح آخر حل بس. */
+            runOnUiThread(() -> UpdateChecker.startInApp(MainActivity.this, url));
         }
 
         @JavascriptInterface

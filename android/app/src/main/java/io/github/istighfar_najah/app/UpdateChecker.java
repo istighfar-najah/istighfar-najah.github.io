@@ -33,6 +33,16 @@ import java.util.concurrent.Executors;
 public class UpdateChecker {
 
     public static final String VERSION_URL = "https://istighfar-najah.github.io/version.json";
+    /** نسخة المراجعة بتقرا ملف نسخ المراجعة، عشان التجربة ماتلمسش نسخة الناس */
+    public static final String VERSION_URL_REVIEW = "https://istighfar-najah.github.io/version-review.json";
+
+    /** البناء ده بيشاور على preview3؟ يبقى نسخة مراجعة */
+    public static boolean isReview() {
+        try { return BuildConfig.START_URL != null && BuildConfig.START_URL.contains("preview3"); }
+        catch (Exception e) { return false; }
+    }
+
+    public static String versionUrl() { return isReview() ? VERSION_URL_REVIEW : VERSION_URL; }
     /** آخر رابط نسخة أحدث اتلقى في الفحص، الصفحة بتستخدمه في زر التحديث */
     public static volatile String latestApk = null;
 
@@ -72,7 +82,7 @@ public class UpdateChecker {
     static Info fetch() {
         HttpURLConnection c = null;
         try {
-            URL u = new URL(VERSION_URL + "?t=" + System.currentTimeMillis());
+            URL u = new URL(versionUrl() + "?t=" + System.currentTimeMillis());
             c = (HttpURLConnection) u.openConnection();
             c.setConnectTimeout(8000);
             c.setReadTimeout(8000);
@@ -148,6 +158,18 @@ public class UpdateChecker {
                 if (i == null || i.code <= currentCode(ctx)) return;
                 notifyUpdate(ctx, i);
             }
+        });
+    }
+
+    /** التحديث من جوه التطبيق: تنزيل بتقدّم، وبعدين مثبّت أندرويد — من غير متصفح */
+    public static void startInApp(final Activity a, final String url) {
+        String link = (url != null && url.startsWith("https://")) ? url : APK_URL;
+        latestApk = link;
+        Updater.start(a, link, new Updater.Cb() {
+            @Override public void progress(int pct, long done, long total) {
+                if (pct >= 0) toastOn(a, "التنزيل " + pct + "%");
+            }
+            @Override public void done(boolean ok, String msg) { toastOn(a, msg); }
         });
     }
 
