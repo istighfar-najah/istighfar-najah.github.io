@@ -1,4 +1,5 @@
 plugins { id 'com.android.application' }
+/* إعادة بناء بعد إضافة ودجت الصلاة الجاية */
 
 android {
     namespace 'io.github.istighfar_najah.app'
