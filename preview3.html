@@ -4767,7 +4767,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     setTimeout(function(){ try{ if(b && b.parentNode) b.parentNode.removeChild(b); }catch(e){} }, 12000);
   }
   /* ---------- مراجعة التحديث: صف واحد للويب وللتطبيق ---------- */
-  var UPD={busy:false, web:"", nat:null};
+  var UPD={busy:false, web:"", nat:null, apk:""};
   var UPD_AT_KEY="najah-upd-at", UPD_DONE_KEY="najah-upd-done", UPD_MANUAL_KEY="najah-manual";
   (function(){
     var v=document.getElementById("app-ver");
@@ -4901,11 +4901,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).then(function(j){
       var newer = j && (cur ? (j.versionCode && j.versionCode>cur) : (updVerCmp(j.versionName||"", curName)>0));
       if(newer){
-        var mode="";
+        var mode="", code=0;
+        try{ code=n.appVersionCode? n.appVersionCode():0; }catch(e){}
+        UPD.apk = j.apk || "";
         try{
-          /* الأساس: التنزيل والتثبيت جوه التطبيق نفسه — من غير متصفح ولا صفحة تنزيل */
-          if(typeof n.updateApp==="function"){ n.updateApp(j.apk||""); mode="inapp"; }
-          else if(n.openUpdatePage){ n.openUpdatePage(j.apk||""); mode="browser"; }
+          /* التنزيل جوه التطبيق متاح من نسخة ١٩. جسر النسخ الأقدم بيرفض لو مفيش رابط
+             محفوظ عنده، فبنسيبها تنزّل من صفحة التنزيل مرة واحدة وبعدها تتحدّث من جوه التطبيق. */
+          if(typeof n.updateApp==="function" && code>=19){ n.updateApp(UPD.apk); mode="inapp"; }
+          else if(n.openUpdatePage){ n.openUpdatePage(UPD.apk); mode="browser"; }
           else if(n.downloadUpdate){ n.downloadUpdate(); mode="browser"; }
         }catch(e){}
         return {isNew:true, started:!!mode, mode:mode, code:j.versionCode, name:j.versionName||""};
@@ -4949,8 +4952,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           UPD.busy=false; updEnable(true); updPaintVers();
           return;
         }
-        updState("new","في نسخة جديدة من التطبيق"+(natr.name?" ("+updEsc(natr.name)+")":"")+"، فتحنا صفحة التنزيل في المتصفح…");
-        updHelp("كمّل التنزيل في المتصفح وثبّت الملف من هناك. لو الموبايل سأل عن السماح بتثبيت التطبيقات، اسمح مرة واحدة. العدّاد والإعدادات بتفضل زي ما هي بعد التحديث.");
+        updState("new","في نسخة جديدة من التطبيق"+(natr.name?" ("+updEsc(natr.name)+")":"")+"، فتحنا صفحة التنزيل…");
+        updHelp("نسختك الحالية بتنزّل التحديث من صفحة التنزيل مرة واحدة بس. بعد ما تثبّتها، التحديثات الجاية هتتم جوه التطبيق من غير متصفح. العدّاد والإعدادات بتفضل زي ما هي.");
         UPD.busy=false; updEnable(true); updPaintVers();
         return;
       }
@@ -4986,7 +4989,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(o.start){ updState("busy","بننزّل النسخة الجديدة…"); updHelp(""); }
       if(typeof o.pct==="number" && o.pct>=0){ updState("busy","بننزّل النسخة الجديدة… "+toAr(o.pct)+"%"); }
       if(o.ok===true){ updState("ok", o.msg || "النسخة نزلت، كمّل التثبيت من المثبّت."); updHelp(""); }
-      else if(o.ok===false){ updState("err", o.msg || "التحديث مشي صح، جرّب تاني."); }
+      else if(o.ok===false){
+        var m=String(o.msg||"");
+        /* النسخ القديمة: جسرها بيرفض لما ميكونش عنده رابط محفوظ — بنكمّل من صفحة التنزيل */
+        if(/مفيش رابط تحديث/.test(m) && UPD.apk && UPD.nat && UPD.nat.openUpdatePage){
+          try{ UPD.nat.openUpdatePage(UPD.apk); }catch(e){}
+          updState("new","نسختك الحالية بتنزّل التحديث من صفحة التنزيل مرة واحدة…");
+          updHelp("بعد التثبيت، التحديثات الجاية هتتم جوه التطبيق من غير متصفح.");
+          return;
+        }
+        updState("err", o.msg || "التحديث مشي صح، جرّب تاني.");
+      }
     }catch(e){}
   };
   (function updInit(){
