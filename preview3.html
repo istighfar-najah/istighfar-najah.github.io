@@ -1503,6 +1503,8 @@ body.has-navback #q-menu-btn{left:10px!important}
 <p class="tb-sheet-label">التطبيق الأندرويد</p>
 <p class="tb-sheet-note2" id="native-state">…</p>
 <button type="button" class="tb-loc-btn" id="native-test">تجربة الأذان</button>
+<button type="button" class="tb-loc-btn" id="native-widget">أضف ودجت «الصلاة الجاية» للشاشة الرئيسية</button>
+<p class="tb-sheet-note2" id="native-widget-state" hidden></p>
 <div class="tb-notif">
 <div class="tb-notif-row"><label>صوت الأذان</label><input type="range" id="native-vol" min="0" max="100" step="5" value="100" style="flex:1;max-width:150px"></div>
 <div class="tb-notif-row"><label><input type="checkbox" id="native-silent"> شغّل الأذان حتى لو الموبايل صامت</label></div>
@@ -2019,6 +2021,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }catch(e){ st.textContent="مش قادرين نقرا حالة المنبّه."; }
     }
     if(tb) tb.addEventListener("click", function(){ try{ nat.testAdhan(); }catch(e){} });
+    /* ودجت الصلاة الجاية: بيقرا نفس جدول الأذان وبيعدّ لوحده على الشاشة الرئيسية */
+    var wb=el("native-widget"), wbs=el("native-widget-state");
+    if(wb){
+      if(typeof nat.addWidget!=="function"){ wb.hidden=true; }
+      else wb.addEventListener("click", function(){
+        var ok=false;
+        try{ ok=!!nat.addWidget(); }catch(e){}
+        if(wbs){
+          wbs.hidden=false;
+          wbs.textContent = ok
+            ? "أندرويد هيسألك تأكيد الإضافة — دوس «إضافة». الودجت بيوريك الصلاة الجاية وعدّاد الوقت الفاضل، وبيتحدّث لوحده."
+            : "موبايلك مش بيسمح بالإضافة من هنا. اضغط مطوّل على الشاشة الرئيسية → «الودجت» → الاستغفار نجاة → «الصلاة الجاية».";
+        }
+      });
+    }
     var vol=el("native-vol"), sil=el("native-silent"), nx=el("native-next"), stopB=el("native-stop");
     if(vol){ try{ vol.value=String(Math.round((nat.getAdhanVolume?nat.getAdhanVolume():1)*100)); }catch(e){}
       vol.addEventListener("change", function(){ try{ nat.setAdhanVolume(parseInt(vol.value,10)/100); }catch(e){} }); }
