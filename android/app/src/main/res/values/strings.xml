@@ -2,4 +2,6 @@
 <resources>
     <string name="app_name">الاستغفار نجاة</string>
     <string name="adhan_channel">الأذان</string>
+    <string name="widget_desc">الصلاة الجاية والوقت الفاضل</string>
+    <string name="widget_name">الصلاة الجاية</string>
 </resources>
