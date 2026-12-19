@@ -1394,7 +1394,9 @@ body.has-navback #q-menu-btn{left:10px!important}
   <button type="button" class="q-tab" data-qt="juz" role="tab">الأجزاء</button>
 </div>
 <div class="tb-qbar tb-qbar-search"><input class="tb-name-input" id="q-search" type="search" placeholder="ابحث في القرآن…"></div>
-<div class="tb-qbar tb-qbar-tools"><button type="button" class="tb-qresume" id="q-resume" hidden>متابعة القراءة</button><button type="button" class="tb-qresume" id="q-dlall">تحميل صوت السور المشهورة</button><span class="tb-time" id="q-dlstatus"></span></div>
+<div class="tb-qbar tb-qbar-tools"><button type="button" class="tb-qresume" id="q-resume" hidden>متابعة القراءة</button><button type="button" class="tb-qresume" id="q-dlall">تحميل صوت السور المشهورة</button>
+<button type="button" class="tb-qresume" id="q-dlpages">تنزيل المصحف كامل للأوفلاين</button><span class="tb-time" id="q-dlpages-state"></span>
+<span class="tb-time" id="q-dlstatus"></span></div>
 <div class="tb-qlist" id="q-list"><p class="tb-sec-intro">جاري تحميل المصحف…</p></div>
 <div class="tb-qread" id="q-read" hidden></div>
 </section>
@@ -1526,6 +1528,7 @@ body.has-navback #q-menu-btn{left:10px!important}
 <div class="tb-notif-row"><label><input type="checkbox" id="rem-sabah"> أذكار الصباح</label><input type="time" id="rem-sabah-t" value="06:30"></div>
 <div class="tb-notif-row"><label><input type="checkbox" id="rem-masa"> أذكار المساء</label><input type="time" id="rem-masa-t" value="17:30"></div>
 <p class="tb-sheet-note2" id="rem-state">التذكير بيوصل والتطبيق مفتوح أو في الخلفية. لو قفلت التطبيق مش هيوصل، ده حد المتصفح.</p>
+<script>(function(){try{if(window.NajahAndroid&&document.getElementById("rem-state"))document.getElementById("rem-state").textContent="التذكير بيتظبط في أندرويد نفسه، فبيوصل والتطبيق مقفول كمان. لو الإشعارات مرفوضة من إعدادات الموبايل، اسمح بيها للتطبيق.";}catch(e){}})();</script>
 </div>
 <p class="tb-sheet-label">النسخة الاحتياطية</p>
 <div class="tb-bk-row">
@@ -3071,6 +3074,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(v) o[k]=v; else delete o[k];
       prOffSet(o);
       try{ renderPrayer(); }catch(e){}
+      try{ pushNativeSchedule(); }catch(e){}
       paint();
       toast(v ? (label+(v>0?" اتأخّر ":" اتقدّم ")+toAr(Math.abs(v))+" دقيقة") : (label+" رجع زي الأصل"));
     }
@@ -3102,7 +3106,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     }
     paint();
-    if(reset) reset.addEventListener("click", function(){ prOffSet({}); paint(); try{ renderPrayer(); }catch(e){} toast("كل المواقيت رجعت زي الأصل"); });
+    if(reset) reset.addEventListener("click", function(){ prOffSet({}); paint(); try{ renderPrayer(); }catch(e){} try{ pushNativeSchedule(); }catch(e){} toast("كل المواقيت رجعت زي الأصل"); });
   })();
 
   /* ---------- تذكير الورد والختمة ---------- */
@@ -4742,7 +4746,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       v.textContent=t;
     }
     paint(null,null);
-    fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
+    fetch(updVerUrl()+"?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
       var sw=null;
       try{ if(navigator.serviceWorker && navigator.serviceWorker.controller){ var m=/najah-sw\/([^\s]+)/.exec(navigator.serviceWorker.controller.scriptURL||""); } }catch(e){}
       paint(j, window.__swVer||null);
@@ -4751,6 +4755,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function updEl(id){ return document.getElementById(id); }
   function updEsc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   function updNat(){ try{ var n=window.NajahAndroid; return (n && typeof n.nextAlarm==="function")?n:null; }catch(e){ return null; } }
+  /* نسخة المراجعة تقرا ملف نسخ المراجعة، ونسخة الناس تقرا version.json */
+  function updVerUrl(){
+    try{
+      var n=UPD.nat||window.NajahAndroid;
+      if(n && typeof n.isReview==="function" && n.isReview()) return "version-review.json";
+    }catch(e){}
+    /* النسخ القديمة اللي مفيهاش isReview: لو الصفحة نفسها صفحة المراجعة، تبقى نسخة مراجعة */
+    try{ if(String(location.pathname||"").indexOf("preview3")>=0) return "version-review.json"; }catch(e){}
+    return "version.json";
+  }
   function updState(kind, text){
     var p=updEl("upd-state"); if(!p) return;
     p.hidden=false; p.className="tb-sheet-note2 tb-upd-state is-"+kind;
@@ -4849,18 +4863,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        اللي التطبيق بيحطه بنفسه — من غيره كل فحص كان بيقول «في تحديث» ويوديه صفحة التنزيل */
     var curName=""; try{ curName=n.appVersionName?n.appVersionName():""; }catch(e){}
     if(!curName){ var ua=String(navigator.userAgent||""); var mm=/IstighfarNajah\/([0-9][0-9.]*)/.exec(ua); if(mm) curName=mm[1]; }
-    return fetch("version.json?t="+Date.now(), {cache:"no-store"}).then(function(r){
+    return fetch(updVerUrl()+"?t="+Date.now(), {cache:"no-store"}).then(function(r){
       if(!r.ok) throw new Error("http "+r.status);
       return r.json();
     }).then(function(j){
       var newer = j && (cur ? (j.versionCode && j.versionCode>cur) : (updVerCmp(j.versionName||"", curName)>0));
       if(newer){
-        var started=false;
+        var mode="";
         try{
-          if(n.openUpdatePage){ n.openUpdatePage(j.apk||""); started=true; }        /* النسخة الجديدة: المتصفح هو اللي بينزّل ويثبّت */
-          else if(n.downloadUpdate){ n.downloadUpdate(); started=true; }            /* شِل قديم: نفس المسار برضه بيفتح المتصفح */
+          /* الأساس: التنزيل والتثبيت جوه التطبيق نفسه — من غير متصفح ولا صفحة تنزيل */
+          if(typeof n.updateApp==="function"){ n.updateApp(j.apk||""); mode="inapp"; }
+          else if(n.openUpdatePage){ n.openUpdatePage(j.apk||""); mode="browser"; }
+          else if(n.downloadUpdate){ n.downloadUpdate(); mode="browser"; }
         }catch(e){}
-        return {isNew:true, started:started, code:j.versionCode, name:j.versionName||""};
+        return {isNew:true, started:!!mode, mode:mode, code:j.versionCode, name:j.versionName||""};
       }
       return {isNew:false};
     }).catch(function(){ return {offline:true}; });
@@ -4895,6 +4911,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return;
       }
       if(natr.isNew){
+        if(natr.mode==="inapp"){
+          updState("new","في نسخة جديدة من التطبيق"+(natr.name?" ("+updEsc(natr.name)+")":"")+"، بننزّلها جوه التطبيق دلوقتي…");
+          updHelp("التنزيل جوه التطبيق، وبعده هيفتح مثبّت أندرويد وتدوس «تثبيت». لو الموبايل سأل مرة واحدة عن السماح بتثبيت التطبيقات، اسمح. العدّاد والإعدادات بيفضلوا زي ما هم.");
+          UPD.busy=false; updEnable(true); updPaintVers();
+          return;
+        }
         updState("new","في نسخة جديدة من التطبيق"+(natr.name?" ("+updEsc(natr.name)+")":"")+"، فتحنا صفحة التنزيل في المتصفح…");
         updHelp("كمّل التنزيل في المتصفح وثبّت الملف من هناك. لو الموبايل سأل عن السماح بتثبيت التطبيقات، اسمح مرة واحدة. العدّاد والإعدادات بتفضل زي ما هي بعد التحديث.");
         UPD.busy=false; updEnable(true); updPaintVers();
@@ -4925,6 +4947,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
     }catch(e){}
   })();
+  /* التطبيق بيبلّغ تقدّم التنزيل من جوه نفسه */
+  window.__upd=function(o){
+    try{
+      o=o||{};
+      if(o.start){ updState("busy","بننزّل النسخة الجديدة…"); updHelp(""); }
+      if(typeof o.pct==="number" && o.pct>=0){ updState("busy","بننزّل النسخة الجديدة… "+toAr(o.pct)+"%"); }
+      if(o.ok===true){ updState("ok", o.msg || "النسخة نزلت، كمّل التثبيت من المثبّت."); updHelp(""); }
+      else if(o.ok===false){ updState("err", o.msg || "التحديث مشي صح، جرّب تاني."); }
+    }catch(e){}
+  };
   (function updInit(){
     var btn=updEl("upd-btn"); if(!btn) return;
     UPD.nat=updNat();
@@ -5243,7 +5275,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   /* ---------- تلاوة آية بآية مع تظليل ---------- */
-  var AYAH_BASE="https://cdn.islamic.network/quran/audio/128/ar.minshawi/";
+  /* المنشاوي مرتّل آية بآية: everyayah.com بيبعت CORS، فالتنزيل والتشغيل بدون نت بيشتغلوا
+     (islamic.network نفس التسجيل بالظبط بس من غير CORS، فالتحميل كان بيفشل). */
+  var AYAH_BASE="https://everyayah.com/data/Minshawy_Murattal_128kbps/";
   var HL_KEY="najah-hl";
   var offsets=null;
   function globalAyah(n,a){
@@ -5254,7 +5288,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function pad3s(x){ x=String(x); while(x.length<3) x="0"+x; return x; }
   function bundledPath(n,a){ return "audio/"+pad3s(n)+"/"+pad3s(a)+".mp3"; }
   function isBundled(n){ return !!(BUNDLED && BUNDLED.map && BUNDLED.map[n]); }
-  function ayahAudioUrl(n,a){ return isBundled(n) ? bundledPath(n,a) : (AYAH_BASE+globalAyah(n,a)+".mp3"); }
+  function ayahAudioUrl(n,a){ return isBundled(n) ? bundledPath(n,a) : (AYAH_BASE+pad3s(n)+pad3s(a)+".mp3"); }
   function hlOn(){ return st(HL_KEY,"1")!=="0"; }
   var ay={on:false, s:null, i:1, total:0};
   function markAyah(i, scroll){ /* التلاوة بدون أي تلوين أو متابعة تلقائية للآية */ }
@@ -5370,7 +5404,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           var url=ayahAudioUrl(n,a);
           c.match(url).then(function(hit){
             if(hit) return null;
-            return fetch(url,{mode:"no-cors"}).then(function(r){ if(r) return c.put(url,r); }).catch(function(){});
+            return fetch(url,{mode:"cors"}).then(function(r){
+              if(!r || !r.ok) return null;
+              return c.put(url, r.clone());
+            }).catch(function(){});
           }).then(function(){ done++; dlAyahBtn.textContent="بنزّل "+toAr(done)+"/"+toAr(total); next(a+1); })
             .catch(function(){ done++; next(a+1); });
         })(1);
@@ -6187,11 +6224,62 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var QIMG={on:(function(){ try{ return getSt("najah-qimg","1")!=="0"; }catch(e){ return true; } })()};
   var QIMG_LOCAL="pages/";
   var QIMG_CDN="https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/kfgqpc/hafs-wasat/";
+  var QIMG_RAW="https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/";
+  var QPC="najah-pages-v1";                 /* كاش صفحات المصحف — ما يتمسحش مع تحديث الموقع */
+  var QLOCAL_OK=null;                       /* هل في نسخة محلية من الصفحات جوه الموقع؟ */
   function qimgNum(p){ return ("00"+(p|0)).slice(-3); }
   function qimgSrc(p){ return QIMG_LOCAL+qimgNum(p)+".webp"; }
   function qimgCdn(p){ return QIMG_CDN+(p|0)+".jpg"; }
+  function qimgRaw(p){ return QIMG_RAW+(p|0)+".jpg"; }
+  function qlocalOk(){
+    if(QLOCAL_OK!==null) return Promise.resolve(QLOCAL_OK);
+    return fetch(QIMG_LOCAL+"001.webp",{method:"HEAD"}).then(function(r){ QLOCAL_OK=!!(r && r.ok); return QLOCAL_OK; })
+      .catch(function(){ QLOCAL_OK=false; return false; });
+  }
+  function qpcOpen(){ try{ return caches.open(QPC); }catch(e){ return Promise.reject(e); } }
+  function qpcGet(p){
+    return qpcOpen().then(function(c){ return c.match(qimgCdn(p)); }).catch(function(){ return null; });
+  }
+  /* رابط جاهز للصفحة: المحلي الأول، وبعده الكاش، وبعده الشبكة (وبنخزّنها) */
+  function qimgUrl(p){
+    return qlocalOk().then(function(local){
+      if(local) return qimgSrc(p);
+      return qpcGet(p).then(function(hit){
+        if(hit) return hit.blob().then(function(b){ return URL.createObjectURL(b); }).catch(function(){ return qimgCdn(p); });
+        return fetch(qimgCdn(p),{mode:"cors"}).then(function(r){
+          if(!r || !r.ok) throw new Error("http "+(r?r.status:"0"));
+          var copy=r.clone();
+          qpcOpen().then(function(c){ return c.put(qimgCdn(p), copy); }).catch(function(){});
+          return r.blob().then(function(b){ return URL.createObjectURL(b); });
+        }).catch(function(){
+          return fetch(qimgRaw(p),{mode:"cors"}).then(function(r){
+            if(!r || !r.ok) throw new Error("http");
+            var copy=r.clone();
+            qpcOpen().then(function(c){ return c.put(qimgCdn(p), copy); }).catch(function(){});
+            return r.blob().then(function(b){ return URL.createObjectURL(b); });
+          });
+        });
+      });
+    });
+  }
+  function qimgPreload(from,count){
+    qlocalOk().then(function(local){
+      if(local) return;
+      for(var p=from;p<from+count && p<=604;p++){
+        (function(pg){
+          qpcGet(pg).then(function(hit){
+            if(hit) return;
+            fetch(qimgCdn(pg),{mode:"cors"}).then(function(r){
+              if(!r || !r.ok) return null;
+              return qpcOpen().then(function(c){ return c.put(qimgCdn(pg), r.clone()); });
+            }).catch(function(){});
+          });
+        })(p);
+      }
+    });
+  }
   function qimgInner(p){
-    return '<div class="q-imgbox"><img class="q-img" src="'+qimgSrc(p)+'" alt="صفحة '+toAr(p)+' من المصحف" data-p="'+(p|0)+'" decoding="async" loading="eager">'
+    return '<div class="q-imgbox"><img class="q-img" alt="صفحة '+toAr(p)+' من المصحف" data-p="'+(p|0)+'" decoding="async" loading="eager">'
       +'<div class="q-imgload">بنجيب الصفحة…</div></div>';
   }
   function qimgWire(box,p){
@@ -6201,11 +6289,54 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function ok(){ if(ld && ld.parentNode) ld.parentNode.removeChild(ld); }
     im.addEventListener("load", ok);
     im.addEventListener("error", function(){
-      if(im.getAttribute("data-cdn")==="1"){ if(ld) ld.textContent="الصفحة "+toAr(p)+" مش عايزة تتحمّل — اتأكد من النت وجرّب تاني"; return; }
-      im.setAttribute("data-cdn","1"); im.src=qimgCdn(p);
+      if(im.getAttribute("data-try")==="1"){ if(ld) ld.textContent="الصفحة "+toAr(p)+" مش عايزة تتحمّل — اتأكد من النت وجرّب تاني"; return; }
+      im.setAttribute("data-try","1");
+      fetch(qimgRaw(p),{mode:"cors"}).then(function(r){ if(!r.ok) throw 0; return r.blob(); })
+        .then(function(b){ im.src=URL.createObjectURL(b); })
+        .catch(function(){ if(ld) ld.textContent="الصفحة "+toAr(p)+" مش عايزة تتحمّل — اتأكد من النت وجرّب تاني"; });
     });
+    qimgUrl(p).then(function(u){ im.src=u; }).catch(function(){
+      if(ld) ld.textContent="الصفحة "+toAr(p)+" مش عايزة تتحمّل — اتأكد من النت وجرّب تاني";
+    });
+    qimgPreload(p+1, 2);
     if(im.complete && im.naturalWidth) ok();
   }
+  /* تنزيل المصحف كله على الجهاز عشان يقرا بدون نت */
+  function qimgDownloadAll(btn, status){
+    if(window.__qpBusy) return;
+    window.__qpBusy=true;
+    var total=604, done=0, okc=0, i=0, workers=4, active=0;
+    if(btn){ btn.disabled=true; }
+    try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+    function paint(){ if(status) status.textContent=toAr(okc)+" / "+toAr(total); if(btn) btn.textContent="بنزّل المصحف… "+toAr(Math.round(okc*100/total))+"%"; }
+    paint();
+    qpcOpen().then(function(c){
+      function next(){
+        if(i>=total && active===0){ window.__qpBusy=false; if(btn){ btn.disabled=false; btn.textContent="المصحف كامل على الجهاز ✓"; btn.classList.add("is-on"); } paint(); return; }
+        while(active<workers && i<total){
+          var pg=++i; active++;
+          (function(p){
+            c.match(qimgCdn(p)).then(function(hit){
+              if(hit){ okc++; return null; }
+              return fetch(qimgCdn(p),{mode:"cors"}).then(function(r){
+                if(!r || !r.ok) throw 0;
+                return c.put(qimgCdn(p), r.clone()).then(function(){ okc++; });
+              }).catch(function(){ return fetch(qimgRaw(p),{mode:"cors"}).then(function(r){
+                if(!r || !r.ok) throw 0;
+                return c.put(qimgCdn(p), r.clone()).then(function(){ okc++; });
+              }).catch(function(){}); });
+            }).catch(function(){}).then(function(){
+              done++; active--;
+              if(done%5===0 || active===0) paint();
+              next();
+            });
+          })(pg);
+        }
+      }
+      next();
+    }).catch(function(){ window.__qpBusy=false; if(btn){ btn.disabled=false; btn.textContent="مش قادرين ننزّل المصحف"; } });
+  }
+  try{ window.__qimgDownloadAll=qimgDownloadAll; window.__qimgUrl=qimgUrl; }catch(e){}
   function mountImg(p){
     var read=document.getElementById("q-read"), pg=document.getElementById("q-page");
     if(!read || !pg) return;
@@ -6392,12 +6523,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function next(){
       if(i<seq.length){
         var pr=seq[i++];
-        au.src=AYAH_BASE+globalAyah(pr[0],pr[1])+".mp3";
+        au.src=ayahAudioUrl(pr[0],pr[1]);
         au.play().catch(function(){});
         return;
       }
       if(zi<zk.length){ au.src=zk[zi++]; au.play().catch(function(){}); return; }
-      if(!lastDone){ lastDone=true; au.src=AYAH_BASE+globalAyah(RQ_LAST.s,RQ_LAST.a1)+".mp3"; au.play().catch(function(){}); return; }
+      if(!lastDone){ lastDone=true; au.src=ayahAudioUrl(RQ_LAST.s,RQ_LAST.a1); au.play().catch(function(){}); return; }
       if(note) note.textContent="خلصت الرقية الشرعية ✓";
     }
     au.onended=next; next();
@@ -6584,6 +6715,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   var FEATURED=[1,36,55,67,56,59,44,50,68,78,62,89,93,94,97,112,113,114];
   var dlall=document.getElementById("q-dlall"), dlstatus=document.getElementById("q-dlstatus");
+  var dlpages=document.getElementById("q-dlpages"), dlpagesState=document.getElementById("q-dlpages-state");
+  if(dlpages) dlpages.addEventListener("click", function(){
+    if(dlpages.classList.contains("is-on")) return;
+    qimgDownloadAll(dlpages, dlpagesState);
+  });
   if(dlall) dlall.addEventListener("click", function(){
     dlall.disabled=true;
     var i=0;

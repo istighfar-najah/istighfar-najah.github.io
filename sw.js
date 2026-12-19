@@ -1,8 +1,10 @@
 /* خدمة العمل بدون إنترنت — نسخة التطبيق تتغير مع كل نشر */
-const VERSION = "v118";
+const VERSION = "v119";
 const APP_CACHE = "najah-app-" + VERSION;
 const DATA_CACHE = "najah-data-v2";     /* quran.json — ما يتنزّلش تاني مع كل تحديث */
-const AUDIO_CACHE = "najah-audio-v3";   /* صوت السور اللي المستخدم نزّله — ما يتمسحش أبدًا */
+const AUDIO_CACHE = "najah-audio-v4";   /* صوت السور والآيات اللي المستخدم نزّلها — ما يتمسحش أبدًا */
+const AUDIO_CACHE_OLD = "najah-audio-v3";  /* كاش الصوت القديم: بنحافظ عليه كمان */
+const PAGES_CACHE = "najah-pages-v1";   /* صفحات المصحف ٦٠٤ — ما تتمسحش مع تحديث الموقع */
 
 const SHELL = [
   "./",
@@ -67,7 +69,7 @@ self.addEventListener("install", function(e){
 
 self.addEventListener("activate", function(e){
   e.waitUntil((async function(){
-    const keep = [APP_CACHE, DATA_CACHE, AUDIO_CACHE];
+    const keep = [APP_CACHE, DATA_CACHE, AUDIO_CACHE, AUDIO_CACHE_OLD, PAGES_CACHE];
     const keys = await caches.keys();
     await Promise.all(keys.map(function(k){
       if (keep.indexOf(k) >= 0) return null;
@@ -108,7 +110,12 @@ self.addEventListener("fetch", function(e){
   /* صوت الآيات: كاش najah-audio بس (مايتخزنش مرتين) */
   if (url.pathname.indexOf("/audio/") >= 0) {
     e.respondWith(caches.open(AUDIO_CACHE).then(function(c){
-      return c.match(req).then(function(hit){ return hit || fetch(req); });
+      return c.match(req).then(function(hit){
+        if (hit) return hit;
+        return caches.open(AUDIO_CACHE_OLD).then(function(o){
+          return o.match(req).then(function(old){ return old || fetch(req); });
+        });
+      });
     }));
     return;
   }
@@ -130,8 +137,10 @@ self.addEventListener("fetch", function(e){
     caches.match(req).then(function(hit){
       if (hit) return hit;
       return fetch(req).then(function(res){
-        const copy = res.clone();
-        caches.open(APP_CACHE).then(function(c){ c.put(req, copy); }).catch(function(){});
+        if (res && res.ok) {                      /* 404/خطأ ما يتخزنش ويفضل عالق */
+          const copy = res.clone();
+          caches.open(APP_CACHE).then(function(c){ c.put(req, copy); }).catch(function(){});
+        }
         return res;
       }).catch(function(){ return hit; });
     })
