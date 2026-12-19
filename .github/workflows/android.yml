@@ -11,6 +11,14 @@ on:
         description: "انشر للمستخدمين (android-latest) بالصفحة الرسمية"
         type: boolean
         default: false
+      version_code:
+        description: "versionCode للإنتاج (لازم أعلى من آخر نسخة مراجعة)"
+        type: string
+        default: "19"
+      version_name:
+        description: "versionName للإنتاج"
+        type: string
+        default: "1.5.2"
 
 permissions:
   contents: write
@@ -60,11 +68,17 @@ jobs:
           set -o pipefail
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.release }}" = "true" ]; then
             URL="https://istighfar-najah.github.io/"
+            VC="${{ inputs.version_code }}"
+            VN="${{ inputs.version_name }}"
+            if [ -z "$VC" ]; then VC=19; fi
+            if [ -z "$VN" ]; then VN="1.5.2"; fi
           else
             URL="https://istighfar-najah.github.io/preview3.html"
+            VC="18"
+            VN="1.5.1"
           fi
-          echo "WebView start URL: $URL"
-          gradle assembleRelease --no-daemon --stacktrace -PstartUrl="$URL" 2>&1 | tee "$RUNNER_TEMP/build.log"
+          echo "WebView start URL: $URL — version $VN ($VC)"
+          gradle assembleRelease --no-daemon --stacktrace -PstartUrl="$URL" -PversionCode="$VC" -PversionName="$VN" 2>&1 | tee "$RUNNER_TEMP/build.log"
 
       - name: Show build errors in the run summary
         if: steps.build.outcome != 'success'
@@ -99,9 +113,10 @@ jobs:
       # البناء العادي بيروح لريل مراجعة منفصل. ريل المستخدمين (android-latest) مش بيتلمس
       # إلا لو حد شغّل البناء بإيده من Actions (workflow_dispatch) بعد المراجعة.
       - name: Publish review build
+        if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-review-2
+          tag_name: android-review-${{ github.run_number }}
           name: "تطبيق أندرويد — نسخة مراجعة ٢"
           body: |
             بناء مراجعة للاستغفار نجاة. مش منشور للمستخدمين، ومش مربوط بـ version.json.
@@ -109,7 +124,7 @@ jobs:
           make_latest: false
 
       - name: Publish to users (manual release only)
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && (inputs.release == true || inputs.release == 'true')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-latest
