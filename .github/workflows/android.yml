@@ -74,8 +74,8 @@ jobs:
             if [ -z "$VN" ]; then VN="1.5.3"; fi
           else
             URL="https://istighfar-najah.github.io/preview3.html"
-            VC="19"
-            VN="1.5.2-review1"
+            VC="20"
+            VN="1.5.2-review2"
           fi
           echo "WebView start URL: $URL — version $VN ($VC)"
           gradle assembleRelease --no-daemon --stacktrace -PstartUrl="$URL" -PversionCode="$VC" -PversionName="$VN" 2>&1 | tee "$RUNNER_TEMP/build.log"
@@ -113,7 +113,7 @@ jobs:
       # البناء العادي بيروح لريل مراجعة منفصل. ريل المستخدمين (android-latest) مش بيتلمس
       # إلا لو حد شغّل البناء بإيده من Actions (workflow_dispatch) بعد المراجعة.
       - name: Publish review build
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.release == false || inputs.release == 'false'))
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-review-latest
